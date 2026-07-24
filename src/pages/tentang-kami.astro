@@ -2,31 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { getFramerPage } from '../data/framer';
+
+const page = getFramerPage('subpages/tentang-kami.html');
 ---
 
-<Layout title="Tentang Kami - GUMIJUS" description="Gumijus adalah usaha minuman sehat yang didirikan pada tahun 2022 oleh Galang Erlangga." pathname="/tentang-kami">
+<Layout title="Tentang Kami - GUMIJUS" description="Tentang Gumijus" pathname="/tentang-kami">
   <Navbar pathname="/tentang-kami" />
-
-  <main>
-    <section class="relative min-h-[60vh] overflow-hidden bg-gradient-to-br from-[#FD4720] to-[#EE4123]">
-      <div class="relative z-10 mx-auto flex max-w-7xl flex-col items-center px-6 pb-32 pt-24 text-center">
-        <div class="mb-6 inline-block rounded-full bg-white/20 px-8 py-2 text-sm font-bold uppercase tracking-wider text-white">
-          Tentang Kami
-        </div>
-        <h1 class="font-[family-name:var(--font-family-baloo)] text-7xl font-extrabold uppercase text-white md:text-8xl">
-          GUMIJUS
-        </h1>
-      </div>
-    </section>
-
-    <section class="bg-white px-6 py-20">
-      <div class="mx-auto max-w-3xl">
-        <p class="text-justify text-sm font-semibold leading-relaxed text-[#FD4720]">
-          Gumijus adalah usaha minuman sehat yang didirikan pada tahun 2022 oleh Galang Erlangga. Berawal dari melihat kebutuhan masyarakat akan alternatif minuman sehat yang berkualitas dan terjangkau, Gumijus hadir dengan berbagai pilihan minuman berbahan buah dan sayuran segar. Dengan komitmen menjaga kualitas bahan dan cita rasa, Gumijus berupaya menghadirkan pengalaman hidup sehat yang dapat dinikmati oleh semua kalangan.
-        </p>
-      </div>
-    </section>
-  </main>
-
+  <style is:global set:html={page.css}></style>
+  <main set:html={page.markup}></main>
   <Footer />
 </Layout>
