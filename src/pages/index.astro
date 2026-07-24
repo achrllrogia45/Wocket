@@ -1,11 +1,30 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="GUMIJUS" description="Nggak cuma ngilangin haus, Gumijus juga siap jadi daily charger buat nemenin setiap aktivitasmu. Segar, enak, dan pas buat bikin hari terasa lebih hidup." pathname="/">
+  <Navbar pathname="/" />
+
+  <main>
+    <section class="relative min-h-[80vh] overflow-hidden bg-gradient-to-br from-[#FFF7F0] to-white">
+      <div class="relative z-10 mx-auto flex max-w-7xl flex-col items-center px-6 pb-24 pt-20 text-center">
+        <h1 class="font-[family-name:var(--font-family-baloo)] text-7xl font-extrabold uppercase tracking-tight text-[#FD4720] md:text-8xl">
+          GUMIJUS
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg font-semibold text-[#FD4720]/80">
+          Nggak cuma ngilangin haus, Gumijus juga siap jadi daily charger buat nemenin setiap aktivitasmu. Segar, enak, dan pas buat bikin hari terasa lebih hidup.
+        </p>
+        <a
+          href="/tentang-kami"
+          class="mt-10 inline-block rounded-full bg-[#FD4720] px-10 py-3 text-sm font-bold uppercase text-white no-underline transition-all hover:bg-[#EE4123] hover:shadow-lg"
+        >
+          Selengkapnya
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
 </Layout>

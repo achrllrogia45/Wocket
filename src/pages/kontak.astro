@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Kontak - GUMIJUS" description="Kontak resmi Gumijus." pathname="/kontak">
+  <Navbar pathname="/kontak" />
+
+  <main>
+    <section class="relative min-h-[60vh] overflow-hidden bg-gradient-to-br from-[#FD4720] to-[#EE4123]">
+      <div class="relative z-10 mx-auto flex max-w-7xl flex-col items-center px-6 pb-32 pt-24 text-center">
+        <div class="mb-6 inline-block rounded-full bg-white/20 px-8 py-2 text-sm font-bold uppercase tracking-wider text-white">
+          Kontak
+        </div>
+        <h1 class="font-[family-name:var(--font-family-baloo)] text-7xl font-extrabold uppercase text-white md:text-8xl">
+          GUMIJUS
+        </h1>
+      </div>
+    </section>
+
+    <section class="bg-white px-6 py-16">
+      <div class="mx-auto max-w-3xl space-y-8">
+        <div>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#FD4720]">EMAIL:</h3>
+          <p class="text-sm font-semibold text-[#FD4720]">Gumijus@gmail.com</p>
+        </div>
+        <hr class="border-[#FD4720]/20" />
+        <div>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#FD4720]">TELEPON:</h3>
+          <p class="text-sm font-semibold text-[#FD4720]">081290289103</p>
+        </div>
+        <hr class="border-[#FD4720]/20" />
+        <div>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#FD4720]">ALAMAT UTAMA:</h3>
+          <p class="text-sm font-semibold leading-relaxed text-[#FD4720]">Ruko NonStop, Jl. Tubagus Ismail No.40, Sekeloa, Kecamatan Coblong, Kota Bandung, Jawa Barat 40134</p>
+        </div>
+        <hr class="border-[#FD4720]/20" />
+        <div class="flex flex-wrap gap-8">
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#FD4720]">Instagram</h3>
+            <a href="https://www.instagram.com/gumijus" target="_blank" rel="noreferrer" class="text-sm font-semibold text-[#FD4720] no-underline hover:underline">@Gumijus</a>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#FD4720]">X</h3>
+            <a href="https://x.com/gumijus" target="_blank" rel="noreferrer" class="text-sm font-semibold text-[#FD4720] no-underline hover:underline">@Gumijus</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

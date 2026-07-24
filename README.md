@@ -1,46 +1,26 @@
-# Astro Starter Kit: Basics
+# Gumijus Astro rebuild
 
-```sh
-npm create astro@latest -- --template basics
+Source export folder: `E:\@CatredServer\repos\FramerExport\framer-hauraazzahra-gumijus`
+
+Target stack: Astro + TypeScript
+
+## Setup
+
+```bash
+npm install
+npm run dev
+npm run build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Notes
 
-## 🚀 Project Structure
+- Built from the Framer export in the parent folder.
+- Real assets were copied into `public/assets` and reused directly.
+- Framer runtime scripts, editor bar, badge, and analytics are removed.
+- For fidelity, the page bodies now render sanitized Framer SSR markup inside Astro routes.
+- Internal links and image references are rewritten to local Astro paths where possible.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Known limitations
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Page-entry motion scripts are not executed, so Framer appear animations are rendered as static layout.
+- This version prioritizes source fidelity over deep structural refactoring of the Framer DOM.
