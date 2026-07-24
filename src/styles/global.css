@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #FD4720;
+  --color-brand-dark: #EE4123;
+  --color-brand-bg: #FFF7F0;
+  --font-family-nunito: 'Nunito', Arial, sans-serif;
+  --font-family-baloo: 'Baloo 2', cursive;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/assets/fonts/XRXV3I6Li01BKofINeaB.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400 800;
+}
+
+@font-face {
+  font-family: 'Baloo 2';
+  src: url('/assets/fonts/wXKrE3kTposypRyd51jcAA.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700 800;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-family-nunito);
+  background: #fff;
+  color: var(--color-brand-red);
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
