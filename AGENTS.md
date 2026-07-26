@@ -187,6 +187,15 @@ The appear animation is a Framer spring: `opacity 0.001→1, scale 0.5→1, boun
 
 ## Development Rules
 
+### Respect live user changes
+
+- **MANDATORY: respect user edits.** Before editing any file that the user may have touched, re-read the current file and preserve the user's latest changes.
+- Never restore an older version, revert a recent user tweak, or overwrite an in-progress user edit unless the user explicitly asks for that exact revert.
+- If a value looks unexpected but may be intentional (for example `p-[5vh]` instead of `p-[10px]`), treat it as user-owned. Ask before changing it.
+- Make the smallest targeted edit around the requested behavior. Do not reformat, reorganize, or rewrite surrounding code while touching a component.
+- When multiple agents are active, every agent must own non-overlapping files or explicit line ranges. If a file changed since assignment, the agent must stop, re-read, and merge around the new state instead of replacing it.
+- Coordinator must inspect diffs before accepting delegated work and reject any output that rewrites unrelated or user-owned changes.
+
 ### Mandatory Herdr page delegation
 
 Multi-page work MUST be coordinated through the globally installed `herdr` skill and the live Herdr session.
@@ -196,6 +205,10 @@ Multi-page work MUST be coordinated through the globally installed `herdr` skill
 - The project workspace is named `vibe-gumijus`. Use the current Herdr workspace context rather than guessing workspace IDs from labels or sidebar order.
 - Delegate different pages to different Herdr agent sessions. One agent session owns one page route and its page-local assets/styles.
 - Default to creating a separate tab for each page-sized task. Use a sibling pane only for a narrow supporting command or review task in the same page context.
+- Herdr work is asynchronous by default. Start agents in separate tabs/panes and do not block the coordinator session waiting on one agent unless the next coordinator action truly depends on that exact result.
+- Do not use long blocking waits/timeouts for Herdr agents as the normal workflow. After launching an agent, continue other non-overlapping work, create another tab for another task, or return control to the user.
+- Use explicit status checks (`herdr agent get/read` or the current Herdr skill equivalents) only when ready to integrate that agent's output. Prefer polling later over waiting idly.
+- If the user gives a new command while a Herdr agent is running, keep the running agent alive and work on the new command in a separate non-overlapping tab/session unless there is a write-target conflict.
 - Start delegated sessions in the repository root and give each agent an explicit unique name derived from the route, for example `page-menu`, `page-lokasi`, or `page-kontak`.
 - Every page-agent prompt MUST name:
   - the route and exact page file it owns
