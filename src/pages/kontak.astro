@@ -2,14 +2,307 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import { getFramerPage } from '../data/framer';
 
-const page = getFramerPage('subpages/kontak.html');
+const decorativeLogoSrcset = [
+  '/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg_1.png 770w',
+  '/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg_2.png 1541w',
+  '/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png 2292w',
+].join(', ');
+
+const heroSrcset = [
+  '/assets/images/oAFnTv3olgVw5FObYDZcQeFO7zc_1.png 721w',
+  '/assets/images/oAFnTv3olgVw5FObYDZcQeFO7zc_2.png 1443w',
+  '/assets/images/oAFnTv3olgVw5FObYDZcQeFO7zc.png 2887w',
+].join(', ');
+
+const xIconSrcset = [
+  '/assets/images/xyHp2x2OkkDhDAbBvtBh5q1UMI_1.png 1001w',
+  '/assets/images/xyHp2x2OkkDhDAbBvtBh5q1UMI_2.png 2002w',
+  '/assets/images/xyHp2x2OkkDhDAbBvtBh5q1UMI.png 4004w',
+].join(', ');
+
+const instagramIconSrcset = [
+  '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE_1.png 1022w',
+  '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE_2.png 2044w',
+  '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.png 4088w',
+].join(', ');
 ---
 
-<Layout title="Kontak - GUMIJUS" description="Kontak resmi Gumijus." pathname="/kontak">
+<Layout
+  title="Kontak - GUMIJUS"
+  description="Kontak Gumijus - Hubungi kami"
+  pathname="/kontak"
+>
   <Navbar pathname="/kontak" />
-  <style is:global set:html={page.css}></style>
-  <main set:html={page.markup}></main>
+
+  <main class="relative isolate overflow-x-clip bg-[#FDF7E1]">
+    <section class="mx-auto min-h-[calc(100dvh-64px)] w-full max-w-[1440px] py-8 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:py-10 sm:pl-6 sm:pr-6 md:py-12 md:pl-8 md:pr-8 lg:pl-10 lg:pr-10 xl:px-0">
+      <div class="relative mx-auto w-full max-w-[1440px]">
+        <div class="relative mx-auto hidden h-[806px] w-[1440px] origin-top overflow-hidden bg-[#FDF7E1] xl:block">
+          <div class="absolute left-[128px] top-[17px] h-[758px] w-[670px] rounded-[30px] bg-[#FD4720]" aria-hidden="true"></div>
+
+          <div class="absolute left-[130px] top-[15px] h-[760px] w-[666px] overflow-hidden rounded-[30px] opacity-[0.38]" aria-hidden="true">
+            <img
+              src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png"
+              srcset={decorativeLogoSrcset}
+              sizes="409px"
+              width="2292"
+              height="3045"
+              alt=""
+              class="absolute left-[124px] top-[393px] h-auto w-[409px] rotate-[48deg] object-cover opacity-[0.48]"
+            />
+            <img
+              src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png"
+              srcset={decorativeLogoSrcset}
+              sizes="409px"
+              width="2292"
+              height="3045"
+              alt=""
+              class="absolute left-[-148px] top-[-59px] h-auto w-[409px] rotate-[48deg] object-cover opacity-[0.48]"
+            />
+            <img
+              src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png"
+              srcset={decorativeLogoSrcset}
+              sizes="409px"
+              width="2292"
+              height="3045"
+              alt=""
+              class="absolute left-[461px] top-[-180px] h-auto w-[409px] rotate-[48deg] object-cover opacity-[0.48]"
+            />
+          </div>
+
+          <div class="absolute left-[130px] top-[-27px] h-[1022px] w-[796px] overflow-visible">
+            <img
+              src="/assets/images/oAFnTv3olgVw5FObYDZcQeFO7zc.png"
+              srcset={heroSrcset}
+              sizes="654px"
+              width="2887"
+              height="4096"
+              fetchpriority="high"
+              alt="Foto produk Gumijus"
+              class="kontak-appear-hero absolute left-[71px] top-[47px] h-auto w-[654px] origin-center object-cover -rotate-[9deg]"
+            />
+          </div>
+
+          <div class="absolute left-[902px] top-[56px] h-[85px] w-[293px]">
+            <h1 class="kontak-appear-fade font-['Baloo_2'] text-[72px] font-extrabold uppercase leading-[0.95] text-[#FD4720]">gUMIJUS</h1>
+          </div>
+
+          <div class="absolute left-[902px] top-[16px] h-10 w-[186px]">
+            <div class="kontak-appear-scale absolute inset-0 rounded-[10px] bg-[#FD4720]" aria-hidden="true"></div>
+            <h2 class="absolute left-12 top-[2px] m-0 font-['Baloo_2'] text-[24px] font-bold uppercase leading-none text-[#FDF7E1]">Kontak</h2>
+          </div>
+
+          <div class="kontak-appear-fade absolute left-[907px] top-[189px] [animation-delay:100ms]">
+            <p class="font-['Nunito'] text-[18px] font-extrabold uppercase text-[#FD4720]">EMAIL:</p>
+            <p class="font-['Nunito'] text-[18px] font-semibold text-[#FD4720]">Gumijus@gmail.com</p>
+          </div>
+
+          <div class="kontak-appear-fade absolute left-[907px] top-[314px] [animation-delay:170ms]">
+            <p class="font-['Nunito'] text-[18px] font-extrabold uppercase tracking-[-0.02em] text-[#FD4720]">TELEPON:</p>
+            <p class="font-['Nunito'] text-[18px] font-semibold uppercase tracking-[-0.02em] text-[#FD4720]">081290289103</p>
+          </div>
+
+          <a href="https://www.instagram.com/gumijus" target="_blank" rel="noopener" class="kontak-appear-fade absolute bottom-[138px] left-[948px] font-['Nunito'] text-[18px] font-bold uppercase leading-[1.2] text-[#FD4720] no-underline [animation-delay:240ms]">@Gumijus</a>
+          <a href="https://x.com/gumijus" target="_blank" rel="noopener" class="kontak-appear-fade absolute bottom-[138px] left-[1197px] font-['Nunito'] text-[18px] font-bold uppercase leading-[1.2] text-[#FD4720] no-underline [animation-delay:310ms]">@Gumijus</a>
+
+          <div class="kontak-appear-fade absolute bottom-[252px] left-[906px] w-[398px] [animation-delay:380ms]">
+            <p class="font-['Nunito'] text-[18px] font-extrabold uppercase tracking-[-0.02em] text-[#FD4720]">ALAMAT UTAMA:</p>
+            <p class="font-['Nunito'] text-[18px] font-semibold tracking-[-0.02em] text-[#FD4720] [text-align:justify]">
+              Ruko NonStop, Jl. Tubagus Ismail No.40, Sekeloa, Kecamatan Coblong, Kota Bandung, Jawa Barat 40134
+            </p>
+          </div>
+
+          <svg class="kontak-appear-fade absolute left-[899px] top-[261px] block h-[11px] w-[413px] max-w-full [animation-delay:450ms]" width="413" height="11" viewBox="-3 -3 413 11" fill="none" aria-hidden="true">
+            <path d="M0 2.5H407" stroke="#FD4720" stroke-width="5"></path>
+          </svg>
+          <svg class="kontak-appear-fade absolute left-[899px] top-[417.5px] block h-[11px] w-[413px] max-w-full [animation-delay:450ms]" width="413" height="11" viewBox="-3 -3 413 11" fill="none" aria-hidden="true">
+            <path d="M0 2.5H407" stroke="#FD4720" stroke-width="5"></path>
+          </svg>
+          <svg class="kontak-appear-fade absolute bottom-[191px] left-[899px] block h-[11px] w-[413px] max-w-full [animation-delay:450ms]" width="413" height="11" viewBox="-3 -3 413 11" fill="none" aria-hidden="true">
+            <path d="M0 2.5H407" stroke="#FD4720" stroke-width="5"></path>
+          </svg>
+
+          <a href="https://x.com/gumijus" target="_blank" rel="noopener" class="kontak-appear-fade absolute bottom-[133px] left-[1162px] block w-[27px] no-underline [animation-delay:520ms]" aria-label="X Gumijus">
+            <img
+              src="/assets/images/xyHp2x2OkkDhDAbBvtBh5q1UMI.png"
+              srcset={xIconSrcset}
+              sizes="27px"
+              width="4004"
+              height="4096"
+              alt=""
+              class="h-auto w-full object-cover"
+            />
+          </a>
+
+          <a href="https://www.instagram.com/gumijus" target="_blank" rel="noopener" class="kontak-appear-scale absolute bottom-[133px] left-[907px] block w-[33px] no-underline [animation-delay:590ms]" aria-label="Instagram Gumijus">
+            <img
+              src="/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.png"
+              srcset={instagramIconSrcset}
+              sizes="33px"
+              width="4088"
+              height="4096"
+              alt=""
+              class="h-auto w-full object-cover"
+            />
+          </a>
+        </div>
+
+        <div class="xl:hidden">
+          <div class="relative mx-auto flex min-h-[820px] w-full max-w-[1120px] flex-col overflow-hidden rounded-[30px] bg-[#FDF7E1] px-5 pb-10 pt-8 sm:px-8 md:min-h-[900px] md:px-10 lg:min-h-[960px] lg:px-12">
+            <div class="absolute left-1/2 top-[98px] h-[min(86vw,372px)] w-[min(74vw,320px)] -translate-x-1/2 rounded-[30px] bg-[#FD4720] md:top-[128px] md:h-[min(68vw,470px)] md:w-[min(60vw,420px)] md:-translate-x-[52%] lg:left-[max(0px,_calc(11.8%_-_24px))] lg:top-[126px] lg:h-[min(66vw,500px)] lg:w-[min(58vw,440px)] lg:translate-x-0" aria-hidden="true"></div>
+
+            <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+              <div class="absolute left-[6%] top-[132px] h-[clamp(74px,8vw,90px)] w-[clamp(56px,6vw,68px)] rotate-[48deg] opacity-[0.18] md:left-[10%] md:top-[154px]">
+                <img src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png" srcset={decorativeLogoSrcset} sizes="68px" width="2292" height="3045" alt="" class="h-full w-full object-cover" />
+              </div>
+              <div class="absolute left-[-1%] top-[22px] h-[clamp(74px,8vw,90px)] w-[clamp(56px,6vw,68px)] rotate-[48deg] opacity-[0.18] md:left-[2%] md:top-[40px]">
+                <img src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png" srcset={decorativeLogoSrcset} sizes="68px" width="2292" height="3045" alt="" class="h-full w-full object-cover" />
+              </div>
+              <div class="absolute left-[67%] top-[-2px] h-[clamp(74px,8vw,90px)] w-[clamp(56px,6vw,68px)] rotate-[48deg] opacity-[0.18] md:left-[min(50vw,360px)] md:top-[8px]">
+                <img src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png" srcset={decorativeLogoSrcset} sizes="68px" width="2292" height="3045" alt="" class="h-full w-full object-cover" />
+              </div>
+            </div>
+
+            <div class="relative z-10 flex h-full flex-1 flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] lg:items-center lg:gap-8">
+              <div class="order-2 flex flex-col lg:order-2 lg:pl-[48%]">
+                <h1 class="kontak-appear-fade font-['Baloo_2'] text-[42px] font-extrabold uppercase leading-[0.95] text-[#FD4720] sm:text-[56px] lg:text-[64px]">
+                  gUMIJUS
+                </h1>
+
+                <div class="kontak-appear-scale mt-4 inline-flex h-10 w-[186px] origin-left items-center rounded-[10px] bg-[#FD4720] pl-12">
+                  <h2 class="font-['Baloo_2'] text-[21px] font-bold uppercase leading-none text-[#FDF7E1] lg:text-[24px]">Kontak</h2>
+                </div>
+
+                <div class="mt-8 flex flex-col gap-6 sm:gap-7">
+                  <div class="kontak-appear-fade">
+                    <p class="font-['Nunito'] text-base font-extrabold uppercase text-[#FD4720] sm:text-[18px]">EMAIL:</p>
+                    <p class="font-['Nunito'] text-base font-semibold text-[#FD4720] sm:text-[18px]">Gumijus@gmail.com</p>
+                  </div>
+
+                  <div class="kontak-appear-fade [animation-delay:90ms]">
+                    <p class="font-['Nunito'] text-base font-extrabold uppercase tracking-[-0.02em] text-[#FD4720] sm:text-[18px]">TELEPON:</p>
+                    <p class="font-['Nunito'] text-base font-semibold uppercase tracking-[-0.02em] text-[#FD4720] sm:text-[18px]">081290289103</p>
+                  </div>
+
+                  <div class="flex flex-wrap gap-x-10 gap-y-3">
+                    <a href="https://www.instagram.com/gumijus" target="_blank" rel="noopener" class="kontak-appear-fade [animation-delay:160ms] font-['Nunito'] text-base font-bold uppercase tracking-[-0.02em] text-[#FD4720] sm:text-[18px]">@Gumijus</a>
+                    <a href="https://x.com/gumijus" target="_blank" rel="noopener" class="kontak-appear-fade [animation-delay:220ms] font-['Nunito'] text-base font-bold uppercase tracking-[-0.02em] text-[#FD4720] sm:text-[18px]">@Gumijus</a>
+                  </div>
+
+                  <div class="kontak-appear-fade [animation-delay:290ms] max-w-[430px]">
+                    <p class="font-['Nunito'] text-base font-extrabold uppercase tracking-[-0.02em] text-[#FD4720] sm:text-[18px]">ALAMAT UTAMA:</p>
+                    <p class="mt-1 font-['Nunito'] text-[14px] font-semibold leading-[1.6] tracking-[-0.02em] text-[#FD4720] sm:text-[16px] lg:[text-align:justify]">
+                      Ruko NonStop, Jl. Tubagus Ismail No.40, Sekeloa, Kecamatan Coblong, Kota Bandung, Jawa Barat 40134
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-8 flex max-w-[413px] flex-col gap-2">
+                  <svg width="413" height="11" viewBox="-3 -3 413 11" fill="none" aria-hidden="true" class="block h-auto max-w-full"><path d="M0 2.5H407" stroke="#FD4720" stroke-width="5"></path></svg>
+                  <svg width="413" height="11" viewBox="-3 -3 413 11" fill="none" aria-hidden="true" class="block h-auto max-w-full"><path d="M0 2.5H407" stroke="#FD4720" stroke-width="5"></path></svg>
+                  <svg width="413" height="11" viewBox="-3 -3 413 11" fill="none" aria-hidden="true" class="block h-auto max-w-full"><path d="M0 2.5H407" stroke="#FD4720" stroke-width="5"></path></svg>
+                </div>
+
+                <div class="mt-6 flex items-center gap-10">
+                  <a href="https://x.com/gumijus" target="_blank" rel="noopener" class="kontak-appear-fade [animation-delay:360ms] block w-[27px]" aria-label="X Gumijus">
+                    <img src="/assets/images/xyHp2x2OkkDhDAbBvtBh5q1UMI.png" srcset={xIconSrcset} sizes="27px" width="4004" height="4096" alt="" class="h-auto w-full object-cover" />
+                  </a>
+                  <a href="https://www.instagram.com/gumijus" target="_blank" rel="noopener" class="kontak-appear-scale [animation-delay:430ms] block w-[33px]" aria-label="Instagram Gumijus">
+                    <img src="/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.png" srcset={instagramIconSrcset} sizes="33px" width="4088" height="4096" alt="" class="h-auto w-full object-cover" />
+                  </a>
+                </div>
+              </div>
+
+              <div class="order-1 relative flex min-h-[320px] items-center justify-center pb-4 lg:order-1 lg:min-h-[0] lg:items-start lg:justify-start lg:pb-0">
+                <div class="kontak-appear-hero relative w-full max-w-[440px] origin-center sm:max-w-[500px] lg:max-w-[560px]">
+                  <img
+                    src="/assets/images/oAFnTv3olgVw5FObYDZcQeFO7zc.png"
+                    srcset={heroSrcset}
+                    sizes="(max-width: 639px) 78vw, (max-width: 1023px) 68vw, 560px"
+                    width="2887"
+                    height="4096"
+                    fetchpriority="high"
+                    alt="Foto produk Gumijus"
+                    class="h-auto w-full object-contain"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <Footer />
 </Layout>
+
+<style is:global>
+  @keyframes kontak-fade-up {
+    from {
+      opacity: 0.001;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes kontak-scale-in {
+    from {
+      opacity: 0.001;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes kontak-scale-rotate {
+    from {
+      opacity: 0.001;
+      transform: scale(0.5) rotate(0deg);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) rotate(-9deg);
+    }
+  }
+
+  .kontak-appear-fade {
+    opacity: 1;
+    animation: kontak-fade-up 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .kontak-appear-scale {
+    opacity: 1;
+    animation: kontak-scale-in 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .kontak-appear-hero {
+    opacity: 1;
+    animation: kontak-scale-rotate 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    transform-origin: center center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kontak-appear-fade,
+    .kontak-appear-scale,
+    .kontak-appear-hero {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+
+    .kontak-appear-fade,
+    .kontak-appear-scale {
+      transform: none !important;
+    }
+
+    .kontak-appear-hero {
+      transform: rotate(-9deg) !important;
+    }
+  }
+</style>

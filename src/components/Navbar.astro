@@ -14,23 +14,23 @@ const navItems = [
 ];
 ---
 
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
-    <a href="/" class="flex items-center gap-2 no-underline">
+<header class="sticky top-0 z-50 bg-[#FFF9E8]">
+  <div class="mx-auto flex min-h-[90px] w-full max-w-[1440px] items-center justify-between px-6 sm:px-8 lg:px-14 xl:px-[98px]">
+    <a href="/" class="flex shrink-0 items-center gap-3 no-underline">
       <img
         src="/assets/images/vuE90TqY6ubYdytuFIgQyykaCk.png"
         alt="GUMIJUS"
-        class="h-10 w-10 object-contain"
+        class="h-[52px] w-[52px] object-contain sm:h-[58px] sm:w-[58px]"
       />
-      <span class="font-[family-name:var(--font-family-baloo)] text-[33px] font-bold uppercase leading-none text-[#EE4123]">
+      <span class="font-['Baloo_2'] text-[30px] font-extrabold uppercase leading-none tracking-[-0.02em] text-[#FD4720] sm:text-[36px]">
         GUMIJUS
       </span>
     </a>
-    <nav aria-label="Navigasi utama" class="hidden items-center gap-8 md:flex">
+    <nav aria-label="Navigasi utama" class="hidden items-center gap-9 lg:flex xl:gap-[52px]">
       {navItems.map((item) => (
         <a
           href={item.href}
-          class={`no-underline uppercase transition-colors ${
+          class={`text-[15px] font-extrabold uppercase leading-none tracking-[-0.01em] no-underline transition-colors ${
             pathname === item.href
               ? 'font-extrabold text-[#FD4720]'
               : 'font-extrabold text-[#FD4720] hover:text-[#EE4123]/80'
@@ -40,7 +40,7 @@ const navItems = [
         </a>
       ))}
     </nav>
-    <button class="md:hidden" aria-label="Buka menu" id="menu-toggle">
+    <button class="flex h-11 w-11 items-center justify-center lg:hidden" aria-label="Buka menu" id="menu-toggle">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FD4720" stroke-width="2">
         <path d="M3 12h18M3 6h18M3 18h18" />
       </svg>
@@ -61,8 +61,13 @@ const navItems = [
         nav.classList.toggle('top-full');
         nav.classList.toggle('left-0');
         nav.classList.toggle('w-full');
-        nav.classList.toggle('bg-white');
-        nav.classList.toggle('p-4');
+        nav.classList.toggle('bg-[#FFF9E8]');
+        nav.classList.toggle('px-6');
+        nav.classList.toggle('pb-6');
+        nav.classList.toggle('pt-2');
+        nav.classList.toggle('gap-5');
+        nav.classList.toggle('border-b-[5px]');
+        nav.classList.toggle('border-[#1B1B1B]');
         nav.classList.toggle('shadow-lg');
       }
     });

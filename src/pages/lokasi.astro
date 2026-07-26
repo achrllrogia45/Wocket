@@ -2,14 +2,248 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import { getFramerPage } from '../data/framer';
 
-const page = getFramerPage('subpages/lokasi.html');
+const decorativeLogoSrcset = [
+  '/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg_2.png 770w',
+  '/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg_1.png 1541w',
+  '/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png 2292w',
+].join(', ');
+
+const screenshotSrcset = [
+  '/assets/images/wy3Tc5G5OeIfTXF25Cav9C8gWw_1.png 512w',
+  '/assets/images/wy3Tc5G5OeIfTXF25Cav9C8gWw_2.png 1024w',
+  '/assets/images/wy3Tc5G5OeIfTXF25Cav9C8gWw.png 1704w',
+].join(', ');
+
+const heroSrcset = [
+  '/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.png 853w',
+  '/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_2.png 1706w',
+  '/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8.png 3413w',
+].join(', ');
+
+const fadeUpMotion =
+  'motion-safe:animate-[lokasi-fade-up_400ms_both] motion-safe:[animation-timing-function:cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:animate-none';
+
+const scaleInMotion =
+  'motion-safe:animate-[lokasi-scale-in_400ms_both] motion-safe:[animation-timing-function:cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:animate-none';
+
+const scaleInYCenterMotion =
+  'motion-safe:animate-[lokasi-scale-in-y-center_400ms_both] motion-safe:[animation-timing-function:cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:animate-none';
+
+const locations = [
+  {
+    href: 'https://www.google.com/maps/place/Gumijus+-+Tubagus+Ismail/@-6.8852633,107.6191202,17z/data=!3m1!4b1!4m6!3m5!1s0x2e68e7130a4a8a8b:0x5624c50c91901df!8m2!3d-6.8852633!4d107.6191202!16s%2Fg%2F11q43zrlhr?entry=ttu&g_ep=EgoyMDI2MDcyMC4wIKXMDSoASAFQAw%3D%3D',
+    text: 'Ruko NonStop, Jl. Tubagus Ismail No.40, Sekeloa, Kecamatan Coblong, Kota Bandung, Jawa Barat 40134',
+    desktopClass: 'lg:left-[123px] lg:top-[166px] motion-safe:[animation-delay:120ms]',
+  },
+  {
+    href: 'https://www.google.com/maps/place/Gumijus+-+Gegerkalong/@-6.86888,107.5870593,17z/data=!3m1!4b1!4m6!3m5!1s0x2e68e7c6d063c999:0x71139533a88fc702!8m2!3d-6.86888!4d107.5870593!16s%2Fg%2F11y2ls9ms8?entry=ttu&g_ep=EgoyMDI2MDcyMC4wIKXMDSoASAFQAw%3D%3D',
+    text: 'Jl. Gegerkalong Hilir No.106, Sukarasa, Kec. Sukasari, Kota Bandung, Jawa Barat 40153',
+    desktopClass: 'lg:left-[123px] lg:top-[224px] motion-safe:[animation-delay:170ms]',
+  },
+  {
+    href: 'https://www.google.com/maps?vet=10CAAQoqAOahcKEwiw_cvLwuaVAxUAAAAAHQAAAAAQFQ..i&client=firefox-b-d&pvq=Cg0vZy8xMXR5MGdsZGZ3Ig0KB2d1bWlqdXMQAhgD&lqi=CgdndW1panVzSLvjpIf0uYCACFoREAAYACIHZ3VtaWp1czICaWSSAQpqdWljZV9zaG9w&fvr=1&cs=1&um=1&ie=UTF-8&fb=1&gl=id&sa=X&ftid=0x2e68e9833c8c5627:0x671421d9b018f506',
+    text: 'Jl. Buah Batu No.79, Malabar, Kec. Lengkong, Kota Bandung, Jawa Barat 40262',
+    desktopClass: 'lg:left-[123px] lg:top-[262px] motion-safe:[animation-delay:220ms]',
+  },
+  {
+    href: 'https://www.google.com/maps?vet=10CAAQoqAOahcKEwiQu4_VwuaVAxUAAAAAHQAAAAAQCA..i&sca_esv=8371335fcf8fca6e&udm=1&client=firefox-b-d&hs=tKy&pvq=Cg0vZy8xMXNjeDlkbHBwIg0KB2d1bWlqdXMQAhgD&lqi=CgdndW1panVzSLWV2cSvuICACFoREAAYACIHZ3VtaWp1czICaWSSAQpqdWljZV9zaG9w&fvr=1&cs=1&um=1&ie=UTF-8&fb=1&gl=id&sa=X&ftid=0x2e68e7d464560aab:0x24ba4d827d3aa1da',
+    text: 'The Island, Jl. Sukajadi No.5, Sukabungah, Kec. Sukajadi, Kota Bandung, Jawa Barat 40162',
+    desktopClass: 'lg:left-[123px] lg:top-[295px] motion-safe:[animation-delay:270ms]',
+  },
+];
 ---
 
-<Layout title="Lokasi - GUMIJUS" description="Lokasi outlet Gumijus di Bandung." pathname="/lokasi">
+<Layout title="Lokasi - GUMIJUS" description="Lokasi outlet Gumijus di Bandung" pathname="/lokasi">
   <Navbar pathname="/lokasi" />
-  <style is:global set:html={page.css}></style>
-  <main set:html={page.markup}></main>
+
+  <main class="relative isolate overflow-x-clip bg-white">
+    <section class="mx-auto w-full max-w-[1440px] bg-[#FDF7E1]">
+      <div class="relative mx-auto min-h-[calc(100dvh-64px)] overflow-hidden px-4 py-8 sm:px-6 sm:py-10 md:px-8 lg:min-h-[906px] lg:px-0 lg:py-0">
+        <div class="relative mx-auto flex max-w-[720px] flex-col gap-6 lg:hidden">
+          <div class="relative overflow-hidden rounded-[26px] bg-[#FDF7E1] px-5 pb-6 pt-5 sm:px-6 sm:pb-8 sm:pt-6">
+            <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+              <div class="absolute right-[-16%] top-[12%] h-[250px] w-[250px] rounded-[30px] bg-[#FFCA26]"></div>
+              <div class="absolute left-[58%] top-[16%] h-[150px] w-[112px] rotate-[48deg] opacity-40">
+                <img src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png" srcset={decorativeLogoSrcset} sizes="112px" width="2292" height="3045" alt="" class="h-full w-full object-cover" />
+              </div>
+              <div class="absolute left-[-10%] top-[24%] h-[150px] w-[112px] rotate-[48deg] opacity-40">
+                <img src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png" srcset={decorativeLogoSrcset} sizes="112px" width="2292" height="3045" alt="" class="h-full w-full object-cover" />
+              </div>
+              <div class="absolute right-[-4%] top-[-2%] h-[150px] w-[112px] rotate-[48deg] opacity-40">
+                <img src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png" srcset={decorativeLogoSrcset} sizes="112px" width="2292" height="3045" alt="" class="h-full w-full object-cover" />
+              </div>
+            </div>
+
+            <div class:list={["relative z-10 inline-block", fadeUpMotion]}>
+              <h1 class="font-['Baloo_2'] text-[42px] font-extrabold uppercase leading-[0.95] text-[#FD4720] sm:text-[56px]">
+                gUMIJUS
+              </h1>
+            </div>
+
+            <div class:list={["relative z-10 mt-3 inline-flex h-10 w-[186px] items-center justify-center", fadeUpMotion, 'motion-safe:[animation-delay:100ms]']}>
+              <div class:list={["absolute inset-0 rounded-[10px] bg-[#FD4720]", scaleInMotion, 'motion-safe:[animation-delay:100ms]']}></div>
+              <h2 class="relative font-['Baloo_2'] text-[21px] font-bold uppercase leading-none text-white">
+                Lokasi
+              </h2>
+            </div>
+
+            <div class:list={["relative z-10 mt-6 rounded-[30px] bg-[#FFCA26] pb-6 pt-5", fadeUpMotion, 'motion-safe:[animation-delay:100ms]']}>
+              <div class="relative mx-auto h-[250px] w-full max-w-[360px] overflow-hidden rounded-[24px] bg-[#FDF7E1] sm:h-[285px] sm:max-w-[410px]">
+                <img
+                  src="/assets/images/wy3Tc5G5OeIfTXF25Cav9C8gWw.png"
+                  srcset={screenshotSrcset}
+                  sizes="(max-width: 639px) calc(100vw - 88px), 410px"
+                  width="1704"
+                  height="1090"
+                  alt=""
+                  class="absolute bottom-[-31%] left-[-52%] h-auto w-[198%] max-w-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class:list={["flex flex-col gap-3 px-1 sm:px-2", fadeUpMotion, 'motion-safe:[animation-delay:180ms]']}>
+            {locations.map((item) => (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener"
+                class="font-['Nunito'] text-[12px] font-semibold leading-[1.6] text-[#FD4720] no-underline transition-opacity duration-200 hover:opacity-70"
+              >
+                {item.text}
+              </a>
+            ))}
+          </div>
+
+          <div class:list={["mx-auto w-full max-w-[420px] sm:max-w-[470px]", fadeUpMotion, 'motion-safe:[animation-delay:260ms]']}>
+            <img
+              src="/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8.png"
+              srcset={heroSrcset}
+              sizes="(max-width: 767px) calc(100vw - 32px), 470px"
+              width="3413"
+              height="4096"
+              alt=""
+              class="h-auto w-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="location-desktop relative hidden h-[806px] w-[1440px] lg:block">
+          <div class="absolute left-[704px] top-[30.5px] h-[733px] w-[676px] rounded-[30px] bg-[#FFCA26]" aria-hidden="true"></div>
+
+          <div class="absolute left-[704px] top-[30.5px] h-[733px] w-[676px] overflow-visible opacity-[0.69]" aria-hidden="true">
+            <div class="absolute left-0 top-0 h-[733px] w-[676px] overflow-hidden rounded-[30px]">
+              <div class="absolute left-[131px] top-[372px] h-auto w-[405px] rotate-[48deg] opacity-[0.48]">
+                <img src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png" srcset={decorativeLogoSrcset} sizes="405px" width="2292" height="3045" alt="" class="h-full w-full object-cover" />
+              </div>
+              <div class="absolute left-[-145px] top-[-64px] h-auto w-[405px] rotate-[48deg] opacity-[0.48]">
+                <img src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png" srcset={decorativeLogoSrcset} sizes="405px" width="2292" height="3045" alt="" class="h-full w-full object-cover" />
+              </div>
+              <div class="absolute left-[474px] top-[-180px] h-auto w-[405px] rotate-[48deg] opacity-[0.48]">
+                <img src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png" srcset={decorativeLogoSrcset} sizes="405px" width="2292" height="3045" alt="" class="h-full w-full object-cover" />
+              </div>
+            </div>
+          </div>
+
+          <div class:list={["absolute left-[128px] top-[74px] z-[2] h-[85px] w-[293px]", fadeUpMotion]}>
+            <h1 class="font-['Baloo_2'] text-[72px] font-extrabold uppercase leading-[0.95] text-[#FD4720]">
+              gUMIJUS
+            </h1>
+          </div>
+
+          <div class:list={["absolute left-[128px] top-[34px] z-[2] h-10 w-[186px] overflow-visible", fadeUpMotion, 'motion-safe:[animation-delay:100ms]']}>
+            <div class:list={["absolute inset-0 rounded-[10px] bg-[#FD4720]", scaleInMotion, 'motion-safe:[animation-delay:100ms]']}></div>
+            <h2 class="absolute left-[49%] top-[45%] z-[1] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-['Baloo_2'] text-[24px] font-bold uppercase leading-none text-white">
+              Lokasi
+            </h2>
+          </div>
+
+          <div class:list={["absolute left-[55px] top-[336px] z-[2] h-[427px] w-[614px] overflow-visible", scaleInMotion, 'motion-safe:[animation-delay:100ms]']}>
+            <div class="absolute bottom-0 right-0 top-0 w-[612px] overflow-hidden rounded-[30px]">
+              <div class:list={["absolute bottom-[-183px] left-[-318px] right-[-285px] h-auto", scaleInMotion, 'motion-safe:[animation-delay:180ms]']}>
+                <img
+                  src="/assets/images/wy3Tc5G5OeIfTXF25Cav9C8gWw.png"
+                  srcset={screenshotSrcset}
+                  sizes="1215px"
+                  width="1704"
+                  height="1090"
+                  alt=""
+                  class="block h-auto w-full object-cover object-center"
+                />
+              </div>
+            </div>
+          </div>
+
+          {locations.map((item) => (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener"
+              class:list={[
+                "absolute z-[2] w-[477px] font-['Nunito'] text-[12px] font-semibold leading-[1.35] text-[#FD4720] no-underline transition-opacity duration-200 hover:opacity-70",
+                fadeUpMotion,
+                item.desktopClass,
+              ]}
+            >
+              {item.text}
+            </a>
+          ))}
+
+          <div class:list={[
+            'absolute left-[672px] top-[412px] z-[3] w-[696px] lg:[transform:translateY(-50%)]',
+            scaleInYCenterMotion,
+            'motion-safe:[animation-delay:200ms]',
+          ]}>
+            <img
+              src="/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8.png"
+              srcset={heroSrcset}
+              sizes="696px"
+              width="3413"
+              height="4096"
+              alt=""
+              class="h-auto w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <Footer />
 </Layout>
+
+<style is:global>
+  @keyframes lokasi-fade-up {
+    from {
+      opacity: 0.001;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes lokasi-scale-in {
+    from {
+      opacity: 0.001;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes lokasi-scale-in-y-center {
+    from {
+      opacity: 0.001;
+      transform: translateY(-50%) scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+  }
+</style>

@@ -1,15 +1,162 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import { getFramerPage } from '../data/framer';
+import Navbar from '../components/Navbar.astro';
+import Menus from '../components/Menus.astro';
 
-const page = getFramerPage('subpages/menu.html');
+const heroImageSrcset = [
+  '/assets/images/Zggae8wngb4Df3ekg7qKULnkDic_1.png 918w',
+  '/assets/images/Zggae8wngb4Df3ekg7qKULnkDic_1.png 1836w',
+  '/assets/images/Zggae8wngb4Df3ekg7qKULnkDic_1.png 3674w',
+].join(', ');
+
+const heroImageSrc = '/assets/images/Zggae8wngb4Df3ekg7qKULnkDic.png';
+
+const landingCopy = 'Di Gumijus, setiap minuman dibuat dari perpaduan buah-buahan segar dan sayuran pilihan dengan resep yang hampir 90% diracik sendiri oleh tim Gumijus. Kami percaya satu jenis buah saja belum cukup, jadi setiap menu menggabungkan beberapa buah agar rasanya lebih fresh, seimbang, dan pastinya bikin nagih. Nggak cuma enak diminum, tapi juga jadi cara yang lebih mudah buat menikmati minuman sehat setiap hari.';
 ---
 
-<Layout title="Menu - GUMIJUS" description="Menu Gumijus" pathname="/menu">
+<Layout
+  title="Menu - GUMIJUS"
+  description="Menu Gumijus - minuman sehat dari buah dan sayuran segar"
+  pathname="/menu"
+>
   <Navbar pathname="/menu" />
-  <style is:global set:html={page.css}></style>
-  <main set:html={page.markup}></main>
+
+  <main class="menu-page relative isolate overflow-x-clip bg-[#FFFFFF]">
+    <!-- Landing view (visible by default) -->
+    <div id="view-landing" class="md:min-h-[calc(100vh-90px-120px)] md:flex md:items-center">
+      <section class="mx-auto w-full max-w-[1440px] px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-4 lg:px-12 lg:py-6 xl:px-16 xl:py-6 2xl:py-8">
+        <div id="menu-stage" class="relative mx-auto flex w-full max-w-[1332px] flex-col overflow-hidden rounded-[30px] bg-[#FD4720] min-h-[560px] md:h-[clamp(500px,calc(100vh-90px-120px-32px),640px)] md:min-h-0">
+
+          <section id="menu-landing" class="relative z-10 flex h-full flex-col lg:block">
+
+            <!-- Mobile layout wrapper -->
+            <div class="flex flex-col gap-4 px-5 pb-4 pt-7 sm:px-8 md:hidden">
+
+
+              <div class="min-h-[180px] rounded-[30px] bg-[#FFCA26] px-4 py-4 sm:px-6">
+                <div class="mx-auto flex w-full max-w-[323px] items-center justify-center">
+                  <img src={heroImageSrc} srcset={heroImageSrcset} sizes="(max-width: 567px) 68vw, 42vw" width="3674" height="4096" alt="" class="w-full max-w-[250px] sm:max-w-[290px]" />
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center justify-center text-center">
+                <div class="menu-title relative inline-block">
+                  <h1 class="font-['Baloo_2'] text-[42px] font-extrabold uppercase leading-[0.95] text-white sm:text-[56px]">GumiJus</h1>
+                </div>
+                <div class="menu-label mt-3 inline-flex h-10 w-[186px] items-center justify-center rounded-[10px] bg-[#FFCA26]">
+                  <p class="font-['Baloo_2'] text-[21px] font-bold uppercase leading-none text-white">menu</p>
+                </div>
+                <p class="menu-copy mt-4 mb-2 max-w-[420px] font-['Nunito'] text-[13px] font-semibold leading-[1.5] text-white sm:text-[14px]">{landingCopy}</p>
+                <button id="menu-open-trigger-mobile" type="button" class="inline-flex items-center justify-center gap-2.5 rounded-[5px] border-0 bg-[#FFCA26] px-4 py-2.5 cursor-pointer menu-cta-mobile self-center">
+                  <span class="font-['Nunito'] text-[14px] font-semibold leading-none text-white">Menu Gumijus</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Desktop content (flex layout for natural responsiveness) -->
+            <div class="hidden md:flex md:h-full md:items-center md:justify-center">
+              <div class="flex h-full w-full items-center gap-6 px-6 lg:gap-8 lg:px-8 xl:gap-10 xl:px-10 2xl:gap-12 2xl:px-12">
+                <!-- Left panel (yellow) -->
+                <div class="relative flex h-[clamp(340px,78%,520px)] w-[clamp(290px,36vw,520px)] flex-shrink-0 overflow-hidden rounded-[30px] bg-[#FFCA26]">
+                  
+
+                  <div class="absolute inset-0 flex items-center justify-center px-5 lg:px-6">
+                    <img src={heroImageSrc} srcset={heroImageSrcset} sizes="(min-width: 768px) min(420px, 36vw), 72vw" width="3674" height="4096" alt="" class="menu-hero h-auto w-full max-w-[340px] lg:max-w-[390px] xl:max-w-[430px] 2xl:max-w-[460px]" />
+                  </div>
+                </div>
+
+                <!-- Right content column -->
+                <div class="z-20 flex min-w-0 flex-1 flex-col items-start justify-center self-stretch py-10 md:max-w-[420px] md:py-0 lg:max-w-[477px]">
+                  <div class="menu-label flex h-10 w-[186px] items-center justify-center rounded-[10px] bg-[#FFCA26]">
+                    <p class="font-['Baloo_2'] text-[22px] font-bold uppercase leading-none text-white lg:text-[24px]">menu</p>
+                  </div>
+
+                  <div class="menu-title mt-4 lg:mt-5">
+                    <h1 class="font-['Baloo_2'] text-[56px] font-extrabold uppercase leading-[0.95] text-white xl:text-[68px] 2xl:text-[72px]">GUMIJUS</h1>
+                  </div>
+
+                  <p class="menu-copy my-6 w-full max-w-[430px] font-['Nunito'] text-[11px] font-semibold leading-[1.58] text-white lg:my-8 lg:text-[12px] lg:leading-[1.72] xl:max-w-[450px] 2xl:max-w-[477px]">
+                    {landingCopy}
+                  </p>
+
+                  <button id="menu-open-trigger" type="button" class="menu-cta-desktop mt-2 flex h-[38px] w-[136px] items-center justify-center gap-2.5 rounded-[5px] border-0 bg-[#FFCA26] px-[5px] pb-[7px] pt-[12px] pl-[3px] cursor-pointer z-20 lg:mt-3">
+                    <span class="font-['Nunito'] text-[14px] font-semibold leading-none text-white">Menu Gumijus</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- Menus view (hidden initially) — sibling of landing, no DOM overlap -->
+    <div id="view-menus" hidden>
+      <section class="mx-auto flex min-h-[calc(100dvh-64px)] w-full max-w-[1440px] flex-col px-4 py-10 sm:px-6 sm:py-12 md:px-10 lg:px-12 lg:py-14 xl:px-0">
+        <div class="relative flex flex-1 flex-col">
+          <Menus />
+        </div>
+      </section>
+    </div>
+  </main>
+
   <Footer />
 </Layout>
+
+<script>
+  const viewLanding = document.getElementById('view-landing');
+  const viewMenus = document.getElementById('view-menus');
+  const triggerDesktop = document.getElementById('menu-open-trigger');
+  const triggerMobile = document.getElementById('menu-open-trigger-mobile');
+
+  function openMenus() {
+    if (viewLanding && viewMenus) {
+      viewLanding.hidden = true;
+      viewMenus.hidden = false;
+    }
+  }
+
+  if (triggerDesktop) triggerDesktop.addEventListener('click', openMenus);
+  if (triggerMobile) triggerMobile.addEventListener('click', openMenus);
+</script>
+
+<style is:global>
+  @keyframes menu-fade-up {
+    from { opacity: 0.001; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes menu-scale-in {
+    from { opacity: 0.001; transform: translateY(-50%) scale(0.5); }
+    to   { opacity: 1; transform: translateY(-50%) scale(1); }
+  }
+
+  .menu-cta-desktop { animation: menu-fade-up 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .menu-cta-mobile { animation: menu-fade-up 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .menu-title     { animation: menu-fade-up 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .menu-label     { animation: menu-fade-up 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: 100ms; }
+  .menu-copy      { animation: menu-fade-up 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: 190ms; }
+  .menu-hero      { animation: menu-scale-in 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+  @media (max-width: 1023px) {
+    .menu-page > section {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-cta-desktop,
+    .menu-cta-mobile,
+    .menu-title,
+    .menu-label,
+    .menu-copy,
+    .menu-hero {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import Menus from '../components/Menus.astro';
+---
+
+<Layout
+  title="Menu - GUMIJUS"
+  description="Menu Gumijus - minuman sehat dari buah dan sayuran segar"
+  pathname="/menu"
+>
+  <Navbar pathname="/menu" />
+
+  <main class="menus-page relative isolate overflow-x-clip bg-[#FFFFFF]">
+    <section class="mx-auto flex min-h-[calc(100dvh-64px)] w-full max-w-[1440px] flex-col px-4 py-10 sm:px-6 sm:py-12 md:px-10 lg:px-12 lg:py-14 xl:px-0">
+      <div class="relative flex flex-1 flex-col">
+        <Menus />
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

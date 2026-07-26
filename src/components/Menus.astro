@@ -1,0 +1,247 @@
+---
+type MenuItem = {
+  name: string;
+  imageSrc: string;
+  imageSrcset: string;
+  width: number;
+  height: number;
+};
+
+type MenuGroup = {
+  id: string;
+  items: MenuItem[];
+};
+
+const menuGroups: MenuGroup[] = [
+  {
+    id: 'menu-1',
+    items: [
+      { name: 'Green Booster', imageSrc: '/assets/images/ZWB28HCfzHsayf5y69I3aE8QMU.jpg', imageSrcset: '/assets/images/ZWB28HCfzHsayf5y69I3aE8QMU_1.jpg 1018w, /assets/images/ZWB28HCfzHsayf5y69I3aE8QMU.jpg 1080w', width: 1080, height: 1086 },
+      { name: 'Balance Madness', imageSrc: '/assets/images/Du38325EnjvKEz4nHSwFsjVtA.jpg', imageSrcset: '/assets/images/Du38325EnjvKEz4nHSwFsjVtA_1.jpg 1022w, /assets/images/Du38325EnjvKEz4nHSwFsjVtA.jpg 1080w', width: 1080, height: 1080 },
+      { name: 'Tropical Slushie', imageSrc: '/assets/images/cy4bXTJ4jYni1DtNnC1Rgp3Jl8.jpg', imageSrcset: '/assets/images/cy4bXTJ4jYni1DtNnC1Rgp3Jl8_1.jpg 512w, /assets/images/cy4bXTJ4jYni1DtNnC1Rgp3Jl8_2.jpg 1024w, /assets/images/cy4bXTJ4jYni1DtNnC1Rgp3Jl8.jpg 1080w', width: 1080, height: 1080 },
+      { name: 'Wonder Berry', imageSrc: '/assets/images/pFFB6LbZTe18PFSot5wnVQH8Ic.jpg', imageSrcset: '/assets/images/pFFB6LbZTe18PFSot5wnVQH8Ic_1.jpg 1022w, /assets/images/pFFB6LbZTe18PFSot5wnVQH8Ic.jpg 1080w', width: 1080, height: 1080 },
+      { name: 'Mango Tango', imageSrc: '/assets/images/ZWB28HCfzHsayf5y69I3aE8QMU.jpg', imageSrcset: '/assets/images/ZWB28HCfzHsayf5y69I3aE8QMU_1.jpg 1018w, /assets/images/ZWB28HCfzHsayf5y69I3aE8QMU.jpg 1080w', width: 1080, height: 1086 },
+      { name: 'Peachee Berry', imageSrc: '/assets/images/b62GdoPeJm68QaGw5MIGFUazRhE.jpg', imageSrcset: '/assets/images/b62GdoPeJm68QaGw5MIGFUazRhE_1.jpg 512w, /assets/images/b62GdoPeJm68QaGw5MIGFUazRhE_2.jpg 1024w, /assets/images/b62GdoPeJm68QaGw5MIGFUazRhE.jpg 1080w', width: 1080, height: 1080 },
+      { name: 'Extra Orange', imageSrc: '/assets/images/Ard6GylVenrpskFRsbcptC2S0.jpg', imageSrcset: '/assets/images/Ard6GylVenrpskFRsbcptC2S0_1.jpg 512w, /assets/images/Ard6GylVenrpskFRsbcptC2S0_2.jpg 1024w, /assets/images/Ard6GylVenrpskFRsbcptC2S0.jpg 1080w', width: 1080, height: 1080 },
+      { name: 'Summertime Punch', imageSrc: '/assets/images/Rn3KOB0xUYKD1gLWStWmKmIBvFA.jpg', imageSrcset: '/assets/images/Rn3KOB0xUYKD1gLWStWmKmIBvFA_1.jpg 512w, /assets/images/Rn3KOB0xUYKD1gLWStWmKmIBvFA_2.jpg 1024w, /assets/images/Rn3KOB0xUYKD1gLWStWmKmIBvFA.jpg 1080w', width: 1080, height: 1080 },
+    ],
+  },
+  {
+    id: 'menu-2',
+    items: [
+      { name: 'Dragon Minana', imageSrc: '/assets/images/rM0TtheNeUE7MaLfaeF3ZxuOI.jpg', imageSrcset: '/assets/images/rM0TtheNeUE7MaLfaeF3ZxuOI_1.jpg 512w, /assets/images/rM0TtheNeUE7MaLfaeF3ZxuOI_2.jpg 1024w, /assets/images/rM0TtheNeUE7MaLfaeF3ZxuOI.jpg 1080w', width: 1080, height: 1072 },
+      { name: 'Strawberry Smoothie', imageSrc: '/assets/images/g6vOZG1uicHkygtPGFJKxELaE.jpg', imageSrcset: '/assets/images/g6vOZG1uicHkygtPGFJKxELaE_1.jpg 512w, /assets/images/g6vOZG1uicHkygtPGFJKxELaE_2.jpg 1024w, /assets/images/g6vOZG1uicHkygtPGFJKxELaE.jpg 1070w', width: 1070, height: 1070 },
+      { name: 'Raspberry Smoothie', imageSrc: '/assets/images/gGdIDbSbNbTdqFCKE8rx9di6lTA.jpg', imageSrcset: '/assets/images/gGdIDbSbNbTdqFCKE8rx9di6lTA_1.jpg 512w, /assets/images/gGdIDbSbNbTdqFCKE8rx9di6lTA_2.jpg 1024w, /assets/images/gGdIDbSbNbTdqFCKE8rx9di6lTA.jpg 1080w', width: 1080, height: 1080 },
+      { name: 'Double Berry Smoothie', imageSrc: '/assets/images/2htn6Zwoz9GoLNtr1kwqi6KGCg.jpg', imageSrcset: '/assets/images/2htn6Zwoz9GoLNtr1kwqi6KGCg_1.jpg 512w, /assets/images/2htn6Zwoz9GoLNtr1kwqi6KGCg_2.jpg 1024w, /assets/images/2htn6Zwoz9GoLNtr1kwqi6KGCg.jpg 1080w', width: 1080, height: 1080 },
+      { name: 'Triple Berry Smoothie', imageSrc: '/assets/images/jRRSRctmfH1HrUvZYM9aYTQ2PHI.jpg', imageSrcset: '/assets/images/jRRSRctmfH1HrUvZYM9aYTQ2PHI_1.jpg 512w, /assets/images/jRRSRctmfH1HrUvZYM9aYTQ2PHI_2.jpg 1024w, /assets/images/jRRSRctmfH1HrUvZYM9aYTQ2PHI.jpg 1072w', width: 1072, height: 1072 },
+      { name: 'Apple Crumble', imageSrc: '/assets/images/ciBJ6LAu9HLDQU6698F2kKtMGI.jpg', imageSrcset: '/assets/images/ciBJ6LAu9HLDQU6698F2kKtMGI_1.jpg 512w, /assets/images/ciBJ6LAu9HLDQU6698F2kKtMGI_2.jpg 1024w, /assets/images/ciBJ6LAu9HLDQU6698F2kKtMGI.jpg 1080w', width: 1080, height: 1080 },
+      { name: 'Guava Berry', imageSrc: '/assets/images/ILiflOUFcS74wZtPyV9bH82acI.jpg', imageSrcset: '/assets/images/ILiflOUFcS74wZtPyV9bH82acI_1.jpg 512w, /assets/images/ILiflOUFcS74wZtPyV9bH82acI_2.jpg 1024w, /assets/images/ILiflOUFcS74wZtPyV9bH82acI.jpg 1076w', width: 1076, height: 1072 },
+      { name: 'Blackberry Smoothie', imageSrc: '/assets/images/L7sj1EM01hhb902zuqSFHLsruE.jpg', imageSrcset: '/assets/images/L7sj1EM01hhb902zuqSFHLsruE_1.jpg 512w, /assets/images/L7sj1EM01hhb902zuqSFHLsruE_2.jpg 1024w, /assets/images/L7sj1EM01hhb902zuqSFHLsruE.jpg 1073w', width: 1073, height: 1064 },
+    ],
+  },
+  {
+    id: 'menu-3',
+    items: [
+      { name: 'Strawberry Yogurt', imageSrc: '/assets/images/Qr6fh9ULwWAzMqtsV73uj6nYhMM.png', imageSrcset: '/assets/images/Qr6fh9ULwWAzMqtsV73uj6nYhMM_1.png 512w, /assets/images/Qr6fh9ULwWAzMqtsV73uj6nYhMM_2.png 1024w, /assets/images/Qr6fh9ULwWAzMqtsV73uj6nYhMM.png 1144w', width: 1144, height: 1144 },
+      { name: 'Mango Horenzo Yogurt', imageSrc: '/assets/images/LZN8NHgMuUgkRFWPtsyB3MAF0.jpg', imageSrcset: '/assets/images/LZN8NHgMuUgkRFWPtsyB3MAF0_2.jpg 512w, /assets/images/LZN8NHgMuUgkRFWPtsyB3MAF0_1.jpg 1024w, /assets/images/LZN8NHgMuUgkRFWPtsyB3MAF0.jpg 1080w', width: 1080, height: 1080 },
+      { name: 'Mango Yogurt', imageSrc: '/assets/images/qLAjLmtWcNjvRwcS4NN4LcaXJX4.jpg', imageSrcset: '/assets/images/qLAjLmtWcNjvRwcS4NN4LcaXJX4_1.jpg 512w, /assets/images/qLAjLmtWcNjvRwcS4NN4LcaXJX4_2.jpg 1024w, /assets/images/qLAjLmtWcNjvRwcS4NN4LcaXJX4.jpg 1080w', width: 1080, height: 1080 },
+      { name: 'Simple Mango', imageSrc: '/assets/images/lcDgT7N6GxMvttOnE75BSquZ6I.png', imageSrcset: '/assets/images/lcDgT7N6GxMvttOnE75BSquZ6I.png 768w', width: 768, height: 768 },
+      { name: 'Simple Guava', imageSrc: '/assets/images/D0dolRyNzLWOgNtg9EvUWFUK8.png', imageSrcset: '/assets/images/D0dolRyNzLWOgNtg9EvUWFUK8_1.png 512w, /assets/images/D0dolRyNzLWOgNtg9EvUWFUK8.png 784w', width: 784, height: 784 },
+      { name: 'Horenzo Yogurt', imageSrc: '/assets/images/hg3NsiiNGoIcUkwGC2MYSgQmXPA.jpg', imageSrcset: '/assets/images/hg3NsiiNGoIcUkwGC2MYSgQmXPA_1.jpg 512w, /assets/images/hg3NsiiNGoIcUkwGC2MYSgQmXPA_2.jpg 1024w, /assets/images/hg3NsiiNGoIcUkwGC2MYSgQmXPA.jpg 1080w', width: 1080, height: 1080 },
+      { name: 'Blackberry Yogurt', imageSrc: '/assets/images/v0kQFiFmzhc5kZxE8Uit8So63g.jpg', imageSrcset: '/assets/images/v0kQFiFmzhc5kZxE8Uit8So63g_1.jpg 512w, /assets/images/v0kQFiFmzhc5kZxE8Uit8So63g_2.jpg 1024w, /assets/images/v0kQFiFmzhc5kZxE8Uit8So63g.jpg 1080w', width: 1080, height: 1080 },
+      { name: 'Triple Berry Yogurt', imageSrc: '/assets/images/gP3ytQcZOKRVsWAAPDpqS8PQyKg.jpg', imageSrcset: '/assets/images/gP3ytQcZOKRVsWAAPDpqS8PQyKg_1.jpg 512w, /assets/images/gP3ytQcZOKRVsWAAPDpqS8PQyKg_2.jpg 1024w, /assets/images/gP3ytQcZOKRVsWAAPDpqS8PQyKg.jpg 1080w', width: 1080, height: 1080 },
+    ],
+  },
+];
+---
+
+  <div class="menus-shell relative flex h-full flex-1 flex-col overflow-visible rounded-[30px] bg-[#FFCA26] px-5 pb-10 pt-8 sm:px-8 md:px-12 2xl:h-[784px] 2xl:overflow-hidden 2xl:px-0 2xl:pb-6 2xl:pt-0">
+  <div class="relative z-10 flex flex-col px-0 py-0 lg:h-full">
+    <div class="menus-header flex flex-col items-center justify-center gap-1 pt-4 text-center lg:gap-2 lg:pt-[24px] 2xl:pt-[24px]">
+      <h2 class="font-['Baloo_2'] text-[42px] font-extrabold uppercase leading-[0.95] text-white sm:text-[56px] lg:text-[64px] 2xl:text-[72px]">
+        Gumijus
+      </h2>
+
+      <div class="menus-label relative flex h-8 w-[160px] items-center justify-center rounded-[10px] bg-[#FD4720] lg:h-10 lg:w-[186px]">
+        <p class="font-['Baloo_2'] text-[18px] font-bold uppercase leading-none text-white lg:text-[21px] 2xl:text-[24px]">
+          menu
+        </p>
+      </div>
+
+      <div class="menus-nav mt-1 flex items-center gap-4 lg:absolute lg:right-[76px] lg:top-[32px] lg:mt-0">
+        <button type="button" class="menus-nav-button" data-menu-dir="prev" aria-label="Previous menu group">
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M0 21L31.5 2.81347L31.5 39.1865L0 21Z" fill="#FD4720"></path>
+          </svg>
+        </button>
+        <button type="button" class="menus-nav-button" data-menu-dir="next" aria-label="Next menu group">
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M42 21L10.5 39.1865L10.5 2.81347L42 21Z" fill="#FD4720"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="menus-groups mt-6 lg:mt-[10px] 2xl:mt-[10px]">
+      {menuGroups.map((group, groupIndex) => (
+        <div class:list={["menu-group", groupIndex !== 0 && 'is-hidden']} data-menu-group={group.id}>
+          <div class="menu-grid">
+            {group.items.map((item) => (
+              <article class="menu-card">
+                <div class="menu-card__media">
+                  <img
+                    src={item.imageSrc}
+                    srcset={item.imageSrcset}
+                    sizes="(max-width: 767px) min(72vw, 280px), (max-width: 1279px) min(38vw, 280px), 286px"
+                    width={item.width}
+                    height={item.height}
+                    alt=""
+                    class="menu-card__image"
+                  />
+                </div>
+                <p class="menu-card__title font-['Nunito'] text-[20px] font-bold leading-[1.1] text-white">
+                  {item.name}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const groups = Array.from(document.querySelectorAll('[data-menu-group]'));
+  const navButtons = Array.from(document.querySelectorAll('[data-menu-dir]'));
+  let activeIndex = 0;
+
+  const setActiveGroup = (nextIndex) => {
+    activeIndex = (nextIndex + groups.length) % groups.length;
+    groups.forEach((group, index) => {
+      const visible = index === activeIndex;
+      group.classList.toggle('is-hidden', !visible);
+      group.setAttribute('aria-hidden', String(!visible));
+    });
+  };
+
+  navButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const direction = button.getAttribute('data-menu-dir');
+      setActiveGroup(activeIndex + (direction === 'next' ? 1 : -1));
+    });
+  });
+
+  setActiveGroup(0);
+</script>
+
+<style is:global>
+  .menus-nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .menu-group.is-hidden {
+    display: none;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 28px 28px;
+    justify-items: center;
+  }
+
+  .menu-card {
+    position: relative;
+    width: 286px;
+    min-height: 334px;
+  }
+
+  .menu-card__media {
+    position: relative;
+    overflow: visible;
+    width: 286px;
+  }
+
+  .menu-card__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .menu-card__title {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    width: calc(100% - 24px);
+    transform: translateX(-50%);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .menu-grid {
+      grid-template-columns: repeat(2, minmax(0, 286px));
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .menus-groups {
+      padding-inline: 48px;
+    }
+
+    .menu-grid {
+      grid-template-columns: repeat(4, minmax(0, 270px));
+      row-gap: 10px;
+      column-gap: 8px;
+      justify-content: space-between;
+    }
+
+    .menu-card {
+      width: 270px;
+      min-height: 270px;
+    }
+
+    .menu-card__media {
+      width: 270px;
+    }
+
+    .menu-card__title {
+      bottom: 10px;
+      font-size: 18px;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .menus-groups {
+      padding-inline: 48px;
+    }
+
+    .menu-grid {
+      grid-template-columns: repeat(4, minmax(0, 286px));
+      row-gap: 14px;
+      column-gap: 8px;
+      justify-content: space-between;
+    }
+
+    .menu-card {
+      width: 286px;
+      min-height: 294px;
+    }
+
+    .menu-card__media {
+      width: 286px;
+    }
+
+    .menu-card__title {
+      bottom: 12px;
+    }
+  }
+</style>
