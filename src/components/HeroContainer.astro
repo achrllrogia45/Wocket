@@ -1,0 +1,33 @@
+---
+interface Props {
+  id?: string;
+  backgroundColor?: string;
+  fullscreen?: boolean;
+}
+
+const { id, backgroundColor = '#FD4720', fullscreen = false } = Astro.props;
+---
+
+{
+  fullscreen ? (
+    <section class="mx-auto flex w-full flex-1 flex-col p-[5vh]">
+      <div
+        id={id}
+        class="relative mx-auto flex w-full flex-1 flex-col overflow-hidden rounded-[30px]"
+        style={`background-color: ${backgroundColor};`}
+      >
+        <slot />
+      </div>
+    </section>
+  ) : (
+    <section class="mx-auto w-full max-w-[1440px] px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-4 lg:px-12 lg:py-6 xl:px-16 xl:py-6 2xl:py-8">
+      <div
+        id={id}
+        class="relative mx-auto flex w-full max-w-[1332px] flex-col overflow-hidden rounded-[30px] min-h-[560px] md:h-[clamp(500px,calc(100vh-90px-120px-32px),640px)] md:min-h-0"
+        style={`background-color: ${backgroundColor};`}
+      >
+        <slot />
+      </div>
+    </section>
+  )
+}
