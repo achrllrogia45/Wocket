@@ -3,14 +3,15 @@ interface Props {
   id?: string;
   backgroundColor?: string;
   fullscreen?: boolean;
+  class?: string;
 }
 
-const { id, backgroundColor = '#FD4720', fullscreen = false } = Astro.props;
+const { id, backgroundColor = 'var(--color-brand-red)', fullscreen = false, class: className = '' } = Astro.props;
 ---
 
 {
   fullscreen ? (
-    <section class="mx-auto flex w-full flex-1 flex-col p-[5vh]">
+    <section class={`mx-auto flex min-h-0 w-full flex-1 flex-col p-[3vh] ${className}`}>
       <div
         id={id}
         class="relative mx-auto flex w-full flex-1 flex-col overflow-hidden rounded-[30px]"
