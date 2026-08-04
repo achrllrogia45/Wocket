@@ -6,6 +6,7 @@ dist/
 
 # dependencies
 node_modules/
+graphify-out
 
 # logs
 npm-debug.log*
@@ -26,3 +27,5 @@ pnpm-debug.log*
 # agent
 AGENTS.md
 CLAUDE.md
+.codegraph
+.claude

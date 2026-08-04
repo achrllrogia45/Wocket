@@ -39,11 +39,13 @@ body {
   background: var(--color-bg-page);
 }
 
-body > main {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
+@media (min-width: 768px) {
+  body > main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
 }
 
 a {
