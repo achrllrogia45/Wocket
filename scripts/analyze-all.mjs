@@ -17,7 +17,7 @@ pages.forEach(page => {
     if (clean.length > 3 && !texts.includes(clean)) texts.push(clean);
   }
   console.log('--- TEXT ---');
-  texts.forEach((s, i) => console.log('  ' + (i+1) + '. "' + s + '"'));
+  texts.forEach((s, i) => console.log('  ' + (i + 1) + '. "' + s + '"'));
 
   const imgRe = /<img[^>]*src="([^"]+)"/g;
   let img;
