@@ -19,8 +19,8 @@ const instagramIconSrc = '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.png';
 >
   <Navbar pathname="/kontak" />
 
-  <main class="theme-page-bg relative isolate flex flex-col md:min-h-0 md:flex-1 md:overflow-hidden">
-    <div class="grid grid-rows-[32vh_auto] md:min-h-0 md:flex-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-1">
+  <main class="theme-page-bg relative isolate flex flex-1 flex-col md:min-h-0 md:overflow-hidden">
+    <div class="grid grid-rows-[32vh_1fr] flex-1 md:min-h-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-1">
       <!-- LEFT: Hero image in its own HeroContainer, same split pattern as lokasi -->
       <div class="flex flex-col overflow-hidden md:min-h-0 md:col-start-1 md:row-start-1">
         <HeroContainer fullscreen backgroundColor="var(--color-brand-red)" class="h-full p-[3vh]" innerClass="h-full">
@@ -43,7 +43,7 @@ const instagramIconSrc = '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.png';
       <!-- RIGHT: Contact text in its own HeroContainer, same split pattern as lokasi -->
       <div class="flex flex-col overflow-visible md:min-h-0 md:overflow-hidden md:col-start-2 md:row-start-1">
         <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-cream)" class="p-[3vh]" innerClass="overflow-visible md:overflow-hidden">
-          <div class="flex w-full flex-col justify-center overflow-visible px-[4vh] py-[1vh] theme-brand-text md:min-h-0 md:flex-1 md:overflow-hidden md:px-[1vh] md:py-[3vh]">
+          <div class="flex w-full flex-col justify-center overflow-visible px-[4vh] py-[1vh] theme-brand-text flex-1 md:min-h-0 md:overflow-hidden md:px-[1vh] md:py-[3vh]">
             <div class="kontak-appear-scale inline-flex h-10 w-[186px] origin-left items-center rounded-[10px] theme-brand-bg pl-12">
               <h2 class="font-['Baloo_2'] text-[24px] font-bold uppercase leading-none theme-cream-text">Kontak</h2>
             </div>
