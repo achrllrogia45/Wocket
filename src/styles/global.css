@@ -36,7 +36,7 @@ body {
   background: var(--color-bg-page);
 }
 
-@media (min-width: 1024px) and (min-height: 850px) {
+@media (min-width: 1440px) and (min-height: 900px) {
   body > main {
     display: flex;
     flex-direction: column;
