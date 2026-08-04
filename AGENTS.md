@@ -240,6 +240,22 @@ Recommended page ownership:
 
 `/tentang-kami` remains coordinator-owned until the user explicitly delegates further fidelity work on that page.
 
+### Commit identity convention
+
+Every commit must carry the identity of the actor who created it. Set the machine/global default in `~/.gitconfig` and override per-repo (`git config --local`) when another actor commits.
+
+| Identity | Git config (name / email) | Used by |
+|---|---|---|
+| `catred` | `catred <home@catred.web.id>` | This server machine — global/unattributed default |
+| `hilman-pc` | `hilman-pc <hilman@pc.local>` | Manz's local PC commits |
+| `sisyphus` | `sisyphus <sis@catred.web.id>` | Sisyphus agent commits |
+| `claudecode` | `claudecode <claude@catred.web.id>` | Claude Code agent commits |
+
+Rules:
+- Before committing, check `git config user.name && git config user.email` and confirm it matches who is committing.
+- Add new rows to the table when a new machine or agent starts committing.
+- Do not reuse another actor's identity for attribution clarity.
+
 ### User's build system
 - User handles builds themselves (`npm run dev` / `npm run preview`)
 - **NEVER run `npm run build`** unless explicitly asked
