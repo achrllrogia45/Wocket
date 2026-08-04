@@ -1,7 +1,6 @@
 ---
 const { class: className = '', variant = 'pattern' } = Astro.props;
 const SRC = '/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png';
-const decorativeLogoSrcset = ['770w', '1541w', '2292w'].map((w) => `${SRC} ${w}`).join(', ');
 
 // variant="pattern": 5x3 staggered grid (all rows 5 logos, odd rows indented half a column).
 // variant="scattered": original 3-logo Framer placement (used on kontak behind the phone art).
@@ -33,7 +32,6 @@ if (variant === 'scattered') {
     logos.map((logo) => (
       <img
         src={SRC}
-        srcset={decorativeLogoSrcset}
         sizes="200px"
         width="2292"
         height="3045"

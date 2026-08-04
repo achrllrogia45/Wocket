@@ -5,23 +5,11 @@ import Footer from '../components/Footer.astro';
 import HeroContainer from '../components/HeroContainer.astro';
 import DecorativeLogo from '../components/DecorativeLogo.astro';
 
-const heroSrcset = [
-  '/assets/images/oAFnTv3olgVw5FObYDZcQeFO7zc_1.png 721w',
-  '/assets/images/oAFnTv3olgVw5FObYDZcQeFO7zc_1.png 1443w',
-  '/assets/images/oAFnTv3olgVw5FObYDZcQeFO7zc_1.png 2887w',
-].join(', ');
+const heroSrc = '/assets/images/oAFnTv3olgVw5FObYDZcQeFO7zc_1.png';
 
-const xIconSrcset = [
-  '/assets/images/xyHp2x2OkkDhDAbBvtBh5q1UMI.png 1001w',
-  '/assets/images/xyHp2x2OkkDhDAbBvtBh5q1UMI.png 2002w',
-  '/assets/images/xyHp2x2OkkDhDAbBvtBh5q1UMI.png 4004w',
-].join(', ');
+const xIconSrc = '/assets/images/xyHp2x2OkkDhDAbBvtBh5q1UMI.png';
 
-const instagramIconSrcset = [
-  '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.png 1022w',
-  '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.png 2044w',
-  '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.png 4088w',
-].join(', ');
+const instagramIconSrc = '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.png';
 ---
 
 <Layout
@@ -40,8 +28,7 @@ const instagramIconSrcset = [
           <div class="kontak-appear-scale relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
 
             <img
-              src="/assets/images/oAFnTv3olgVw5FObYDZcQeFO7zc_1.png"
-              srcset={heroSrcset}
+              src={heroSrc}
               sizes="(max-width: 767px) min(74vw, 320px), 50vw"
               width="2887"
               height="4096"
@@ -61,7 +48,7 @@ const instagramIconSrcset = [
               <h2 class="font-['Baloo_2'] text-[24px] font-bold uppercase leading-none theme-cream-text">Kontak</h2>
             </div>
 
-            <h1 class="kontak-appear-fade mt-4 font-['Baloo_2'] text-[52px] font-extrabold uppercase leading-[0.95] theme-brand-text xl:text-[72px]">
+            <h1 class="kontak-appear-fade mt-4 font-['Baloo_2'] text-[52px] font-extrabold uppercase leading-[0.95] theme-brand-text sm:text-[60px] lg:text-[72px]">
               Gumijus
             </h1>
 
@@ -82,7 +69,7 @@ const instagramIconSrcset = [
 
               <div class="kontak-appear-fade max-w-[398px] [animation-delay:340ms]">
                 <p class="font-['Nunito'] text-[16px] font-extrabold uppercase tracking-[-0.02em] theme-brand-text md:text-[18px]">ALAMAT UTAMA:</p>
-                <p class="font-['Nunito'] text-[14px] font-semibold leading-[1.45] tracking-[-0.02em] theme-brand-text md:text-[18px] md:[text-align:justify]">
+                <p class="font-['Nunito'] text-[16px] font-semibold leading-[1.45] tracking-[-0.02em] theme-brand-text md:text-[18px] md:[text-align:justify]">
                   Ruko NonStop, Jl. Tubagus Ismail No.40, Sekeloa, Kecamatan Coblong, Kota Bandung, Jawa Barat 40134
                 </p>
               </div>
@@ -90,12 +77,12 @@ const instagramIconSrcset = [
               <svg width="413" height="11" viewBox="-3 -3 413 11" fill="none" aria-hidden="true" class="kontak-appear-fade theme-brand-text block h-auto w-full max-w-[413px] [animation-delay:400ms]"><path d="M0 2.5H407" stroke="currentColor" stroke-width="5"></path></svg>
 
               <div class="flex items-center justify-between gap-8">
-                <a href="https://www.instagram.com/gumijus" target="_blank" rel="noopener" class="kontak-appear-scale flex items-center gap-2 font-['Nunito'] text-[14px] font-bold uppercase leading-[1.2] theme-brand-text no-underline [animation-delay:460ms] md:text-[18px]" aria-label="Instagram Gumijus">
-                  <img src="/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.png" srcset={instagramIconSrcset} sizes="33px" width="4088" height="4096" alt="" class="h-auto w-[28px] object-cover md:w-[33px]" />
+                <a href="https://www.instagram.com/gumijus" target="_blank" rel="noopener" class="kontak-appear-scale flex items-center gap-2 font-['Nunito'] text-[16px] font-bold uppercase leading-[1.2] theme-brand-text no-underline [animation-delay:460ms] md:text-[18px]" aria-label="Instagram Gumijus">
+                  <img src={instagramIconSrc} sizes="33px" width="4088" height="4096" alt="" class="h-auto w-[28px] object-cover md:w-[33px]" />
                   <span>@Gumijus</span>
                 </a>
-                <a href="https://x.com/gumijus" target="_blank" rel="noopener" class="kontak-appear-fade flex items-center gap-2 font-['Nunito'] text-[14px] font-bold uppercase leading-[1.2] theme-brand-text no-underline [animation-delay:520ms] md:text-[18px]" aria-label="X Gumijus">
-                  <img src="/assets/images/xyHp2x2OkkDhDAbBvtBh5q1UMI.png" srcset={xIconSrcset} sizes="27px" width="4004" height="4096" alt="" class="h-auto w-[24px] object-cover md:w-[27px]" />
+                <a href="https://x.com/gumijus" target="_blank" rel="noopener" class="kontak-appear-fade flex items-center gap-2 font-['Nunito'] text-[16px] font-bold uppercase leading-[1.2] theme-brand-text no-underline [animation-delay:520ms] md:text-[18px]" aria-label="X Gumijus">
+                  <img src={xIconSrc} sizes="27px" width="4004" height="4096" alt="" class="h-auto w-[24px] object-cover md:w-[27px]" />
                   <span>@Gumijus</span>
                 </a>
               </div>
@@ -157,28 +144,6 @@ const instagramIconSrcset = [
     opacity: 1;
     animation: kontak-scale-rotate 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
     transform-origin: center center;
-  }
-
-  @media (max-width: 767px) {
-    html,
-    body {
-      height: auto;
-      min-height: 100dvh;
-      overflow: visible;
-    }
-  }
-
-  @media (min-width: 768px) {
-    html,
-    body {
-      height: 100dvh;
-      overflow: hidden;
-    }
-  }
-
-  body > header,
-  body > footer {
-    flex-shrink: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
