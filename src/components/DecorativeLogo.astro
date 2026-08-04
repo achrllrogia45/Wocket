@@ -1,0 +1,48 @@
+---
+const { class: className = '', variant = 'pattern' } = Astro.props;
+const SRC = '/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png';
+const decorativeLogoSrcset = ['770w', '1541w', '2292w'].map((w) => `${SRC} ${w}`).join(', ');
+
+// variant="pattern": 5x3 staggered grid (all rows 5 logos, odd rows indented half a column).
+// variant="scattered": original 3-logo Framer placement (used on kontak behind the phone art).
+// Same src for every img => browser fetches the image ONCE, then renders from cache.
+const logos = [];
+if (variant === 'scattered') {
+  logos.push(
+    { left: 18, top: 52, size: 'w-[61%]', extra: '' },
+    { left: -22, top: -8, size: 'w-[61%]', extra: '' },
+    { left: 68, top: -22, size: 'w-[61%]', extra: '' },
+  );
+} else {
+  const COLS = 5;
+  const ROWS = 3;
+  const colGap = 100 / COLS; // 20 (%)
+  const rowGap = 100 / ROWS; // 33.33 (%)
+  const stagger = colGap / 2; // 10 (%)
+  for (let r = 0; r < ROWS; r++) {
+    const offset = r % 2 === 1 ? stagger : 0;
+    for (let c = 0; c < COLS; c++) {
+      logos.push({ left: c * colGap + offset, top: r * rowGap, size: 'w-[12%]', extra: '-translate-x-1/2 -translate-y-1/2' });
+    }
+  }
+}
+---
+
+<div class={`pointer-events-none absolute inset-0 opacity-[0.38] ${className}`} aria-hidden="true">
+  {
+    logos.map((logo) => (
+      <img
+        src={SRC}
+        srcset={decorativeLogoSrcset}
+        sizes="200px"
+        width="2292"
+        height="3045"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class={`absolute h-auto ${logo.size} object-contain opacity-[0.48] ${logo.extra}`}
+        style={`left:${logo.left}%; top:${logo.top}%`}
+      />
+    ))
+  }
+</div>

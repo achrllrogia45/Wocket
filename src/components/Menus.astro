@@ -12,6 +12,7 @@ type MenuGroup = {
 };
 
 import HeroContainer from './HeroContainer.astro';
+import DecorativeLogo from '../components/DecorativeLogo.astro';
 
 const menuGroups: MenuGroup[] = [
   {
@@ -57,8 +58,9 @@ const menuGroups: MenuGroup[] = [
 ---
 
 <HeroContainer backgroundColor="var(--color-bg-panel-yellow)" fullscreen>
-<div data-menus-root class="flex h-full min-h-0 flex-1 flex-col overflow-hidden px-[3vh] pt-[3vh] pb-[2.2vh]">
-  <div class="flex h-full min-h-0 w-full flex-col gap-3 overflow-hidden lg:gap-3">
+            <DecorativeLogo variant="scattered" class="rotate-[48deg]"/>
+<div data-menus-root class="flex flex-col px-[3vh] pt-[3vh] pb-[2.2vh] md:h-full md:min-h-0 md:flex-1 md:overflow-hidden">
+  <div class="flex w-full flex-col gap-3 md:h-full md:min-h-0 md:overflow-hidden lg:gap-3">
     <div class="flex items-center justify-between gap-2">
       <div class="inline-flex items-center justify-center rounded-[10px] theme-brand-bg px-4 py-2 sm:px-5 lg:h-8 lg:w-[156px] lg:px-0">
         <p class="font-['Baloo_2'] text-[20px] font-bold uppercase leading-none theme-inverse-text sm:text-[21px] lg:text-[20px]">
@@ -90,19 +92,19 @@ const menuGroups: MenuGroup[] = [
       </div>
     </div>
 
-    <div class="min-h-0 flex-1 overflow-hidden">
+    <div class="md:min-h-0 md:flex-1 md:overflow-hidden">
       {menuGroups.map((group, groupIndex) => (
         <div
-          class="menu-group h-full w-full"
+          class="menu-group w-full md:h-full"
           data-menu-group={group.id}
           aria-hidden={groupIndex === 0 ? 'false' : 'true'}
           hidden={groupIndex !== 0}
         >
-          <div data-menu-grid class="grid h-full w-full grid-cols-2 grid-rows-4 gap-x-3 gap-y-3 md:grid-cols-4 md:grid-rows-2 md:gap-x-3 md:gap-y-4 lg:gap-x-5 lg:gap-y-5">
+          <div data-menu-grid class="grid w-full grid-cols-2 gap-x-3 gap-y-3 md:h-full md:grid-cols-4 md:grid-rows-2 md:gap-x-3 md:gap-y-4 lg:gap-x-5 lg:gap-y-5">
             {group.items.map((item) => (
-              <article class="flex h-full min-h-0 w-full flex-col items-center justify-center gap-1 overflow-hidden lg:gap-1.5">
-                <div class="flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden [container-type:size]">
-                  <div class="relative aspect-square w-[min(100%,100cqh)] rounded-[20px] overflow-hidden">
+              <article class="flex w-full flex-col items-center justify-center gap-1 overflow-hidden md:h-full md:min-h-0 lg:gap-1.5">
+                <div class="flex w-full items-center justify-center overflow-hidden md:min-h-0 md:flex-1 md:[container-type:size]">
+                  <div class="relative aspect-square w-full rounded-[20px] overflow-hidden md:w-[min(100%,100cqh)]">
                     <img
                       src={item.imageSrc}
                       sizes="(max-width: 767px) 44vw, (max-width: 1023px) 23vw, 25vw"
