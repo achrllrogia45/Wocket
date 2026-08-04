@@ -4,6 +4,12 @@ dist/
 # generated types
 .astro/
 
+# syncthing
+*.sync-conflict-*
+.syncthing
+.syncthing.*
+
+
 # dependencies
 node_modules/
 graphify-out
