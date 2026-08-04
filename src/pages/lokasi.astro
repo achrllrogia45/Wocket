@@ -64,11 +64,11 @@ const locations = [
               <p class="font-['Baloo_2'] text-[24px] font-bold uppercase leading-none text-white">Lokasi</p>
             </div>
 
-            <h1 class="font-['Baloo_2'] text-[72px] font-extrabold uppercase leading-[0.95] theme-brand-text">
+            <h1 class="font-['Baloo_2'] text-[52px] font-extrabold uppercase leading-[0.95] theme-brand-text sm:text-[60px] lg:text-[72px]">
               GUMIJUS
             </h1>
 
-            <p class="max-w-[450px] font-['Nunito'] text-[12px] font-semibold leading-[1.7] theme-brand-text">
+            <p class="max-w-[450px] font-['Nunito'] text-[14px] font-semibold leading-[1.7] theme-brand-text">
               Kunjungi outlet Gumijus terdekat dan nikmati minuman segar dari buah dan sayuran pilihan yang hampir 90% diracik sendiri oleh tim Gumijus.
             </p>
             <div class="flex flex-col gap-1.5">
@@ -77,7 +77,7 @@ const locations = [
                   href={item.href}
                   target="_blank"
                   rel="noopener"
-                  class="font-['Nunito'] text-[12px] font-semibold leading-[1.7] theme-brand-text no-underline transition-opacity duration-200 hover:opacity-70"
+                  class="font-['Nunito'] text-[14px] font-semibold leading-[1.7] theme-brand-text no-underline transition-opacity duration-200 hover:opacity-70"
                 >
                   {item.text}
                 </a>
@@ -107,20 +107,3 @@ const locations = [
 
   <Footer />
 </Layout>
-
-<style is:global>
-  @keyframes lokasi-fade-up {
-    from { opacity: 0.001; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes lokasi-scale-in {
-    from { opacity: 0.001; transform: scale(0.5); }
-    to   { opacity: 1; transform: scale(1); }
-  }
-
-  @keyframes lokasi-scale-in-y-center {
-    from { opacity: 0.001; transform: translateY(-50%) scale(0.5); }
-    to   { opacity: 1; transform: translateY(-50%) scale(1); }
-  }
-</style>

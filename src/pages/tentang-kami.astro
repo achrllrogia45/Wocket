@@ -5,12 +5,7 @@ import Footer from '../components/Footer.astro';
 import HeroContainer from '../components/HeroContainer.astro';
 import DecorativeLogo from '../components/DecorativeLogo.astro';
 
-const productSrcset = [
-  '/assets/images/5gTEgYt78K3smoAKsbtkGrIAMw.png 512w',
-  '/assets/images/5gTEgYt78K3smoAKsbtkGrIAMw.png 1024w',
-  '/assets/images/5gTEgYt78K3smoAKsbtkGrIAMw.png 2048w',
-  '/assets/images/5gTEgYt78K3smoAKsbtkGrIAMw.png 4096w',
-].join(', ');
+const productSrc = '/assets/images/5gTEgYt78K3smoAKsbtkGrIAMw.png';
 ---
 
 <Layout
@@ -27,18 +22,18 @@ const productSrcset = [
         <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-cream)" class="max-lg:p-[2vh] lg:p-[5vh]">
           <div class="flex w-full flex-col items-start justify-center gap-2 px-[3vh] py-[1vh] sm:gap-3 sm:px-[5vh] md:min-h-0 md:flex-1 md:overflow-hidden lg:gap-5 lg:px-[8vh] lg:py-[5vh]">
             <div class="about-title relative inline-block">
-              <h1 class="font-['Baloo_2'] text-[72px] font-extrabold uppercase leading-[0.95] theme-brand-text">
+              <h1 class="font-['Baloo_2'] text-[52px] font-extrabold uppercase leading-[0.95] theme-brand-text sm:text-[60px] lg:text-[72px]">
                 Gumijus
               </h1>
             </div>
 
             <div class="about-label inline-flex h-auto w-auto items-center rounded-[10px] theme-brand-bg px-4 py-2">
               <h2 class="font-['Baloo_2'] text-[24px] font-bold uppercase leading-none text-white">
-                TentanG Kami
+                Tentang Kami
               </h2>
             </div>
 
-            <p class="about-copy max-w-[477px] font-['Nunito'] text-[12px] font-semibold leading-[1.55] theme-brand-text lg:leading-[1.7] lg:text-justify">
+            <p class="about-copy max-w-[477px] font-['Nunito'] text-[14px] font-semibold leading-[1.55] theme-brand-text lg:leading-[1.7] lg:text-justify">
               Gumijus adalah usaha minuman sehat yang didirikan pada tahun 2022 oleh Galang Erlangga. Berawal dari melihat kebutuhan masyarakat akan alternatif minuman sehat yang berkualitas dan terjangkau, Gumijus hadir dengan berbagai pilihan minuman berbahan buah dan sayuran segar. Dengan komitmen menjaga kualitas bahan dan cita rasa, Gumijus berupaya menghadirkan pengalaman hidup sehat yang dapat dinikmati oleh semua kalangan.
             </p>
           </div>
@@ -51,8 +46,7 @@ const productSrcset = [
           <div class="flex flex-col items-center justify-end overflow-hidden lg:h-full lg:min-h-0 lg:flex-1">
             <DecorativeLogo class="scale-[1] "/>
             <img
-              src="/assets/images/5gTEgYt78K3smoAKsbtkGrIAMw.png"
-              srcset={productSrcset}
+              src={productSrc}
               sizes="(max-width: 1023px) 100vw, 50vw"
               width="4096"
               height="4096"
@@ -69,28 +63,6 @@ const productSrcset = [
 </Layout>
 
 <style is:global>
-  @media (max-width: 767px) {
-    html,
-    body {
-      height: auto;
-      min-height: 100dvh;
-      overflow: visible;
-    }
-  }
-
-  @media (min-width: 768px) {
-    html,
-    body {
-      height: 100dvh;
-      overflow: hidden;
-    }
-  }
-
-  body > header,
-  body > footer {
-    flex-shrink: 0;
-  }
-
   @keyframes about-enter {
     from {
       opacity: 0.001;
