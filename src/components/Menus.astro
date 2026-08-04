@@ -100,7 +100,7 @@ const menuGroups: MenuGroup[] = [
           aria-hidden={groupIndex === 0 ? 'false' : 'true'}
           hidden={groupIndex !== 0}
         >
-          <div data-menu-grid class="grid w-full grid-cols-2 gap-x-3 gap-y-3 desktop:h-full desktop:grid-cols-4 desktop:grid-rows-2 lg:gap-x-5 lg:gap-y-5">
+          <div data-menu-grid class="grid w-full grid-cols-2 xl:grid-cols-4 gap-x-3 gap-y-3 desktop:h-full desktop:grid-cols-4 desktop:grid-rows-2 lg:gap-x-5 lg:gap-y-5">
             {group.items.map((item) => (
               <article class="flex w-full flex-col items-center justify-center gap-1 overflow-hidden desktop:h-full desktop:min-h-0 lg:gap-1.5">
                 <div class="flex w-full items-center justify-center overflow-hidden desktop:min-h-0 desktop:flex-1 desktop:[container-type:size]">
