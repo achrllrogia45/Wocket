@@ -25,9 +25,9 @@ const landingCopy = 'Di Gumijus, setiap minuman dibuat dari perpaduan buah-buaha
 >
   <Navbar pathname="/menu" />
 
-  <main class="menu-page theme-page-bg relative isolate flex flex-col md:flex-1 md:overflow-hidden">
+  <main class="menu-page theme-page-bg relative isolate flex flex-1 flex-col md:overflow-hidden">
     <!-- Landing view (visible by default) -->
-    <div id="view-landing" class="flex flex-col md:flex-1 md:min-h-0">
+    <div id="view-landing" class="flex flex-1 flex-col md:min-h-0">
       <HeroContainer id="menu-stage" fullscreen>
 
           <section id="menu-landing" class="relative z-10 flex flex-col md:flex-1 md:overflow-hidden">
@@ -93,7 +93,7 @@ const landingCopy = 'Di Gumijus, setiap minuman dibuat dari perpaduan buah-buaha
     </div>
 
     <!-- Menus view (hidden initially) — sibling of landing, no DOM overlap -->
-    <div id="view-menus" class="flex flex-col md:flex-1 md:min-h-0" hidden>
+    <div id="view-menus" class="flex flex-1 flex-col md:min-h-0" hidden>
       <Menus />
     </div>
   </main>

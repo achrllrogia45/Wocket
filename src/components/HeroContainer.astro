@@ -12,10 +12,10 @@ const { id, backgroundColor = 'var(--color-brand-red)', fullscreen = false, clas
 
 {
   fullscreen ? (
-    <section class={`mx-auto flex w-full flex-col p-[3vh] md:min-h-0 md:flex-1 ${className}`}>
+    <section class={`mx-auto flex w-full flex-1 flex-col p-[3vh] md:min-h-0 ${className}`}>
       <div
         id={id}
-        class={`relative mx-auto flex w-full flex-col overflow-hidden rounded-[30px] md:flex-1 ${innerClass}`}
+        class={`relative mx-auto flex w-full flex-1 flex-col overflow-hidden rounded-[30px] ${innerClass}`}
         style={`background-color: ${backgroundColor};`}
       >
         <slot />
