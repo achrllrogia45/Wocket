@@ -1,11 +1,14 @@
-@import "tailwindcss";
-
-@theme {
+:root {
+  --color-bg-page: #FFF9E8;
+  --color-bg-panel-cream: #FDF7E1;
+  --color-bg-panel-yellow: #FFCA26;
   --color-brand-red: #FD4720;
-  --color-brand-dark: #EE4123;
-  --color-brand-bg: #FFF7F0;
+  --color-brand-red-dark: #EE4123;
+  --color-text-inverse: #FFFFFF;
   --font-family-nunito: 'Nunito', Arial, sans-serif;
   --font-family-baloo: 'Baloo 2', cursive;
+  --motion-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-scale: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @font-face {
@@ -28,13 +31,19 @@ html,
 body {
   margin: 0;
   padding: 0;
-  min-height: 100%;
+  height: 100%;
 }
 
 body {
   font-family: var(--font-family-nunito);
-  background: #fff;
-  color: var(--color-brand-red);
+  background: var(--color-bg-page);
+}
+
+body > main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 a {
@@ -44,4 +53,93 @@ a {
 img {
   display: block;
   max-width: 100%;
+}
+
+.theme-page-bg {
+  background-color: var(--color-bg-page);
+}
+
+.theme-panel-cream {
+  background-color: var(--color-bg-panel-cream);
+}
+
+.theme-panel-yellow {
+  background-color: var(--color-bg-panel-yellow);
+}
+
+.theme-brand-bg {
+  background-color: var(--color-brand-red);
+}
+
+.theme-brand-text {
+  color: var(--color-brand-red);
+}
+
+.theme-cream-text {
+  color: var(--color-bg-panel-cream);
+}
+
+.theme-inverse-text {
+  color: var(--color-text-inverse);
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 800ms ease-out forwards;
+  opacity: 0;
+}
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animate-delay-600 {
+  animation-delay: 600ms;
+}
+
+.animate-delay-800 {
+  animation-delay: 800ms;
+}
+
+.animate-scale-in {
+  animation: scale-in 400ms var(--motion-bounce) forwards;
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-home-image {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-scale-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
