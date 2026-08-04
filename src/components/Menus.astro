@@ -59,8 +59,8 @@ const menuGroups: MenuGroup[] = [
 
 <HeroContainer backgroundColor="var(--color-bg-panel-yellow)" fullscreen>
             <DecorativeLogo variant="scattered" class="rotate-[48deg]"/>
-<div data-menus-root class="flex flex-col px-[3vh] pt-[3vh] pb-[2.2vh] lg:h-full lg:min-h-0 lg:flex-1 lg:overflow-hidden">
-  <div class="flex w-full flex-col gap-3 lg:h-full lg:min-h-0 lg:overflow-hidden lg:gap-3">
+<div data-menus-root class="flex flex-col px-[3vh] pt-[3vh] pb-[2.2vh] desktop:h-full desktop:min-h-0 desktop:flex-1 desktop:overflow-hidden">
+  <div class="flex w-full flex-col gap-3 desktop:h-full desktop:min-h-0 desktop:overflow-hidden lg:gap-3">
     <div class="flex items-center justify-between gap-2">
       <div class="inline-flex items-center justify-center rounded-[10px] theme-brand-bg px-4 py-2 sm:px-5 lg:h-8 lg:w-[156px] lg:px-0">
         <p class="font-['Baloo_2'] text-[20px] font-bold uppercase leading-none theme-inverse-text">
@@ -92,19 +92,19 @@ const menuGroups: MenuGroup[] = [
       </div>
     </div>
 
-    <div class="lg:min-h-0 lg:flex-1 lg:overflow-hidden">
+    <div class="desktop:min-h-0 desktop:flex-1 desktop:overflow-hidden">
       {menuGroups.map((group, groupIndex) => (
         <div
-          class="menu-group w-full lg:h-full"
+          class="menu-group w-full desktop:h-full"
           data-menu-group={group.id}
           aria-hidden={groupIndex === 0 ? 'false' : 'true'}
           hidden={groupIndex !== 0}
         >
-          <div data-menu-grid class="grid w-full grid-cols-2 gap-x-3 gap-y-3 lg:h-full lg:grid-cols-4 lg:grid-rows-2 lg:gap-x-5 lg:gap-y-5">
+          <div data-menu-grid class="grid w-full grid-cols-2 gap-x-3 gap-y-3 desktop:h-full desktop:grid-cols-4 desktop:grid-rows-2 lg:gap-x-5 lg:gap-y-5">
             {group.items.map((item) => (
-              <article class="flex w-full flex-col items-center justify-center gap-1 overflow-hidden lg:h-full lg:min-h-0 lg:gap-1.5">
-                <div class="flex w-full items-center justify-center overflow-hidden lg:min-h-0 lg:flex-1 lg:[container-type:size]">
-                  <div class="relative aspect-square w-full rounded-[20px] overflow-hidden lg:w-[min(100%,100cqh)]">
+              <article class="flex w-full flex-col items-center justify-center gap-1 overflow-hidden desktop:h-full desktop:min-h-0 lg:gap-1.5">
+                <div class="flex w-full items-center justify-center overflow-hidden desktop:min-h-0 desktop:flex-1 desktop:[container-type:size]">
+                  <div class="relative aspect-square w-full rounded-[20px] overflow-hidden desktop:w-[min(100%,100cqh)]">
                     <img
                       src={item.imageSrc}
                       sizes="(max-width: 767px) 44vw, (max-width: 1023px) 23vw, 25vw"
