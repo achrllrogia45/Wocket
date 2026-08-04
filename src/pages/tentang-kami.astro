@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import HeroContainer from '../components/HeroContainer.astro';
+import DecorativeLogo from '../components/DecorativeLogo.astro';
 
 const productSrcset = [
   '/assets/images/5gTEgYt78K3smoAKsbtkGrIAMw.png 512w',
@@ -19,12 +20,12 @@ const productSrcset = [
 >
   <Navbar pathname="/tentang-kami" />
 
-  <main class="theme-page-bg relative isolate flex min-h-0 flex-1 flex-col overflow-hidden">
-    <div class="grid min-h-0 flex-1 grid-rows-[1fr_30vh] lg:grid-cols-2 lg:grid-rows-1">
+  <main class="theme-page-bg relative isolate flex flex-col md:min-h-0 md:flex-1 md:overflow-hidden">
+    <div class="grid grid-rows-[1fr_auto] md:min-h-0 md:flex-1 lg:grid-cols-2 lg:grid-rows-1">
       <!-- LEFT: Text content in HeroContainer (cream) — top on mobile via source order, left side desktop -->
-      <div class="flex min-h-0 flex-col overflow-hidden lg:col-start-1 lg:row-start-1">
+      <div class="flex flex-col overflow-hidden lg:col-start-1 lg:row-start-1">
         <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-cream)" class="max-lg:p-[2vh] lg:p-[5vh]">
-          <div class="flex min-h-0 w-full flex-1 flex-col items-start justify-center gap-2 overflow-hidden px-[3vh] py-[1vh] sm:gap-3 sm:px-[5vh] lg:gap-5 lg:px-[8vh] lg:py-[5vh]">
+          <div class="flex w-full flex-col items-start justify-center gap-2 px-[3vh] py-[1vh] sm:gap-3 sm:px-[5vh] md:min-h-0 md:flex-1 md:overflow-hidden lg:gap-5 lg:px-[8vh] lg:py-[5vh]">
             <div class="about-title relative inline-block">
               <h1 class="font-['Baloo_2'] text-[72px] font-extrabold uppercase leading-[0.95] theme-brand-text">
                 Gumijus
@@ -45,9 +46,10 @@ const productSrcset = [
       </div>
 
       <!-- RIGHT: Product image in HeroContainer (yellow) — bottom on mobile, right side desktop -->
-      <div class="flex min-h-0 flex-col overflow-hidden lg:col-start-2 lg:row-start-1">
-        <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-yellow)" class="max-lg:p-[2vh] lg:p-[5vh]">
-          <div class="flex min-h-0 flex-1 flex-col justify-end overflow-hidden">
+      <div class="flex flex-col overflow-hidden lg:col-start-2 lg:row-start-1 lg:h-full">
+        <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-yellow)" class="max-lg:p-[2vh] lg:h-full lg:p-[5vh]" innerClass="lg:h-full">
+          <div class="flex flex-col items-center justify-end overflow-hidden lg:h-full lg:min-h-0 lg:flex-1">
+            <DecorativeLogo class="scale-[1] "/>
             <img
               src="/assets/images/5gTEgYt78K3smoAKsbtkGrIAMw.png"
               srcset={productSrcset}
@@ -55,7 +57,7 @@ const productSrcset = [
               width="4096"
               height="4096"
               alt="Produk minuman sehat Gumijus"
-              class="animate-scale-in block h-full w-full object-contain object-bottom"
+              class="animate-scale-in block h-auto w-full max-w-[420px] max-h-[36vh] object-contain sm:max-w-[520px] sm:max-h-[38vh] lg:h-full lg:w-full lg:max-h-none lg:object-cover lg:object-[50%_20%]"
             />
           </div>
         </HeroContainer>
@@ -67,10 +69,21 @@ const productSrcset = [
 </Layout>
 
 <style is:global>
-  html,
-  body {
-    height: 100dvh;
-    overflow: hidden;
+  @media (max-width: 767px) {
+    html,
+    body {
+      height: auto;
+      min-height: 100dvh;
+      overflow: visible;
+    }
+  }
+
+  @media (min-width: 768px) {
+    html,
+    body {
+      height: 100dvh;
+      overflow: hidden;
+    }
   }
 
   body > header,

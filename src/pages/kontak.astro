@@ -3,12 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import HeroContainer from '../components/HeroContainer.astro';
-
-const decorativeLogoSrcset = [
-  '/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png 770w',
-  '/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png 1541w',
-  '/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png 2292w',
-].join(', ');
+import DecorativeLogo from '../components/DecorativeLogo.astro';
 
 const heroSrcset = [
   '/assets/images/oAFnTv3olgVw5FObYDZcQeFO7zc_1.png 721w',
@@ -36,41 +31,13 @@ const instagramIconSrcset = [
 >
   <Navbar pathname="/kontak" />
 
-  <main class="theme-page-bg relative isolate flex min-h-0 flex-1 flex-col overflow-hidden">
-    <div class="grid min-h-0 flex-1 grid-rows-[32vh_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-1">
+  <main class="theme-page-bg relative isolate flex flex-col md:min-h-0 md:flex-1 md:overflow-hidden">
+    <div class="grid grid-rows-[32vh_auto] md:min-h-0 md:flex-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-1">
       <!-- LEFT: Hero image in its own HeroContainer, same split pattern as lokasi -->
-      <div class="flex min-h-0 flex-col overflow-hidden md:col-start-1 md:row-start-1">
-        <HeroContainer fullscreen backgroundColor="var(--color-brand-red)" class="p-[3vh]">
+      <div class="flex flex-col overflow-hidden md:min-h-0 md:col-start-1 md:row-start-1">
+        <HeroContainer fullscreen backgroundColor="var(--color-brand-red)" class="h-full p-[3vh]" innerClass="h-full">
+            <DecorativeLogo variant="scattered" class="rotate-[48deg]"/>
           <div class="kontak-appear-scale relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
-            <div class="pointer-events-none absolute inset-0 opacity-[0.38]" aria-hidden="true">
-              <img
-                src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png"
-                srcset={decorativeLogoSrcset}
-                sizes="409px"
-                width="2292"
-                height="3045"
-                alt=""
-                class="absolute left-[18%] top-[52%] h-auto w-[61%] rotate-[48deg] object-cover opacity-[0.48]"
-              />
-              <img
-                src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png"
-                srcset={decorativeLogoSrcset}
-                sizes="409px"
-                width="2292"
-                height="3045"
-                alt=""
-                class="absolute left-[-22%] top-[-8%] h-auto w-[61%] rotate-[48deg] object-cover opacity-[0.48]"
-              />
-              <img
-                src="/assets/images/VK8rGTjnFENb8HNwj7Gc6Ir4RHg.png"
-                srcset={decorativeLogoSrcset}
-                sizes="409px"
-                width="2292"
-                height="3045"
-                alt=""
-                class="absolute left-[68%] top-[-22%] h-auto w-[61%] rotate-[48deg] object-cover opacity-[0.48]"
-              />
-            </div>
 
             <img
               src="/assets/images/oAFnTv3olgVw5FObYDZcQeFO7zc_1.png"
@@ -87,9 +54,9 @@ const instagramIconSrcset = [
       </div>
 
       <!-- RIGHT: Contact text in its own HeroContainer, same split pattern as lokasi -->
-      <div class="flex min-h-0 flex-col overflow-hidden md:col-start-2 md:row-start-1">
-        <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-cream)" class="p-[3vh]">
-          <div class="flex min-h-0 w-full flex-1 flex-col justify-center overflow-hidden px-[4vh] py-[1vh] theme-brand-text md:px-[1vh] md:py-[3vh]">
+      <div class="flex flex-col overflow-visible md:min-h-0 md:overflow-hidden md:col-start-2 md:row-start-1">
+        <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-cream)" class="p-[3vh]" innerClass="overflow-visible md:overflow-hidden">
+          <div class="flex w-full flex-col justify-center overflow-visible px-[4vh] py-[1vh] theme-brand-text md:min-h-0 md:flex-1 md:overflow-hidden md:px-[1vh] md:py-[3vh]">
             <div class="kontak-appear-scale inline-flex h-10 w-[186px] origin-left items-center rounded-[10px] theme-brand-bg pl-12">
               <h2 class="font-['Baloo_2'] text-[24px] font-bold uppercase leading-none theme-cream-text">Kontak</h2>
             </div>
@@ -98,7 +65,7 @@ const instagramIconSrcset = [
               Gumijus
             </h1>
 
-            <div class="mt-3 flex min-h-0 flex-col gap-3 overflow-hidden md:mt-10 md:gap-5 xl:gap-6">
+            <div class="mt-3 flex flex-col gap-3 md:min-h-0 md:overflow-hidden md:mt-10 md:gap-5 xl:gap-6">
               <div class="kontak-appear-fade [animation-delay:100ms]">
                 <p class="font-['Nunito'] text-[16px] font-extrabold uppercase theme-brand-text md:text-[18px]">EMAIL:</p>
                 <p class="font-['Nunito'] text-[16px] font-semibold theme-brand-text md:text-[18px]">Gumijus@gmail.com</p>
@@ -192,10 +159,21 @@ const instagramIconSrcset = [
     transform-origin: center center;
   }
 
-  html,
-  body {
-    height: 100dvh;
-    overflow: hidden;
+  @media (max-width: 767px) {
+    html,
+    body {
+      height: auto;
+      min-height: 100dvh;
+      overflow: visible;
+    }
+  }
+
+  @media (min-width: 768px) {
+    html,
+    body {
+      height: 100dvh;
+      overflow: hidden;
+    }
   }
 
   body > header,

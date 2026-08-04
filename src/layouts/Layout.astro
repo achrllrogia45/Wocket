@@ -20,7 +20,7 @@ const canonical = new URL(pathname, 'https://hauraazzahra.framer.website').toStr
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="max-image-preview:large" />
-    <link rel="icon" href="/assets/misc/default-favicon-dark.v1.png" />
+    <link rel="icon" href="/assets/misc/favicon.png" />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -33,7 +33,7 @@ const canonical = new URL(pathname, 'https://hauraazzahra.framer.website').toStr
     <!-- Tailwind v4 Browser CDN (Play CDN) -->
     <script is:inline src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
-  <body class="h-screen overflow-hidden flex flex-col theme-page-bg">
+  <body class="flex min-h-screen flex-col theme-page-bg md:h-screen md:overflow-hidden">
     <slot />
   </body>
 </html>
