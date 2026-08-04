@@ -34,10 +34,10 @@ const locations = [
 <Layout title="Lokasi - GUMIJUS" description="Lokasi outlet Gumijus di Bandung" pathname="/lokasi">
   <Navbar pathname="/lokasi" />
 
-  <main class="theme-page-bg relative isolate flex flex-1 flex-col lg:overflow-hidden">
-    <div class="flex flex-1 flex-col lg:flex-row">
+  <main class="theme-page-bg relative isolate flex flex-1 flex-col desktop:overflow-hidden">
+    <div class="flex flex-1 flex-col desktop:flex-row">
       <!-- RIGHT: Hero image inside HeroContainer (yellow) — on top mobile, right side desktop -->
-      <div class="flex h-[42vh] w-auto flex-col order-first lg:order-last lg:h-auto lg:w-1/2">
+      <div class="flex h-[42vh] w-auto flex-col order-first desktop:order-last desktop:h-auto desktop:w-1/2">
         <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-yellow)" class="h-full" innerClass="h-full">
             <DecorativeLogo class="scale-[2.8] rotate-48 lg:translate-y-[5vh] lg:translate-x-[5vh]"/>
           <div class="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
@@ -55,9 +55,9 @@ const locations = [
       </div>
 
       <!-- LEFT: HeroContainer with text + map (cream) — below on mobile, left side desktop -->
-      <div class="flex flex-col order-last lg:order-first lg:flex-1">
+      <div class="flex flex-col order-last desktop:order-first desktop:flex-1">
         <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-cream)">
-        <div class="flex w-full flex-col lg:h-full lg:flex-1">
+        <div class="flex w-full flex-col desktop:h-full desktop:flex-1">
           <!-- Text -->
           <div class="flex flex-col items-start justify-center gap-4 px-[8vh] content-start pb-[2vh] lg:gap-5">
             <div class="inline-flex h-auto w-auto items-center justify-center rounded-[10px] theme-brand-bg px-4 py-2">
@@ -86,7 +86,7 @@ const locations = [
           </div>
 
           <!-- Map -->
-          <div class="flex min-h-[280px] flex-col overflow-hidden content-end lg:h-1/2 lg:min-h-0 lg:flex-none">
+          <div class="flex min-h-[280px] flex-col overflow-hidden content-end desktop:h-1/2 desktop:min-h-0 desktop:flex-none">
             <div class="h-full min-h-0 overflow-hidden rounded-[30px]">
               <iframe
                 src="https://www.google.com/maps?q=gumijus&ll=-6.9090911,107.5968475&z=13&output=embed"
