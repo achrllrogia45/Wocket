@@ -28,7 +28,7 @@ Display and label text remain uppercase as captured. Body copy is justified on w
 ## 4. Spacing & Layout
 
 - Base unit: 4px.
-- Breakpoints: Tailwind defaults (`sm` 640px, `md` 768px, `lg` 1024px, `xl` 1280px).
+- Breakpoints: Tailwind defaults (`sm` 640px, `md` 768px, `lg` 1024px, `xl` 1280px) plus a custom `desktop:` variant = `(min-width: 1440px) and (min-height: 900px)` (declared in `src/styles/global.css`). `lg:` is the only structural lock breakpoint; `md:` is cosmetic only.
 - Desktop: preserve the scraped composition and its asymmetric image/text placement as closely as practical.
 - Tablet and mobile: reflow to one readable column without horizontal scrolling.
 - Page shell uses `min-height: 100dvh`; Navbar and Footer remain existing Astro components.
@@ -47,11 +47,12 @@ Display and label text remain uppercase as captured. Body copy is justified on w
 
 ## 6. Motion & Interaction
 
-- Emphasis duration: 400-600ms.
-- Easing: `cubic-bezier(0.16, 1, 0.3, 1)`.
-- Sequence: title, label, body, product image.
+- Emphasis duration: 400ms (scale/spring) to 800ms (home fade-in-up).
+- Easing: `cubic-bezier(0.34, 1.56, 0.64, 1)` (springy overshoot) for entrance pops.
+- Sequence: title, label, body, product image (staggered delays 100–800ms).
 - Animate only `opacity` and `transform`.
-- `prefers-reduced-motion: reduce` renders the final visible state immediately.
+- **Entrance animations ALWAYS play — `prefers-reduced-motion: reduce` is intentionally NOT honored.** The owner's device ships with Remove-animations ON; honoring it killed every entrance animation (fixed in `b9b22c1` by deleting the kill switches). Brand intent: the Framer original animates.
+- Hero `<img>` animations are decode-gated (paused via `data-anim-pending` until `img.decode()` resolves — shared script in `Layout.astro`), so images animate in exactly when they paint.
 - Do not load Framer hydration, analytics, animator, or editor scripts.
 
 ## 7. Depth & Surface
@@ -65,7 +66,7 @@ Use the depth already present in the source photography and overlapping geometry
 - WCAG 2.2 AA target.
 - No primary horizontal overflow at 375px.
 - Body copy is at least 14px below desktop.
-- Reduced-motion users receive no entrance animation.
+- Entrance animations play for all users: `prefers-reduced-motion` is intentionally NOT honored (brand intent, see Motion & Interaction; owner device ships with Remove-animations ON).
 - Images include explicit dimensions or stable aspect-ratio containers.
 
 ### Accepted Debt

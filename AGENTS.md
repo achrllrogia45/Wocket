@@ -59,7 +59,7 @@ Only use webfetch capture if raw files don't exist yet:
 
 The conversion uses two layers:
 
-1. **Tailwind CDN utilities** for responsive structure, spacing, grids, overflow control, and viewport adaptations.
+1. **Tailwind v4 utilities, compiled at build time** (`@tailwindcss/vite` + `@import "tailwindcss"` in `src/styles/global.css`) for responsive structure, spacing, grids, overflow control, and viewport adaptations. **Do NOT use the Tailwind browser CDN** — it was removed (`fde83b1`): it recompiled the full stylesheet in the browser on every DOM mutation (slow loads, memory overhead).
 2. **Source-derived CSS** for Framer-specific geometry, exact colors, typography, and visual-only entrance motion that cannot be expressed faithfully with ordinary utilities alone.
 
 The final page must be static markup. Do not read `src/raw/*` or `src/data/extracted/*` at runtime and do not render captured HTML through `set:html`.
@@ -118,21 +118,38 @@ src/raw/[pagename]/images/*.png   → copied to public/assets/images/
 - Preserve desktop geometry closely, then adapt it into a readable single-column layout for tablet/mobile.
 - Use local CSS only where the source-specific geometry or animation cannot be represented faithfully with utilities.
 - Keep content visible without JavaScript. Framer initial states such as `opacity:0.001` must animate to a guaranteed visible final state.
-- Respect `prefers-reduced-motion` and render the final visible state immediately.
+- **Entrance animations ALWAYS play — do NOT add `@media (prefers-reduced-motion: reduce)` kill switches.** The owner's device ships with Remove-animations ON, so honoring reduced-motion killed every entrance animation site-wide (menu, kontak, tentang-kami all had per-page kill switches; removed in `b9b22c1`). Brand intent: the Framer original animates, so we animate.
+- Hero `<img>` entrance animations are decode-gated by the shared script in `src/layouts/Layout.astro`: the img gets `data-anim-pending` (global.css pauses its animation) and is released when `img.decode()`/load/error resolves, so the image animates in exactly when it paints instead of popping in after its animation window already ran. Keep new hero images inside the gate selector (`img.animate-scale-in`, `img.menu-hero`, `img.kontak-appear-hero`).
 - Do not include Framer hydration or runtime code.
+
+## Breakpoint & Lock Policy
+
+- `md:` (768px) = **cosmetic only** — typography, paddings, icon sizes. Never structural.
+- `lg:` (1024px) = the **only structural lock breakpoint**. Tablet portrait (768–1023) must always flow and scroll naturally — never lock or clip.
+- `desktop:` = custom variant declared in `src/styles/global.css`: `@custom-variant desktop (@media (min-width: 1440px) and (min-height: 900px));`. Only ≥1440×900 gets the fixed full-viewport composition (no scroll). Between 1024 and 1439 pages reflow with natural scroll.
+- The menu grid (`src/components/Menus.astro`) fits the viewport at every desktop size via `lg:h-[calc(100vh-193px)]` on `#view-menus` in `menu.astro` (193 = header 90 + footer 103, measured) plus the `lg:` structural chain inside the component (root → wrapper → grid wrapper → group → grid `lg:grid-rows-2` → article → image box `lg:[container-type:size]` + `lg:w-[min(100%,100cqh)]`).
+- Menu grid cards: `sm:grid-cols-4` from 640px; grid `lg:h-full lg:grid-rows-2`. Prev/next group navigation is bounded (3 groups, no wrap; boundary buttons disabled at 0.35 opacity) and the "Menu" badge on group pages links back to `/menu`.
+
+## Performance Architecture
+
+- Tailwind is compiled at build time — no browser CDN (see Rebuild Architecture).
+- Hero/product images are **AVIF, quality 78, resized to display-appropriate dimensions** (≈1200px long edge). The original multi-megabyte PNG heroes were removed (`fde83b1`); convert any new hero with ImageMagick 7: `magick <src>.png -resize 1200x -quality 78 <name>.avif`.
+- `width`/`height` attributes on `<img>` must match the intrinsic AVIF dimensions.
+- Keep `fetchpriority="high"` on above-the-fold heroes (kontak does this).
+- Verified page-weight budget: heroes ≈ 37–63KB each (were 780K–1.1M as PNG).
 
 ## Page Inventory & Status
 
 | Page | Raw File | Astro File | Status |
 |------|----------|------------|--------|
-| Homepage (`/`) | ✅ (root `index.html`) | `index.astro` | Minor source-fidelity pass applied (`gUMIJUS` casing corrected); further visual tuning still allowed |
-| Tentang Kami (`/tentang-kami`) | ✅ | `tentang-kami.astro` | Minor source-fidelity pass applied (`gUMIJUS` casing corrected) after the accepted raw-capture conversion |
-| Menu (`/menu`) | ✅ | `menu.astro` + `src/components/Menus.astro` | Unified route: landing design from `src/raw/menu`, then client-side menu-state switcher for menu-1/2/3 without URL changes; static asset references verified and landing→menu visibility bug fixed |
+| Homepage (`/`) | ✅ (root `index.html`) | `index.astro` | Source-fidelity pass applied (`gUMIJUS` casing); mobile void fix + AVIF hero + entrance animations verified phone/tablet/desktop |
+| Tentang Kami (`/tentang-kami`) | ✅ | `tentang-kami.astro` | Source-fidelity pass applied; hero cropped-frame is source photography (not a bug); animations verified |
+| Menu (`/menu`) | ✅ | `menu.astro` + `src/components/Menus.astro` | Unified route (landing + client-side menu-state switcher for menu-1/2/3); grid fits viewport at every size; bounded prev/next; animations verified |
 | Menu 1 (`/menu-1`) | ✅ (merged into `/menu`) | removed | Legacy route file deleted on purpose; content now rendered through `Menus.astro` client state |
 | Menu 2 (`/menu-2`) | ✅ (merged into `/menu`) | removed | Legacy route file deleted on purpose; content now rendered through `Menus.astro` client state |
 | Menu 3 (`/menu-3`) | ✅ (merged into `/menu`) | removed | Legacy route file deleted on purpose; content now rendered through `Menus.astro` client state |
-| Lokasi (`/lokasi`) | ✅ | `lokasi.astro` | Rebuilt by Herdr `page-lokasi` on GPT-5.4 from 120 extracted raw CSS rules; Tailwind-heavy refactor applied with desktop geometry preserved and assets coordinator-verified — awaiting live visual approval |
-| Kontak (`/kontak`) | ✅ | `kontak.astro` | Rebuilt by Herdr `page-kontak-tailwind` on GPT-5.4 from 123 extracted raw CSS rules; Tailwind-heavy refactor applied with desktop geometry preserved and assets coordinator-verified — awaiting live visual approval |
+| Lokasi (`/lokasi`) | ✅ | `lokasi.astro` | Rebuilt by Herdr `page-lokasi`; Tailwind-heavy refactor, desktop geometry preserved; scroll unlocked below 1440×900; verified |
+| Kontak (`/kontak`) | ✅ | `kontak.astro` | Rebuilt by Herdr `page-kontak-tailwind`; Tailwind-heavy refactor; `sm:h-[40vh]` hero crop fixed (`h-[92%]`); animations verified |
 
 ### Menu Route Architecture
 
@@ -231,14 +248,11 @@ Recommended page ownership:
 | Agent name | Route | Owned page file | Primary source |
 |---|---|---|---|
 | `page-home` | `/` | `src/pages/index.astro` | `src/raw/index/` when available |
-| `page-menu` | `/menu` | `src/pages/menu.astro` | `src/raw/menu/` |
-| `page-menu-1` | `/menu-1` | `src/pages/menu-1.astro` | `src/raw/menu-1/` when available |
-| `page-menu-2` | `/menu-2` | `src/pages/menu-2.astro` | `src/raw/menu-2/` when available |
-| `page-menu-3` | `/menu-3` | `src/pages/menu-3.astro` | `src/raw/menu-3/` when available |
+| `page-menu` | `/menu` | `src/pages/menu.astro` + `src/components/Menus.astro` | `src/raw/menu/` |
 | `page-lokasi` | `/lokasi` | `src/pages/lokasi.astro` | `src/raw/lokasi/` when available |
 | `page-kontak` | `/kontak` | `src/pages/kontak.astro` | `src/raw/kontak/` when available |
 
-`/tentang-kami` remains coordinator-owned until the user explicitly delegates further fidelity work on that page.
+`/tentang-kami` remains coordinator-owned until the user explicitly delegates further fidelity work on that page. (menu-1/2/3 have no standalone routes — merged into `/menu` via `Menus.astro`.)
 
 ### Commit identity convention
 
@@ -256,36 +270,25 @@ Rules:
 - Add new rows to the table when a new machine or agent starts committing.
 - Do not reuse another actor's identity for attribution clarity.
 
-### User's build system
-- User handles builds themselves (`npm run dev` / `npm run preview`)
-- **NEVER run `npm run build`** unless explicitly asked
-- The `dist/` folder exists but is user-managed
+### Build & verification
 
-### Dev vs preview
-
-- Use `npm run dev` while checking source edits. Astro hot reloads `src/pages/*.astro` changes.
-- `npm run preview` serves the existing `dist/` output and will look stale after source edits until the user rebuilds.
-- If a page appears unchanged, first verify the route and server mode:
-  - `/` maps to `src/pages/index.astro`
-  - `/tentang-kami` maps to `src/pages/tentang-kami.astro`
-  - A stale preview is not evidence that the source edit failed.
-
-### Astro dev server
-```
-astro dev --background     # start
-astro dev stop             # stop
-astro dev status           # check
-astro dev logs             # view logs
-```
+- Verification build (agent-side, allowed without asking): `export PATH="$HOME/.bun/bin:$PATH" && bun run build` — `bun` is NOT on the default PATH.
+- The user's own build system is `npm run dev` / `npm run preview` / `npm run build`; **do NOT run `npm run build`** (user-managed).
+- Dev/preview server runs on **port 4320** (host 0.0.0.0), managed with `HOME=/home/hilman oxmgr {status,restart,logs} gumijus-dev`; public funnel: `https://catred.motmot-kanyu.ts.net/`.
+- Never judge source edits from a stale `dist/` — check the dev server (hot reloads) or rebuild first.
+- Visual/geometry verification uses Playwright scripts in `/tmp/gumi-mobile/` (playwright-core at `/home/hilman/.hermes/cloakbrowser/node_modules/playwright-core`, Chromium at `/home/hilman/.cloakbrowser/chromium-146.0.7680.177.5/chrome`). Viewports: m390 390×844, iphone14pm 430×932, tab768 768×1024, tab834 834×1112, desk1440 1440×900, plus 1920×1080.
+- Verify subagent claims by re-reading files, running your own build, and checking the rendered DOM — never trust a summary alone.
 
 ## ⛔ ANTI-PATTERNS (DO NOT REPEAT)
 
 1. **Do NOT rebuild Framer pages from memory or webfetch output** — use `src/raw/*` files
 2. **Do NOT freestyle a Tailwind redesign** — use Tailwind for structure and preserve source-derived visual CSS
-3. **Do NOT run `npm run build`** — user manages their own builds
+3. **Do NOT run `npm run build`** — user manages their own builds; use `bun run build` for verification
 4. **Do NOT use runtime raw/extracted-file readers or `set:html`** — pages must contain static Astro markup
 5. **Do NOT guess colors, spacing, or animations** — they're all in the raw HTML inline styles
 6. **Do NOT copy malformed Framer markup blindly** — translate it into valid Astro while preserving visual intent
 7. **Do NOT skip pages** — all pages from the site need rebuilding (check the Page Inventory table)
 8. **Do NOT copy only base images** — include every responsive variant referenced by the raw capture
 9. **Do NOT evaluate source changes through stale `npm run preview` output** — use `npm run dev`
+10. **Do NOT re-add the Tailwind browser CDN** (`@tailwindcss/browser@4` in `Layout.astro`) — build-time compile only, via `@import "tailwindcss"` in `global.css`
+11. **Do NOT add `@media (prefers-reduced-motion: reduce)` animation kill switches** — entrance animations always play (brand intent; owner device has Remove-animations ON). Keep the `desktop:` custom variant declaration in `global.css` if CSS is ever restructured.
