@@ -1,0 +1,41 @@
+:root {
+  /* Brand Colors - extracted from Framer export */
+  --color-bg: rgb(227, 116, 116);
+  --color-cream: rgb(248, 241, 203);
+  --color-footer-bg: rgb(255, 251, 237);
+  --color-nav-bg: rgba(173, 42, 42, 0);
+  --color-accent-orange: rgb(255, 166, 0);
+  --color-accent-orange-light: rgb(255, 187, 0);
+  --color-accent-orange-lighter: rgb(255, 217, 0);
+  --color-text-orange: rgb(254, 182, 82);
+  --color-text-deep-orange: rgb(255, 102, 0);
+  --color-text-burnt-orange: rgb(255, 89, 0);
+  --color-border-red: rgb(90, 8, 8);
+  --color-overlay: rgba(255, 140, 0, 0.5);
+  --color-yellow-card: rgb(255, 247, 156);
+  --color-gold-card: rgb(255, 166, 0);
+  --color-btn-bg: rgb(254, 228, 115);
+
+  /* Fonts */
+  --font-heading: 'BDO Grotesk Variable', sans-serif;
+  --font-body: 'Neuton', 'Times New Roman', serif;
+  --font-ui: 'Inter', Arial, sans-serif;
+  --font-accent: 'Poppins', sans-serif;
+
+  /* Spacing */
+  --section-padding: 80px 24px;
+  --container-max: 1200px;
+  --container-padding: 0 24px;
+
+  /* Borders */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 50px;
+  --radius-full: 100px;
+  --border-width: 1px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.4s ease;
+}
