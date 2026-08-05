@@ -22,8 +22,8 @@ const instagramIconSrc = '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.webp';
   <main class="theme-page-bg relative isolate flex flex-1 flex-col desktop:min-h-0 desktop:overflow-hidden">
     <div class="grid grid-rows-[auto_1fr] flex-1 desktop:min-h-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-1">
       <!-- LEFT: Hero image in its own HeroContainer, same split pattern as lokasi -->
-      <div class="flex aspect-square w-full max-w-[min(92vw,460px)] flex-col justify-self-center overflow-hidden md:aspect-auto md:max-w-none md:justify-self-auto md:min-h-0 md:col-start-1 md:row-start-1">
-        <HeroContainer fullscreen backgroundColor="var(--color-brand-red)" class="h-full p-[3vh] md:min-h-0" innerClass="h-full">
+      <div class="flex aspect-square w-full max-w-[min(92vw,460px)] flex-col justify-self-center overflow-hidden md:max-w-none md:justify-self-auto md:col-start-1 md:row-start-1">
+        <HeroContainer fullscreen backgroundColor="var(--color-brand-red)" class="h-full p-[3vh]" innerClass="h-full">
             <DecorativeLogo variant="scattered" class="rotate-[48deg]"/>
           <div class="kontak-appear-scale relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
 
@@ -34,7 +34,7 @@ const instagramIconSrc = '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.webp';
               height="4096"
               fetchpriority="high"
               alt="Foto produk Gumijus"
-              class="kontak-appear-hero h-[72%] w-auto origin-center object-contain desktop:h-[112%]"
+              class="kontak-appear-hero h-full w-auto origin-center object-contain"
             />
           </div>
         </HeroContainer>
