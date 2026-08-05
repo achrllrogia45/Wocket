@@ -1,0 +1,189 @@
+/* Navbar — restyled to match Framer export (transparent, white links, yellow active pill) */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 16px 0;
+}
+
+.navbar-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-desktop-links {
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (min-width: 810px) {
+  .navbar-desktop-links {
+    display: flex;
+  }
+}
+
+.navbar-link {
+  font-family: 'BDO Grotesk Variable', sans-serif;
+  font-size: 16px;
+  font-weight: 1000;
+  line-height: 24px;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 20px;
+  border-radius: 100px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.navbar-link.active {
+  background: #fee473;
+  color: #5a0808;
+}
+
+/* Hamburger menu button */
+.navbar-menu-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  border: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+@media (min-width: 810px) {
+  .navbar-menu-btn {
+    display: none;
+  }
+}
+
+.menu-line {
+  display: block;
+  width: 22px;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.menu-line.open:nth-child(1) {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.menu-line.open:nth-child(2) {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+/* Overlay */
+.navbar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 140, 0, 0.5);
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.navbar-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.navbar-overlay-content {
+  position: absolute;
+  top: 96px;
+  left: 24px;
+  right: 24px;
+  background-color: #f8f1cb;
+  border-radius: 16px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.overlay-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.overlay-nav-link {
+  font-family: 'BDO Grotesk Variable', sans-serif;
+  font-size: 20px;
+  font-weight: 1000;
+  color: #5a0808;
+  text-decoration: none;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(90, 8, 8, 0.1);
+  transition: color 0.2s ease;
+}
+
+.overlay-nav-link:hover,
+.overlay-nav-link.active {
+  color: #ff5a00;
+}
+
+.overlay-social {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.overlay-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffbf00;
+  transition: background 0.2s ease;
+}
+
+.overlay-social a:hover {
+  background: #ffa200;
+}
+
+.overlay-social img {
+  width: 20px;
+  height: 20px;
+}
