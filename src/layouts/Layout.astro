@@ -30,11 +30,7 @@ const canonical = new URL(pathname, 'https://hauraazzahra.framer.website').toStr
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Tailwind v4 Browser CDN (Play CDN) -->
-    <style type="text/tailwindcss" is:inline>
-      @custom-variant desktop (@media (min-width: 1440px) and (min-height: 900px));
-    </style>
-    <script is:inline src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Tailwind v4 compiled at build time via @tailwindcss/vite (no browser CDN) -->
   </head>
   <body class="flex flex-col theme-page-bg ">
     <slot />
