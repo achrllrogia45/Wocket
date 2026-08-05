@@ -1,0 +1,74 @@
+---
+interface Props {
+  pathname?: string;
+}
+
+const { pathname = '/' } = Astro.props;
+
+const navItems = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Tentang kami', href: '/tentang-kami' },
+  { label: 'Menu', href: '/menu' },
+  { label: 'Lokasi', href: '/lokasi' },
+  { label: 'Kontak', href: '/kontak' },
+];
+---
+
+<header class="sticky top-0 z-50 theme-page-bg">
+  <div class="mx-auto flex min-h-[90px] w-full max-w-[1440px] items-center justify-between px-6 sm:px-8 lg:px-14 xl:px-[98px]">
+    <a href="/" class="flex shrink-0 items-center gap-3 no-underline">
+      <img
+        src="/assets/images/vuE90TqY6ubYdytuFIgQyykaCk.webp"
+        alt="GUMIJUS"
+        class="h-[52px] w-[52px] object-contain sm:h-[58px] sm:w-[58px]"
+      />
+      <span class="font-['Baloo_2'] text-[30px] font-extrabold uppercase leading-none tracking-[-0.02em] theme-brand-text sm:text-[36px]">
+        GUMIJUS
+      </span>
+    </a>
+    <nav aria-label="Navigasi utama" class="hidden items-center gap-9 lg:flex xl:gap-[52px]">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class={`text-[15px] font-extrabold uppercase leading-none tracking-[-0.01em] no-underline transition-colors ${
+            pathname === item.href
+              ? 'font-extrabold theme-brand-text'
+              : 'font-extrabold theme-brand-text hover:opacity-80'
+          }`}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <button class="flex h-11 w-11 items-center justify-center lg:hidden" aria-label="Buka menu" id="menu-toggle">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="theme-brand-text" stroke-width="2">
+        <path d="M3 12h18M3 6h18M3 18h18" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const nav = toggle.closest('header')?.querySelector('nav');
+      if (nav) {
+        nav.classList.toggle('hidden');
+        nav.classList.toggle('flex');
+        nav.classList.toggle('flex-col');
+        nav.classList.toggle('absolute');
+        nav.classList.toggle('top-full');
+        nav.classList.toggle('left-0');
+        nav.classList.toggle('w-full');
+        nav.classList.toggle('theme-page-bg');
+        nav.classList.toggle('px-6');
+        nav.classList.toggle('pb-6');
+        nav.classList.toggle('pt-2');
+        nav.classList.toggle('gap-5');
+        // commented/unused- might be used in future // nav.classList.toggle('theme-brand-border');
+        nav.classList.toggle('shadow-lg');
+      }
+    });
+  }
+</script>

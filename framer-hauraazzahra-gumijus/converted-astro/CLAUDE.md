@@ -1,0 +1,1 @@
+E:/@CatredServer/repos/FramerExport/framer-hauraazzahra-gumijus/converted-astro/AGENTS.md

@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import HeroContainer from '../components/HeroContainer.astro';
+import DecorativeLogo from '../components/DecorativeLogo.astro';
+
+const productSrc = '/assets/images/5gTEgYt78K3smoAKsbtkGrIAMw.webp';
+---
+
+<Layout
+  title="Tentang Kami - GUMIJUS"
+  description="Tentang Gumijus - usaha minuman sehat sejak 2022"
+  pathname="/tentang-kami"
+>
+  <Navbar pathname="/tentang-kami" />
+
+  <main class="theme-page-bg relative isolate flex flex-1 flex-col lg:min-h-0 lg:overflow-hidden">
+    <div class="grid grid-rows-[1fr_auto] flex-1 lg:min-h-0 lg:grid-cols-2 lg:grid-rows-1">
+      <!-- LEFT: Text content in HeroContainer (cream) — top on mobile via source order, left side desktop -->
+      <div class="flex flex-col overflow-hidden lg:col-start-1 lg:row-start-1">
+        <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-cream)" class="max-lg:p-[2vh] lg:p-[5vh]">
+          <div class="flex w-full flex-col items-start justify-center gap-2 px-[3vh] py-[1vh] sm:gap-3 sm:px-[5vh] flex-1 lg:min-h-0 lg:overflow-hidden lg:gap-5 lg:px-[2vh] lg:py-[5vh]">
+            <div class="about-label inline-flex h-auto w-auto items-center rounded-[10px] theme-brand-bg px-4 py-2">
+              <h2 class="font-['Baloo_2'] text-[24px] font-bold uppercase leading-none text-white">
+                Tentang Kami
+              </h2>
+              
+            </div>
+            <div class="about-title relative inline-block">
+              <h1 class="font-['Baloo_2'] text-[52px] font-extrabold uppercase leading-[0.95] theme-brand-text sm:text-[60px] lg:text-[72px]">
+                Gumijus
+              </h1>
+            </div>
+
+
+            <p class="about-copy max-w-[477px] font-['Nunito'] text-[14px] font-semibold leading-[1.55] theme-brand-text lg:leading-[1.7] lg:text-justify">
+              Gumijus adalah usaha minuman sehat yang didirikan pada tahun 2022 oleh Galang Erlangga. Berawal dari melihat kebutuhan masyarakat akan alternatif minuman sehat yang berkualitas dan terjangkau, Gumijus hadir dengan berbagai pilihan minuman berbahan buah dan sayuran segar. Dengan komitmen menjaga kualitas bahan dan cita rasa, Gumijus berupaya menghadirkan pengalaman hidup sehat yang dapat dinikmati oleh semua kalangan.
+            </p>
+          </div>
+        </HeroContainer>
+      </div>
+
+      <!-- RIGHT: Product image in HeroContainer (yellow) — bottom on mobile, right side desktop -->
+      <div class="flex flex-col overflow-hidden lg:col-start-2 lg:row-start-1 lg:h-full">
+        <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-yellow)" class="max-lg:p-[2vh] lg:h-full lg:p-[5vh]" innerClass="lg:h-full">
+          <div class="flex flex-col items-center justify-end overflow-hidden lg:h-full lg:min-h-0 lg:flex-1">
+            <DecorativeLogo class="scale-[1] "/>
+            <img
+              src={productSrc}
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              width="1200"
+              height="1200"
+              alt="Produk minuman sehat Gumijus"
+              class="animate-scale-in object-bottom h-auto w-full max-w-[420px] max-h-[36vh] object-contain sm:max-w-[520px] sm:max-h-[38vh] lg:h-full lg:w-full lg:max-h-none lg:object-bottom lg:object-[50%_20%]"
+            />
+          </div>
+        </HeroContainer>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style is:global>
+  @keyframes about-enter {
+    from {
+      opacity: 0.001;
+      transform: translateY(10px) scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .about-title,
+  .about-label,
+  .about-copy {
+    opacity: 1;
+    animation: about-enter 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .about-label {
+    animation-delay: 100ms;
+  }
+
+  .about-copy {
+    animation-delay: 190ms;
+  }
+</style>

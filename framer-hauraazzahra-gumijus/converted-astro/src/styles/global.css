@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@custom-variant desktop (@media (min-width: 1440px) and (min-height: 900px));
+
+:root {
+  --color-bg-page: #FFF9E8;
+  --color-bg-panel-cream: #FDF7E1;
+  --color-bg-panel-yellow: #FFCA26;
+  --color-brand-red: #FD4720;
+  --color-text-inverse: #FFFFFF;
+  --font-family-nunito: 'Nunito', Arial, sans-serif;
+  --motion-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/assets/fonts/XRXV3I6Li01BKofINeaB.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400 800;
+}
+
+@font-face {
+  font-family: 'Baloo 2';
+  src: url('/assets/fonts/wXKrE3kTposypRyd51jcAA.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700 800;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-family-nunito);
+  background: var(--color-bg-page);
+}
+
+@media (min-width: 1440px) and (min-height: 900px) {
+  body > main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.theme-page-bg {
+  background-color: var(--color-bg-page);
+}
+
+.theme-panel-yellow {
+  background-color: var(--color-bg-panel-yellow);
+}
+
+.theme-brand-bg {
+  background-color: var(--color-brand-red);
+}
+
+.theme-brand-text {
+  color: var(--color-brand-red);
+}
+
+.theme-cream-text {
+  color: var(--color-bg-panel-cream);
+}
+
+.theme-inverse-text {
+  color: var(--color-text-inverse);
+}
+
+.theme-brand-border {
+  border-bottom: 5px solid var(--color-brand-red);
+}
+
+body > header,
+body > footer {
+  flex-shrink: 0;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 800ms ease-out forwards;
+  opacity: 0;
+}
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animate-delay-600 {
+  animation-delay: 600ms;
+}
+
+.animate-delay-800 {
+  animation-delay: 800ms;
+}
+
+.animate-scale-in {
+  animation: scale-in 400ms var(--motion-bounce) forwards;
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+/* Hero images hold their entrance animation until decoded — Layout.astro
+   gates via data-anim-pending. Without this, slow-decoding images (AVIF)
+   pop in *after* their animation already ran. */
+img[data-anim-pending] {
+  animation-play-state: paused;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-home-image {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* entrance animations keep playing — brand intent (Framer original) */
+}
