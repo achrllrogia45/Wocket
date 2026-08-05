@@ -1,7 +1,0 @@
-{
-  "type": "module",
-  "scripts": {
-    "serve": "node serve.js",
-    "dev": "node serve.js"
-  }
-}
