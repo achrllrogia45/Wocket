@@ -19,8 +19,8 @@ const instagramIconSrc = '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.webp';
 >
   <Navbar pathname="/kontak" />
 
-  <main class="theme-page-bg relative isolate flex flex-1 flex-col md:min-h-0 desktop:min-h-0 desktop:overflow-hidden">
-    <div class="grid grid-rows-[auto_1fr] flex-1 md:min-h-0 desktop:min-h-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-1">
+  <main class="theme-page-bg relative isolate flex flex-1 flex-col desktop:min-h-0 desktop:overflow-hidden">
+    <div class="grid grid-rows-[auto_1fr] flex-1 desktop:min-h-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-1">
       <!-- LEFT: Hero image in its own HeroContainer, same split pattern as lokasi -->
       <div class="flex aspect-square w-full max-w-[min(92vw,460px)] flex-col justify-self-center overflow-hidden md:aspect-auto md:max-w-none md:justify-self-auto md:min-h-0 md:col-start-1 md:row-start-1">
         <HeroContainer fullscreen backgroundColor="var(--color-brand-red)" class="h-full p-[3vh] md:min-h-0" innerClass="h-full">
@@ -41,9 +41,9 @@ const instagramIconSrc = '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.webp';
       </div>
 
       <!-- RIGHT: Contact text in its own HeroContainer, same split pattern as lokasi -->
-      <div class="flex flex-col overflow-visible md:min-h-0 desktop:min-h-0 desktop:overflow-hidden md:col-start-2 md:row-start-1">
-        <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-cream)" class="p-[3vh] md:min-h-0" innerClass="md:min-h-0 desktop:overflow-hidden">
-          <div class="flex w-full xl:items-center flex-col justify-center overflow-visible px-[4vh] py-[1vh] theme-brand-text kontak-compact flex-1 md:min-h-0 desktop:min-h-0 desktop:overflow-hidden md:px-[1vh] md:py-[3vh] xl:max-[1439px]:items-center xl:max-[1439px]:text-center">
+      <div class="flex flex-col overflow-visible desktop:min-h-0 desktop:overflow-hidden md:col-start-2 md:row-start-1">
+        <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-cream)" class="p-[3vh]" innerClass="overflow-visible desktop:overflow-hidden">
+          <div class="flex w-full xl:items-center flex-col justify-center overflow-visible px-[4vh] py-[1vh] theme-brand-text kontak-compact flex-1 desktop:min-h-0 desktop:overflow-hidden md:px-[1vh] md:py-[3vh] xl:max-[1439px]:items-center xl:max-[1439px]:text-center">
             <div class="kontak-appear-scale inline-flex h-10 w-[186px] origin-left items-center rounded-[10px] theme-brand-bg pl-12">
               <h2 class="font-['Baloo_2'] text-[24px] font-bold uppercase leading-none theme-cream-text">Kontak</h2>
             </div>
@@ -149,7 +149,6 @@ const instagramIconSrc = '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.webp';
     .kontak-compact.kontak-compact {
       padding-top: 1vh;
       padding-bottom: 1vh;
-      overflow: hidden; /* clip text inside the cream panel instead of bleeding through footer */
     }
 
     .kontak-compact .kontak-h1 {
