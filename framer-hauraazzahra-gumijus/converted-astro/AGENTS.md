@@ -260,10 +260,8 @@ Every commit must carry the identity of the actor who created it. Set the machin
 
 | Identity | Git config (name / email) | Used by |
 |---|---|---|
-| `catred` | `catred <home@catred.web.id>` | This server machine — global/unattributed default |
-| `hilman-pc` | `hilman-pc <hilman@pc.local>` | Manz's local PC commits |
-| `sisyphus` | `sisyphus <sis@catred.web.id>` | Sisyphus agent commits |
-| `claudecode` | `claudecode <claude@catred.web.id>` | Claude Code agent commits |
+| `achrllrogia45` | `achrllrogia45 <116096876+achrllrogia45@users.noreply.github.com>` | Manz — GitHub account (verified noreply email, shows on GH contributors) |
+| `sisy` | `sisy <machrllrogin@catred.web.id>` | Sisyphus agent commits |
 
 Rules:
 - Before committing, check `git config user.name && git config user.email` and confirm it matches who is committing.
