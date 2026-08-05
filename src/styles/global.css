@@ -1,3 +1,7 @@
+@import "tailwindcss";
+
+@custom-variant desktop (@media (min-width: 1440px) and (min-height: 900px));
+
 :root {
   --color-bg-page: #FFF9E8;
   --color-bg-panel-cream: #FDF7E1;
@@ -140,10 +144,5 @@ body > footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in-up,
-  .animate-scale-in {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
+  /* entrance animations keep playing — brand intent (Framer original) */
 }
