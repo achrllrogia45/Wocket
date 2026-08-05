@@ -151,7 +151,8 @@ const menuGroups: MenuGroup[] = [
       });
       navButtons.forEach((button) => {
         const direction = button.getAttribute('data-menu-dir');
-        const atBoundary = direction === 'prev' ? activeIndex === 0 : activeIndex === groups.length - 1;
+        // Prev on the first group links back to the menu landing instead of being disabled
+        const atBoundary = direction === 'next' ? activeIndex === groups.length - 1 : false;
         button.disabled = atBoundary;
         button.setAttribute('aria-disabled', String(atBoundary));
         button.style.opacity = atBoundary ? '0.35' : '1';
@@ -163,6 +164,10 @@ const menuGroups: MenuGroup[] = [
       button.addEventListener('click', () => {
         if (button.disabled) return;
         const direction = button.getAttribute('data-menu-dir');
+        if (direction === 'prev' && activeIndex === 0) {
+          window.location.href = '/menu';
+          return;
+        }
         setActiveGroup(activeIndex + (direction === 'next' ? 1 : -1));
       });
     });
