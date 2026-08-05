@@ -1,0 +1,178 @@
+---
+type MenuItem = {
+  name: string;
+  imageSrc: string;
+  width: number;
+  height: number;
+};
+
+type MenuGroup = {
+  id: string;
+  items: MenuItem[];
+};
+
+import HeroContainer from './HeroContainer.astro';
+import DecorativeLogo from '../components/DecorativeLogo.astro';
+
+const menuGroups: MenuGroup[] = [
+  {
+    id: 'menu-1',
+    items: [
+      { name: 'Green Booster', imageSrc: '/assets/images/greenbooster.webp', width: 1080, height: 1086 },
+      { name: 'Balance Madness', imageSrc: '/assets/images/balancemadness.webp', width: 1080, height: 1080 },
+      { name: 'Tropical Slushie', imageSrc: '/assets/images/tropicalslushie.webp', width: 1080, height: 1080 },
+      { name: 'Wonder Berry', imageSrc: '/assets/images/wonderberry.webp', width: 1080, height: 1080 },
+      { name: 'Mango Tango', imageSrc: '/assets/images/mangotango.webp', width: 1080, height: 1086 },
+      { name: 'Peachee Berry', imageSrc: '/assets/images/peacheeberry.webp', width: 1080, height: 1080 },
+      { name: 'Extra Orange', imageSrc: '/assets/images/extraorange.webp', width: 1080, height: 1080 },
+      { name: 'Summertime Punch', imageSrc: '/assets/images/summertimepunch.webp', width: 1080, height: 1080 },
+    ],
+  },
+  {
+    id: 'menu-2',
+    items: [
+      { name: 'Dragon Minana', imageSrc: '/assets/images/dragominana.webp', width: 1080, height: 1072 },
+      { name: 'Strawberry Smoothie', imageSrc: '/assets/images/strawberrysmoothie.webp', width: 1070, height: 1070 },
+      { name: 'Raspberry Smoothie', imageSrc: '/assets/images/raspberrysmoothie.webp', width: 1080, height: 1080 },
+      { name: 'Double Berry Smoothie', imageSrc: '/assets/images/doubleberrysmoothie.webp', width: 1080, height: 1080 },
+      { name: 'Triple Berry Smoothie', imageSrc: '/assets/images/tripleberrysmoothie.webp', width: 1072, height: 1072 },
+      { name: 'Apple Crumble', imageSrc: '/assets/images/applecrumble.webp', width: 1080, height: 1080 },
+      { name: 'Guava Berry', imageSrc: '/assets/images/guavaberry.webp', width: 1076, height: 1072 },
+      { name: 'Blackberry Smoothie', imageSrc: '/assets/images/blackberrysmoothie.webp', width: 1073, height: 1064 },
+    ],
+  },
+  {
+    id: 'menu-3',
+    items: [
+      { name: 'Strawberry Yogurt', imageSrc: '/assets/images/strawberryyogurt.webp', width: 1144, height: 1144 },
+      { name: 'Mango Horenzo Yogurt', imageSrc: '/assets/images/mangohorenzoyogurt.webp', width: 1080, height: 1080 },
+      { name: 'Mango Yogurt', imageSrc: '/assets/images/mangoyogurt.webp', width: 1080, height: 1080 },
+      { name: 'Simple Mango', imageSrc: '/assets/images/simplemango.webp', width: 768, height: 768 },
+      { name: 'Simple Guava', imageSrc: '/assets/images/simpleguava.webp', width: 784, height: 784 },
+      { name: 'Horenzo Yogurt', imageSrc: '/assets/images/horenzoyoghurt.webp', width: 1080, height: 1080 },
+      { name: 'Blackberry Yogurt', imageSrc: '/assets/images/blackberryyogurt.webp', width: 1080, height: 1080 },
+      { name: 'Triple Berry Yogurt', imageSrc: '/assets/images/tripleberryyogurt.webp', width: 1080, height: 1080 },
+    ],
+  },
+];
+---
+
+<HeroContainer backgroundColor="var(--color-bg-panel-yellow)" fullscreen>
+            <DecorativeLogo variant="scattered" class="rotate-[48deg]"/>
+<div data-menus-root class="flex flex-col px-[3vh] pt-[3vh] pb-[2.2vh] lg:h-full lg:min-h-0 lg:flex-1 lg:overflow-hidden">
+  <div class="flex w-full flex-col gap-3 lg:h-full lg:min-h-0 lg:overflow-hidden lg:gap-3">
+    <div class="flex items-center justify-between gap-2">
+      <a href="/menu" class="inline-flex items-center justify-center rounded-[10px] theme-brand-bg px-4 py-2 sm:px-5 lg:h-8 lg:w-[156px] lg:px-0 transition-transform duration-200 ease-out hover:scale-105">
+        <p class="font-['Baloo_2'] text-[20px] font-bold uppercase leading-none theme-inverse-text">
+          Menu
+        </p>
+      </a>
+
+      <div class="flex items-center justify-center gap-3">
+        <button
+          type="button"
+          class="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border-0 bg-transparent p-0 theme-brand-text transition-transform duration-200 ease-out hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:h-[30px] lg:w-[30px]"
+          data-menu-dir="prev"
+          aria-label="Previous menu group"
+        >
+          <svg width="34" height="34" viewBox="0 0 42 42" fill="none" aria-hidden="true" class="h-[34px] w-[34px] lg:h-[30px] lg:w-[30px]">
+            <path d="M0 21L31.5 2.81347L31.5 39.1865L0 21Z" fill="currentColor"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border-0 bg-transparent p-0 theme-brand-text transition-transform duration-200 ease-out hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:h-[42px] lg:w-[42px]"
+          data-menu-dir="next"
+          aria-label="Next menu group"
+        >
+          <svg width="34" height="34" viewBox="0 0 42 42" fill="none" aria-hidden="true" class="h-[34px] w-[34px] lg:h-[30px] lg:w-[30px]">
+            <path d="M42 21L10.5 39.1865L10.5 2.81347L42 21Z" fill="currentColor"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="lg:min-h-0 lg:flex-1 lg:overflow-hidden">
+      {menuGroups.map((group, groupIndex) => (
+        <div
+          class="menu-group w-full lg:h-full"
+          data-menu-group={group.id}
+          aria-hidden={groupIndex === 0 ? 'false' : 'true'}
+          hidden={groupIndex !== 0}
+        >
+          <div data-menu-grid class="grid w-full grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-3 lg:h-full lg:grid-rows-2 lg:gap-x-5 lg:gap-y-5">
+            {group.items.map((item) => (
+              <article class="flex w-full flex-col items-center justify-center gap-1 overflow-hidden lg:h-full lg:min-h-0 lg:gap-1.5">
+                <div class="flex w-full items-center justify-center overflow-hidden lg:min-h-0 lg:flex-1 lg:[container-type:size]">
+                  <div class="relative aspect-square w-full rounded-[20px] overflow-hidden lg:w-[min(100%,100cqh)]">
+                    <img
+                      src={item.imageSrc}
+                      sizes="(max-width: 639px) 44vw, (max-width: 1023px) 23vw, 25vw"
+                      width={item.width}
+                      height={item.height}
+                      alt=""
+                      class="block h-full w-full object-cover transition-transform duration-300 ease-out hover:scale-105"
+                    />
+                  </div>
+                </div>
+                <p class="w-full shrink-0 px-1 text-center font-['Nunito'] text-[14px] font-bold leading-[1.05] theme-inverse-text [text-wrap:balance]">
+                  {item.name}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+</HeroContainer>
+
+<script>
+  const menuRoots = Array.from(document.querySelectorAll('[data-menus-root]'));
+
+  menuRoots.forEach((root) => {
+    if (!(root instanceof HTMLElement) || root.dataset.menusReady === 'true') return;
+
+    const groups = Array.from(root.querySelectorAll('[data-menu-group]'));
+    const navButtons = Array.from(root.querySelectorAll('[data-menu-dir]'));
+
+    if (groups.length === 0) return;
+
+    let activeIndex = groups.findIndex((group) => !group.hasAttribute('hidden'));
+    if (activeIndex < 0) activeIndex = 0;
+
+    const setActiveGroup = (nextIndex) => {
+      activeIndex = Math.max(0, Math.min(groups.length - 1, nextIndex));
+      groups.forEach((group, index) => {
+        const visible = index === activeIndex;
+        group.hidden = !visible;
+        group.setAttribute('aria-hidden', String(!visible));
+      });
+      navButtons.forEach((button) => {
+        const direction = button.getAttribute('data-menu-dir');
+        // Prev on the first group links back to the menu landing instead of being disabled
+        const atBoundary = direction === 'next' ? activeIndex === groups.length - 1 : false;
+        button.disabled = atBoundary;
+        button.setAttribute('aria-disabled', String(atBoundary));
+        button.style.opacity = atBoundary ? '0.35' : '1';
+        button.style.cursor = atBoundary ? 'not-allowed' : 'pointer';
+      });
+    };
+
+    navButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (button.disabled) return;
+        const direction = button.getAttribute('data-menu-dir');
+        if (direction === 'prev' && activeIndex === 0) {
+          window.location.href = '/menu';
+          return;
+        }
+        setActiveGroup(activeIndex + (direction === 'next' ? 1 : -1));
+      });
+    });
+
+    root.dataset.menusReady = 'true';
+    setActiveGroup(activeIndex);
+  });
+</script>

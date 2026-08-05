@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import HeroContainer from '../components/HeroContainer.astro';
+import GumijusButton from '../components/GumijusButton.astro';
+import DecorativeLogo from '../components/DecorativeLogo.astro';
+---
+
+<Layout title="GUMIJUS" description="Nggak cuma ngilangin haus, Gumijus juga siap jadi daily charger buat nemenin setiap aktivitasmu." pathname="/">
+  <Navbar pathname="/" />
+
+	<!-- Hero Section -->
+	<main class="theme-page-bg relative flex flex-1 flex-col lg:overflow-hidden">
+		<HeroContainer fullscreen class="flex-1" innerClass="flex-1">
+			<div class="relative z-10 flex flex-1 flex-col items-center justify-center gap-3 px-6 pb-0 pt-6 sm:px-10 sm:pb-0 sm:pt-8 lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(470px,1fr)] lg:items-stretch lg:gap-0 lg:px-12 lg:pb-0 lg:pt-0 xl:grid-cols-[minmax(0,0.82fr)_minmax(560px,1fr)] xl:px-16">
+            <DecorativeLogo class="scale-[2.8] rotate-48 lg:translate-y-[5vh] lg:translate-x-[15vh]"/>
+		      <div class="flex w-full max-w-[620px] flex-1 flex-col justify-center text-center lg:max-w-[800px] lg:self-stretch lg:pl-2 lg:text-left xl:max-w-[1040px]">
+		        <h1 class="animate-fade-in-up font-['Baloo_2'] text-[52px] font-extrabold uppercase leading-[0.88] text-white sm:text-[60px] lg:text-[72px]">
+		          Gumijus
+		        </h1>
+            <p class="animate-fade-in-up animate-delay-200 mt-3 font-['Nunito'] text-[36px] font-extrabold uppercase leading-[1.02] tracking-[-0.03em] text-white lg:mt-3">
+              Daily Charger Harimu
+            </p>
+              <p class="animate-fade-in-up z-100 animate-delay-400 mx-auto mt-4 max-w-[440px] font-['Nunito'] text-[14px] leading-[1.7] text-white/90 lg:mx-0 lg:mt-5 lg:max-w-[420px] xl:max-w-[480px]">
+              Nggak cuma ngilangin haus, Gumijus juga siap jadi daily charger buat nemenin setiap aktivitasmu. Segar, enak, dan pas buat bikin hari terasa lebih hidup.
+            </p>
+		        <GumijusButton href="/tentang-kami" class="animate-fade-in-up self-center xl:self-start uppercase max-w-40 animate-delay-600 mt-4 px-7 py-2.5 lg:mt-6 lg:px-8 lg:py-3">
+		          Selengkapnya
+		        </GumijusButton>
+		      </div>
+		      <div class="relative flex w-full items-end justify-center self-stretch md:justify-end lg:static">
+		        <img src="/assets/images/9BX2Ut8ihMLE6OniqXxdE1GCY.webp" alt="Woman working with a laptop and Gumijus drink"
+		            class="hero-home-image animate-scale-in animate-delay-800 relative z-10 object-contain drop-shadow-[0_28px_40px_rgba(104,24,12,0.24)] w-full max-w-[420px] max-h-[36vh] sm:max-w-[520px] sm:max-h-[38vh] md:w-auto md:-mr-10 lg:absolute lg:bottom-0 lg:right-0 lg:mr-0 lg:h-[92%] lg:w-auto lg:max-h-none" />
+		      </div>
+		  </div>
+		</HeroContainer>
+	</main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+const port = 9224;
+const outDir = 'C:/Users/AhhMan/AppData/Local/Temp/gumijus-lokasi-qa';
+const tab = await (await fetch(`http://127.0.0.1:${port}/json/new?http://localhost:4321/lokasi`, { method: 'PUT' })).json();
+const ws = new WebSocket(tab.webSocketDebuggerUrl);
+let id = 0;
+const pending = new Map();
+ws.onmessage = (event) => { const msg = JSON.parse(event.data); if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); } };
+await new Promise((resolve) => { ws.onopen = resolve; });
+const send = (method, params = {}) => new Promise((resolve) => { const n = ++id; pending.set(n, resolve); ws.send(JSON.stringify({ id: n, method, params })); });
+await send('Page.enable');
+await send('Runtime.enable');
+await new Promise((resolve) => setTimeout(resolve, 2200));
+const shot = await send('Page.captureScreenshot', { format: 'png' });
+fs.writeFileSync(`${outDir}/lokasi-new.png`, Buffer.from(shot.result.data, 'base64'));
+console.log('ok');
+ws.close();

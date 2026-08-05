@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import HeroContainer from '../components/HeroContainer.astro';
+import DecorativeLogo from '../components/DecorativeLogo.astro';
+
+const heroSrcset = [
+  '/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.webp 853w',
+  '/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.webp 1706w',
+  '/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.webp 3413w',
+].join(', ');
+
+const locations = [
+  {
+    href: 'https://www.google.com/maps/place/Gumijus+-+Tubagus+Ismail/@-6.8852633,107.6191202,17z/data=!3m1!4b1!4m6!3m5!1s0x2e68e7130a4a8a8b:0x5624c50c91901df!8m2!3d-6.8852633!4d107.6191202!16s%2Fg%2F11q43zrlhr?entry=ttu&g_ep=EgoyMDI2MDcyMC4wIKXMDSoASAFQAw%3D%3D',
+    text: 'Ruko NonStop, Jl. Tubagus Ismail No.40, Sekeloa, Kecamatan Coblong, Kota Bandung, Jawa Barat 40134',
+  },
+  {
+    href: 'https://www.google.com/maps/place/Gumijus+-+Gegerkalong/@-6.86888,107.5870593,17z/data=!3m1!4b1!4m6!3m5!1s0x2e68e7c6d063c999:0x71139533a88fc702!8m2!3d-6.86888!4d107.5870593!16s%2Fg%2F11y2ls9ms8?entry=ttu&g_ep=EgoyMDI2MDcyMC4wIKXMDSoASAFQAw%3D%3D',
+    text: 'Jl. Gegerkalong Hilir No.106, Sukarasa, Kec. Sukasari, Kota Bandung, Jawa Barat 40153',
+  },
+  {
+    href: 'https://www.google.com/maps?vet=10CAAQoqAOahcKEwiw_cvLwuaVAxUAAAAAHQAAAAAQFQ..i&client=firefox-b-d&pvq=Cg0vZy8xMXR5MGdsZGZ3Ig0KB2d1bWlqdXMQAhgD&lqi=CgdndW1panVzSLvjpIf0uYCACFoREAAYACIHZ3VtaWp1czICaWSSAQpqdWljZV9zaG9w&fvr=1&cs=1&um=1&ie=UTF-8&fb=1&gl=id&sa=X&ftid=0x2e68e9833c8c5627:0x671421d9b018f506',
+    text: 'Jl. Buah Batu No.79, Malabar, Kec. Lengkong, Kota Bandung, Jawa Barat 40262',
+  },
+  {
+    href: 'https://www.google.com/maps?vet=10CAAQoqAOahcKEwiQu4_VwuaVAxUAAAAAHQAAAAAQCA..i&sca_esv=8371335fcf8fca6e&udm=1&client=firefox-b-d&hs=tKy&pvq=Cg0vZy8xMXNjeDlkbHBwIg0KB2d1bWlqdXMQAhgD&lqi=CgdndW1panVzSLWV2cSvuICACFoREAAYACIHZ3VtaWp1czICaWSSAQpqdWljZV9zaG9w&fvr=1&cs=1&um=1&ie=UTF-8&fb=1&gl=id&sa=X&ftid=0x2e68e7d464560aab:0x24ba4d827d3aa1da',
+    text: 'The Island, Jl. Sukajadi No.5, Sukabungah, Kec. Sukajadi, Kota Bandung, Jawa Barat 40162',
+  },
+];
+---
+
+<Layout title="Lokasi - GUMIJUS" description="Lokasi outlet Gumijus di Bandung" pathname="/lokasi">
+  <Navbar pathname="/lokasi" />
+
+  <main class="theme-page-bg relative isolate flex flex-1 flex-col desktop:overflow-hidden">
+    <div class="flex flex-1 flex-col md:flex-row">
+      <!-- RIGHT: Hero image inside HeroContainer (yellow) — on top mobile, right side desktop -->
+      <div class="flex aspect-square w-full max-w-[min(92vw,480px)] flex-col self-center order-first md:order-last md:aspect-auto md:h-auto md:w-1/2 md:max-w-none md:self-auto">
+        <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-yellow)" class="h-full" innerClass="h-full">
+            <DecorativeLogo class="scale-[2.8] rotate-48 lg:translate-y-[5vh] lg:translate-x-[5vh]"/>
+          <div class="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+            <img
+              src="/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.webp"
+              srcset={heroSrcset}
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              width="3413"
+              height="4096"
+              alt=""
+              class="animate-scale-in absolute inset-0 h-full w-full object-contain"
+            />
+          </div>
+        </HeroContainer>
+      </div>
+
+      <!-- LEFT: HeroContainer with text + map (cream) — below on mobile, left side desktop -->
+      <div class="flex flex-col order-last md:order-first md:flex-1">
+        <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-cream)">
+        <div class="flex w-full flex-col md:h-full md:flex-1">
+          <!-- Text -->
+          <div class="flex flex-col items-start justify-center gap-3 px-[3vh] content-start pb-[2vh] lg:gap-4 xl:max-[1439px]:items-start xl:max-[1439px]:text-start">
+            <div class="inline-flex h-auto w-auto items-start justify-center rounded-[10px] theme-brand-bg px-4 py-2">
+              <p class="font-['Baloo_2'] text-[24px] font-bold uppercase leading-none text-white">Lokasi</p>
+            </div>
+
+            <h1 class="font-['Baloo_2'] text-[40px] font-extrabold uppercase leading-[0.95] theme-brand-text sm:text-[48px] lg:text-[60px]">
+              GUMIJUS
+            </h1>
+
+            <p class="max-w-[450px] font-['Nunito'] text-[14px] font-semibold leading-[1.7] theme-brand-text">
+              Kunjungi outlet Gumijus terdekat dan nikmati minuman segar dari buah dan sayuran pilihan yang hampir 90% diracik sendiri oleh tim Gumijus.
+            </p>
+            <div class="flex flex-col gap-1.5">
+              {locations.map((item) => (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener"
+                  class="font-['Nunito'] text-[14px] font-semibold leading-[1.7] theme-brand-text no-underline transition-opacity duration-200 hover:opacity-70"
+                >
+                  {item.text}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <!-- Map -->
+          <div class="flex min-h-[280px] flex-col overflow-hidden content-end md:h-1/2 md:min-h-0 md:flex-none">
+            <div class="h-full min-h-0 overflow-hidden rounded-[30px]">
+              <iframe
+                src="https://www.google.com/maps?q=gumijus&ll=-6.9090911,107.5968475&z=13&output=embed"
+                class="h-full w-full"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Peta Lokasi Gumijus"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </HeroContainer>
+    </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

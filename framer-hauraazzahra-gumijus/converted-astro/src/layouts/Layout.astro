@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  pathname?: string;
+}
+
+const { title = 'GUMIJUS', description = '', pathname = '/' } = Astro.props;
+const canonical = new URL(pathname, 'https://hauraazzahra.framer.website').toString();
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="max-image-preview:large" />
+    <link rel="icon" type="image.webp" sizes="32x32" href="/assets/misc/favicon-32.webp" />
+    <link rel="icon" type="image.webp" sizes="64x64" href="/assets/misc/favicon-64.webp" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Tailwind v4 compiled at build time via @tailwindcss/vite (no browser CDN) -->
+  </head>
+  <body class="flex flex-col theme-page-bg ">
+    <slot />
+    <script>
+      // Gate hero-image entrance animations on actual decode: an image whose
+      // animation started at DOM time but painted later (slow AVIF decode)
+      // appears to "pop in" with no animation. Hold it paused until ready.
+      const gateImageAnimations = () => {
+        const imgs = document.querySelectorAll(
+          'img.animate-scale-in, img.menu-hero, img.kontak-appear-hero'
+        );
+        const release = (img) => img.removeAttribute('data-anim-pending');
+        imgs.forEach((img) => {
+          img.setAttribute('data-anim-pending', '');
+          if (img.complete && img.naturalWidth > 0) {
+            release(img);
+            return;
+          }
+          img.addEventListener('load', () => release(img), { once: true });
+          img.addEventListener('error', () => release(img), { once: true });
+          if (typeof img.decode === 'function') {
+            img.decode().then(() => release(img)).catch(() => release(img));
+          }
+        });
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', gateImageAnimations);
+      } else {
+        gateImageAnimations();
+      }
+    </script>
+  </body>
+</html>

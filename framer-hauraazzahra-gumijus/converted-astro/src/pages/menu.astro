@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import Menus from '../components/Menus.astro';
+import HeroContainer from '../components/HeroContainer.astro';
+import GumijusButton from '../components/GumijusButton.astro';
+import DecorativeLogo from '../components/DecorativeLogo.astro';
+
+const heroImageSrcset = [
+  '/assets/images/Zggae8wngb4Df3ekg7qKULnkDic.webp 400w',
+  '/assets/images/Zggae8wngb4Df3ekg7qKULnkDic.webp 800w',
+  '/assets/images/Zggae8wngb4Df3ekg7qKULnkDic.webp 1200w',
+].join(', ');
+
+const heroImageSrc = '/assets/images/Zggae8wngb4Df3ekg7qKULnkDic.webp';
+
+const landingCopy = 'Di Gumijus, setiap minuman dibuat dari perpaduan buah-buahan segar dan sayuran pilihan dengan resep yang hampir 90% diracik sendiri oleh tim Gumijus. Kami percaya satu jenis buah saja belum cukup, jadi setiap menu menggabungkan beberapa buah agar rasanya lebih fresh, seimbang, dan pastinya bikin nagih. Nggak cuma enak diminum, tapi juga jadi cara yang lebih mudah buat menikmati minuman sehat setiap hari.';
+---
+
+<Layout
+  title="Menu - GUMIJUS"
+  description="Menu Gumijus - minuman sehat dari buah dan sayuran segar"
+  pathname="/menu"
+>
+  <Navbar pathname="/menu" />
+
+  <main class="menu-page theme-page-bg relative isolate flex flex-1 flex-col desktop:overflow-hidden">
+    <!-- Landing view (visible by default) -->
+    <div id="view-landing" class="flex flex-1 flex-col desktop:min-h-0">
+      <HeroContainer id="menu-stage" fullscreen>
+
+          <section id="menu-landing" class="relative z-10 flex flex-col md:flex-1 md:min-h-0 desktop:overflow-hidden">
+
+            <DecorativeLogo class="scale-[2.8] rotate-48 lg:translate-y-[5vh] lg:translate-x-[5vh]"/>
+            <!-- Mobile layout wrapper -->
+            <div class="my-auto flex flex-col gap-2 px-5 pb-2 pt-5 sm:px-8 md:hidden">
+              <div class="mx-auto flex aspect-square w-[min(88vw,340px)] items-center justify-center rounded-[30px] theme-panel-yellow px-4 py-2 sm:px-6">
+                <div class="mx-auto flex w-full max-w-[323px] items-center justify-center">
+                  <img src={heroImageSrc} srcset={heroImageSrcset} sizes="(max-width: 567px) 68vw, 42vw" width="1200" height="1337" alt="" class="menu-hero h-full w-auto object-contain p-4" />
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center justify-center text-center">
+                <div class="menu-label my-2 inline-flex h-auto w-auto items-center justify-center rounded-[10px] theme-panel-yellow px-4 py-2">
+                  <p class="font-['Baloo_2'] text-[24px] font-bold uppercase leading-none text-white">menu</p>
+                </div>
+                <div class="menu-title relative inline-block">
+                  <h1 class="font-['Baloo_2'] text-[52px] font-extrabold uppercase leading-[0.95] text-white sm:text-[60px] lg:text-[72px]">GumiJus</h1>
+                </div>
+                <p class="menu-copy mt-3 mb-2 max-w-[420px] font-['Nunito'] text-[14px] font-semibold leading-[1.6] text-white">{landingCopy}</p>
+                <GumijusButton id="menu-open-trigger-mobile" class="px-4 py-2.5 my-7 menu-cta-mobile self-center">
+                  Menu Gumijus
+                </GumijusButton>
+              </div>
+            </div>
+
+            <!-- Desktop content (flex layout for natural responsiveness) -->
+            <div class="hidden min-h-0 flex-1 md:grid md:place-items-center">
+              <div class="grid h-full min-h-0 w-full grid-cols-[523px_minmax(360px,477px)] items-center justify-between gap-10 px-10 py-5 md:grid-cols-[minmax(280px,42vw)_minmax(0,1fr)] md:gap-6 md:px-6 lg:grid-cols-[minmax(320px,44vw)_minmax(0,1fr)] xl:grid-cols-[minmax(480px,634px)_minmax(360px,477px)] xl:grid-rows-1 xl:gap-14 xl:px-14">
+                <!-- Left panel (yellow) -->
+                <div class="relative flex h-[520px] w-[523px] shrink-0 justify-self-start overflow-hidden rounded-[30px] theme-panel-yellow md:h-auto md:w-full md:aspect-square xl:h-full xl:w-auto xl:aspect-[1200/1337]">
+                    <DecorativeLogo class="scale-[1] lg:translate-y-[7vh] lg:translate-x-[1vh]"/>
+                  <div class="absolute inset-y-0 right-0 flex items-center">
+                    <img src={heroImageSrc} srcset={heroImageSrcset} sizes="(max-width: 1279px) 42vw, 523px" width="1200" height="1337" alt="" class="menu-hero p-4 block h-auto w-[523px] max-w-none md:h-full md:w-auto xl:h-full xl:w-auto" />
+                  </div>
+                </div>
+
+                <!-- Right content column -->
+                <div class="z-20 flex min-w-0 flex-col items-start justify-center self-center md:max-w-[420px] lg:max-w-[477px]">
+                  <div class="menu-label flex h-auto w-auto items-center justify-center rounded-[10px] theme-panel-yellow px-4 py-2">
+                    <p class="font-['Baloo_2'] text-[24px] font-bold uppercase leading-none text-white">menu</p>
+                  </div>
+
+                  <div class="menu-title mt-4 lg:mt-5">
+                    <h1 class="font-['Baloo_2'] text-[52px] font-extrabold uppercase leading-[0.95] text-white lg:text-[72px]">GUMIJUS</h1>
+                  </div>
+
+                  <p class="menu-copy my-6 w-full max-w-[430px] font-['Nunito'] text-[14px] font-semibold leading-[1.7] text-white lg:my-8 xl:max-w-[450px] 2xl:max-w-[477px]">
+                    {landingCopy}
+                  </p>
+
+                  <GumijusButton id="menu-open-trigger" class="menu-cta-desktop mt-2 h-[38px] w-[136px] px-4 z-20 lg:mt-3">
+                    Menu Gumijus
+                  </GumijusButton>
+                </div>
+              </div>
+            </div>
+          </section>
+      </HeroContainer>
+    </div>
+
+    <!-- Menus view (hidden initially) — sibling of landing, no DOM overlap -->
+    <div id="view-menus" class="flex flex-1 flex-col lg:h-[calc(100vh-193px)] lg:min-h-0" hidden>
+      <Menus />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const viewLanding = document.getElementById('view-landing');
+  const viewMenus = document.getElementById('view-menus');
+  const triggerDesktop = document.getElementById('menu-open-trigger');
+  const triggerMobile = document.getElementById('menu-open-trigger-mobile');
+
+  function openMenus() {
+    if (viewLanding && viewMenus) {
+      viewLanding.hidden = true;
+      viewMenus.hidden = false;
+    }
+  }
+
+  if (triggerDesktop) triggerDesktop.addEventListener('click', openMenus);
+  if (triggerMobile) triggerMobile.addEventListener('click', openMenus);
+</script>
+
+<style is:global>
+  @keyframes menu-fade-up {
+    from { opacity: 0.001; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes menu-scale-in {
+    from { opacity: 0.001; transform: scale(0.5); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .menu-cta-desktop { animation: menu-fade-up 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .menu-cta-mobile { animation: menu-fade-up 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .menu-title     { animation: menu-fade-up 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .menu-label     { animation: menu-fade-up 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: 100ms; }
+  .menu-copy      { animation: menu-fade-up 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: 190ms; }
+  .menu-hero      { animation: menu-scale-in 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+  @media (max-width: 1023px) {
+    .menu-page > section {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+  }
+</style>
