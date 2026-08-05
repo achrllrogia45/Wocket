@@ -100,14 +100,14 @@ const menuGroups: MenuGroup[] = [
           aria-hidden={groupIndex === 0 ? 'false' : 'true'}
           hidden={groupIndex !== 0}
         >
-          <div data-menu-grid class="grid w-full grid-cols-2 xl:grid-cols-4 gap-x-3 gap-y-3 lg:h-full lg:grid-cols-4 lg:grid-rows-2 lg:gap-x-5 lg:gap-y-5">
+          <div data-menu-grid class="grid w-full grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-3 lg:h-full lg:grid-rows-2 lg:gap-x-5 lg:gap-y-5">
             {group.items.map((item) => (
               <article class="flex w-full flex-col items-center justify-center gap-1 overflow-hidden lg:h-full lg:min-h-0 lg:gap-1.5">
                 <div class="flex w-full items-center justify-center overflow-hidden lg:min-h-0 lg:flex-1 lg:[container-type:size]">
                   <div class="relative aspect-square w-full rounded-[20px] overflow-hidden lg:w-[min(100%,100cqh)]">
                     <img
                       src={item.imageSrc}
-                      sizes="(max-width: 767px) 44vw, (max-width: 1023px) 23vw, 25vw"
+                      sizes="(max-width: 639px) 44vw, (max-width: 1023px) 23vw, 25vw"
                       width={item.width}
                       height={item.height}
                       alt=""
