@@ -6,9 +6,9 @@ import HeroContainer from '../components/HeroContainer.astro';
 import DecorativeLogo from '../components/DecorativeLogo.astro';
 
 const heroSrcset = [
-  '/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.png 853w',
-  '/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.png 1706w',
-  '/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.png 3413w',
+  '/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.webp 853w',
+  '/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.webp 1706w',
+  '/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.webp 3413w',
 ].join(', ');
 
 const locations = [
@@ -42,7 +42,7 @@ const locations = [
             <DecorativeLogo class="scale-[2.8] rotate-48 lg:translate-y-[5vh] lg:translate-x-[5vh]"/>
           <div class="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
             <img
-              src="/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.png"
+              src="/assets/images/1HYhX7yEQ53UvLwUp4XBH6Y7jk8_1.webp"
               srcset={heroSrcset}
               sizes="(max-width: 1023px) 100vw, 50vw"
               width="3413"
@@ -59,12 +59,12 @@ const locations = [
         <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-cream)">
         <div class="flex w-full flex-col md:h-full md:flex-1">
           <!-- Text -->
-          <div class="flex flex-col items-start justify-center gap-4 px-[8vh] content-start pb-[2vh] lg:gap-5 xl:max-[1439px]:items-center xl:max-[1439px]:text-center">
-            <div class="inline-flex h-auto w-auto items-center justify-center rounded-[10px] theme-brand-bg px-4 py-2">
+          <div class="flex flex-col items-start justify-center gap-3 px-[3vh] content-start pb-[2vh] lg:gap-4 xl:max-[1439px]:items-start xl:max-[1439px]:text-start">
+            <div class="inline-flex h-auto w-auto items-start justify-center rounded-[10px] theme-brand-bg px-4 py-2">
               <p class="font-['Baloo_2'] text-[24px] font-bold uppercase leading-none text-white">Lokasi</p>
             </div>
 
-            <h1 class="font-['Baloo_2'] text-[52px] font-extrabold uppercase leading-[0.95] theme-brand-text sm:text-[60px] lg:text-[72px]">
+            <h1 class="font-['Baloo_2'] text-[40px] font-extrabold uppercase leading-[0.95] theme-brand-text sm:text-[48px] lg:text-[60px]">
               GUMIJUS
             </h1>
 
