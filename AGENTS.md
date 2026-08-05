@@ -25,7 +25,7 @@ Wocket/
 
 | Actor | Identity |
 |-------|----------|
-| Manz | `achrllrogia45 <hilmannurfirdaus@gmail.com>` |
+| Manz | `achrllrogia45 <116096876+achrllrogia45@users.noreply.github.com>` |
 | Sisyphus | `sisy <machrllrogin@catred.web.id>` |
 
 ## Build
