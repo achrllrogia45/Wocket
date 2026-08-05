@@ -19,8 +19,8 @@ const instagramIconSrc = '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.webp';
 >
   <Navbar pathname="/kontak" />
 
-  <main class="theme-page-bg relative isolate flex flex-1 flex-col desktop:min-h-0 desktop:overflow-hidden">
-    <div class="grid grid-rows-[auto_1fr] flex-1  desktop:min-h-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-1">
+  <main class="theme-page-bg relative isolate flex flex-1 flex-col md:min-h-0 desktop:min-h-0 desktop:overflow-hidden">
+    <div class="grid grid-rows-[auto_1fr] flex-1 md:min-h-0 desktop:min-h-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-1">
       <!-- LEFT: Hero image in its own HeroContainer, same split pattern as lokasi -->
       <div class="flex aspect-square w-full max-w-[min(92vw,460px)] flex-col justify-self-center overflow-hidden md:aspect-auto md:max-w-none md:justify-self-auto md:min-h-0 md:col-start-1 md:row-start-1">
         <HeroContainer fullscreen backgroundColor="var(--color-brand-red)" class="h-full p-[3vh]" innerClass="h-full">
@@ -34,7 +34,7 @@ const instagramIconSrc = '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.webp';
               height="4096"
               fetchpriority="high"
               alt="Foto produk Gumijus"
-              class="kontak-appear-hero h-[92%] w-auto origin-center object-contain desktop:h-[112%]"
+              class="kontak-appear-hero h-[72%] w-auto origin-center object-contain desktop:h-[112%]"
             />
           </div>
         </HeroContainer>
@@ -43,16 +43,16 @@ const instagramIconSrc = '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.webp';
       <!-- RIGHT: Contact text in its own HeroContainer, same split pattern as lokasi -->
       <div class="flex flex-col overflow-visible desktop:min-h-0 desktop:overflow-hidden md:col-start-2 md:row-start-1">
         <HeroContainer fullscreen backgroundColor="var(--color-bg-panel-cream)" class="p-[3vh]" innerClass="overflow-visible desktop:overflow-hidden">
-          <div class="flex w-full xl:items-center flex-col justify-center overflow-visible px-[4vh] py-[1vh] theme-brand-text flex-1 desktop:min-h-0 desktop:overflow-hidden md:px-[1vh] md:py-[3vh] xl:max-[1439px]:items-center xl:max-[1439px]:text-center">
+          <div class="flex w-full xl:items-center flex-col justify-center overflow-visible px-[4vh] py-[1vh] theme-brand-text kontak-compact flex-1 desktop:min-h-0 desktop:overflow-hidden md:px-[1vh] md:py-[3vh] xl:max-[1439px]:items-center xl:max-[1439px]:text-center">
             <div class="kontak-appear-scale inline-flex h-10 w-[186px] origin-left items-center rounded-[10px] theme-brand-bg pl-12">
               <h2 class="font-['Baloo_2'] text-[24px] font-bold uppercase leading-none theme-cream-text">Kontak</h2>
             </div>
 
-            <h1 class="kontak-appear-fade mt-4 font-['Baloo_2'] text-[52px] font-extrabold uppercase leading-[0.95] theme-brand-text sm:text-[60px] lg:text-[72px]">
+            <h1 class="kontak-appear-fade kontak-h1 mt-4 font-['Baloo_2'] text-[52px] font-extrabold uppercase leading-[0.95] theme-brand-text sm:text-[60px] lg:text-[72px]">
               Gumijus
             </h1>
 
-            <div class="mt-3 flex flex-col gap-3 desktop:min-h-0 desktop:overflow-hidden md:mt-10 md:gap-5 xl:gap-6">
+            <div class="kontak-stack mt-3 flex flex-col gap-3 desktop:min-h-0 desktop:overflow-hidden md:mt-10 md:gap-5 xl:gap-6">
               <div class="kontak-appear-fade [animation-delay:100ms]">
                 <p class="font-['Nunito'] text-[16px] font-extrabold uppercase theme-brand-text md:text-[18px]">EMAIL:</p>
                 <p class="font-['Nunito'] text-[16px] font-semibold theme-brand-text md:text-[18px]">Gumijus@gmail.com</p>
@@ -144,5 +144,25 @@ const instagramIconSrc = '/assets/images/1B32rMaeqM6ktgkYjYTRh0bZE.webp';
     opacity: 1;
     animation: kontak-scale-rotate 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
     transform-origin: center center;
+  }
+  @media (min-width: 768px) and (max-height: 899px) {
+    .kontak-compact.kontak-compact {
+      padding-top: 1vh;
+      padding-bottom: 1vh;
+    }
+
+    .kontak-compact .kontak-h1 {
+      font-size: 52px;
+    }
+
+    .kontak-compact .kontak-stack {
+      margin-top: 12px;
+      gap: 16px;
+    }
+
+    .kontak-compact .kontak-stack p,
+    .kontak-compact .kontak-stack a {
+      font-size: 16px;
+    }
   }
 </style>
