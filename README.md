@@ -1,26 +1,33 @@
-# Gumijus Astro rebuild
+# Gumijus — Astro rebuild
 
-Source export folder: `E:\@CatredServer\repos\FramerExport\framer-hauraazzahra-gumijus`
-
-Target stack: Astro + TypeScript
+Static Astro rebuild of the Framer export (`framer-hauraazzahra-gumijus`), converted to
+Tailwind v4 + source-derived CSS. The Framer runtime, editor bar, badge, and analytics
+are removed; entrance animations are recreated with local CSS.
 
 ## Setup
 
 ```bash
 npm install
-npm run dev
-npm run build
+npm run dev        # dev server → http://localhost:4320 (host 0.0.0.0)
+npm run build      # user-managed production build
+npm run preview    # serves dist/ on :4320
 ```
+
+Agent-side verification builds use bun (not on default PATH):
+`export PATH="$HOME/.bun/bin:$PATH" && bun run build`
+
+## Stack
+
+- Astro 7, Tailwind v4 compiled at build time via `@tailwindcss/vite` — **no browser CDN**.
+- `desktop:` custom variant (`@media (min-width: 1440px) and (min-height: 900px)`) for the
+  fixed full-viewport composition; below that, pages flow and scroll (tablet never locks).
+- Hero images: AVIF (quality 78, ≈1200px), entrance animation decode-gated by a shared
+  script in `src/layouts/Layout.astro`.
 
 ## Notes
 
-- Built from the Framer export in the parent folder.
-- Real assets were copied into `public/assets` and reused directly.
-- Framer runtime scripts, editor bar, badge, and analytics are removed.
-- For fidelity, the page bodies now render sanitized Framer SSR markup inside Astro routes.
-- Internal links and image references are rewritten to local Astro paths where possible.
-
-## Known limitations
-
-- Page-entry motion scripts are not executed, so Framer appear animations are rendered as static layout.
-- This version prioritizes source fidelity over deep structural refactoring of the Framer DOM.
+- Built from the Framer export in the parent folder; real assets copied into `public/assets`.
+- Pages are static Astro markup — no Framer hydration, no `set:html`, no runtime readers.
+- Entrance animations always play; `prefers-reduced-motion` is intentionally NOT honored
+  (brand intent — see `AGENTS.md` for the full policy).
+- Page inventory, conversion rules, and development rules: see `AGENTS.md`.
