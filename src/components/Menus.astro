@@ -62,11 +62,11 @@ const menuGroups: MenuGroup[] = [
 <div data-menus-root class="flex flex-col px-[3vh] pt-[3vh] pb-[2.2vh] lg:h-full lg:min-h-0 lg:flex-1 lg:overflow-hidden">
   <div class="flex w-full flex-col gap-3 lg:h-full lg:min-h-0 lg:overflow-hidden lg:gap-3">
     <div class="flex items-center justify-between gap-2">
-      <div class="inline-flex items-center justify-center rounded-[10px] theme-brand-bg px-4 py-2 sm:px-5 lg:h-8 lg:w-[156px] lg:px-0">
+      <a href="/menu" class="inline-flex items-center justify-center rounded-[10px] theme-brand-bg px-4 py-2 sm:px-5 lg:h-8 lg:w-[156px] lg:px-0 transition-transform duration-200 ease-out hover:scale-105">
         <p class="font-['Baloo_2'] text-[20px] font-bold uppercase leading-none theme-inverse-text">
           Menu
         </p>
-      </div>
+      </a>
 
       <div class="flex items-center justify-center gap-3">
         <button
@@ -143,16 +143,25 @@ const menuGroups: MenuGroup[] = [
     if (activeIndex < 0) activeIndex = 0;
 
     const setActiveGroup = (nextIndex) => {
-      activeIndex = (nextIndex + groups.length) % groups.length;
+      activeIndex = Math.max(0, Math.min(groups.length - 1, nextIndex));
       groups.forEach((group, index) => {
         const visible = index === activeIndex;
         group.hidden = !visible;
         group.setAttribute('aria-hidden', String(!visible));
       });
+      navButtons.forEach((button) => {
+        const direction = button.getAttribute('data-menu-dir');
+        const atBoundary = direction === 'prev' ? activeIndex === 0 : activeIndex === groups.length - 1;
+        button.disabled = atBoundary;
+        button.setAttribute('aria-disabled', String(atBoundary));
+        button.style.opacity = atBoundary ? '0.35' : '1';
+        button.style.cursor = atBoundary ? 'not-allowed' : 'pointer';
+      });
     };
 
     navButtons.forEach((button) => {
       button.addEventListener('click', () => {
+        if (button.disabled) return;
         const direction = button.getAttribute('data-menu-dir');
         setActiveGroup(activeIndex + (direction === 'next' ? 1 : -1));
       });
