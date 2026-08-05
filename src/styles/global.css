@@ -118,6 +118,13 @@ body > footer {
   transform: scale(0.5);
 }
 
+/* Hero images hold their entrance animation until decoded — Layout.astro
+   gates via data-anim-pending. Without this, slow-decoding images (AVIF)
+   pop in *after* their animation already ran. */
+img[data-anim-pending] {
+  animation-play-state: paused;
+}
+
 @keyframes fade-in-up {
   from {
     opacity: 0;
