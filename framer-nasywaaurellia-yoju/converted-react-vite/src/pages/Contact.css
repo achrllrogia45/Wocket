@@ -1,0 +1,200 @@
+/* Contact page — rebuilt from Framer export subpages/contact.html */
+
+.ct-hero {
+  background: #ffbf00;
+  padding-top: 131px;
+}
+
+.ct-hero-img {
+  display: block;
+  width: 100%;
+  height: 1080px;
+  object-fit: cover;
+}
+
+.ct-info {
+  background: #f8f1cb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 60px 0;
+}
+
+.ct-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 80px;
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 30px;
+}
+
+.ct-form {
+  width: 100%;
+  max-width: 1320px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.ct-form-row {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.ct-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ct-field-full {
+  flex: none;
+  width: 100%;
+}
+
+.ct-label {
+  font-family: 'BDO Grotesk Variable', 'BDO Grotesk Variable Placeholder', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22.4px;
+  color: #7b3a38;
+  white-space: pre-wrap;
+}
+
+.ct-input {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(90, 8, 8, 0.25);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: 'BDO Grotesk Variable', sans-serif;
+  font-size: 16px;
+  color: #5a0808;
+  outline: none;
+}
+
+.ct-input:focus {
+  border-color: #5a0808;
+}
+
+.ct-textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.ct-submit {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fee473;
+  border-radius: 100px;
+  padding: 16px 30px;
+  font-family: 'BDO Grotesk Variable', sans-serif;
+  font-size: 16px;
+  font-weight: 1000;
+  line-height: 24px;
+  color: #5a0808;
+  border: none;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.ct-contact-cards {
+  background: #ffbf00;
+  display: grid;
+  grid-template-columns: 360px 360px 360px;
+  padding: 50px 0;
+  justify-content: start;
+}
+
+.ct-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 0 20px;
+}
+
+.ct-card-icon {
+  display: block;
+  flex: none;
+}
+
+.ct-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ct-card-title {
+  font-family: 'Neuton', 'Neuton Placeholder', serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 31.2px;
+  color: #5a0808;
+}
+
+.ct-card-value {
+  font-family: 'BDO Grotesk Variable', 'BDO Grotesk Variable Placeholder', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22.4px;
+  color: #5a0808;
+  text-decoration: none;
+}
+
+.ct-card-socials {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.ct-card-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tablet */
+@media (max-width: 1200px) {
+  .ct-title {
+    font-size: 56px;
+    line-height: 62px;
+  }
+  .ct-contact-cards {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  .ct-hero {
+    padding-top: 100px;
+  }
+  .ct-hero-img {
+    height: 520px;
+  }
+  .ct-info {
+    padding: 40px 20px 0;
+  }
+  .ct-title {
+    font-size: 40px;
+    line-height: 48px;
+  }
+  .ct-form-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .ct-contact-cards {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 40px 20px;
+  }
+}

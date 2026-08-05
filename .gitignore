@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+out/
+
+# Env & secrets
+.env
+.env.*
+
+# Editor / OS
+.DS_Store
+*.swp
+
+# AI agent dirs
+.claude/
+ai/
+clipboard/
+subpages/
+
+# Sync artifacts
+.syncthing.*.tmp
+.stfolder/
+.stversions/
