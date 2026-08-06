@@ -2,6 +2,19 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Mandatory rules
+
+- **RESPECT MY CHANGES** — never overwrite, revert, or silently discard work the user has already done. Before editing a file, diff/review what's already there (especially uncommitted changes) and build on it, not on top of it. If a change looks intentional or conflicts with the current task, stop and ask instead of clobbering. Committed and uncommitted user work are both off-limits for blind overwrite.
+- If the user's own change broke something — conflicts with the code, breaks what it should do, or causes a regression — you may fix it, but you must report it: say clearly that the user's change was the problem, what it broke, and what you changed to fix it. Don't silently absorb the failure into your own work.
+- When the user's working tree has uncommitted changes, treat those files as user-owned state: preserve them unless the user explicitly asks you to change them.
+- **VISION VIA SUBAGENT** — if the current model is not vision-capable (e.g. `deepseek-v4-flash`/haiku tier), never describe or judge an image from the base64 bytes alone. To actually see an image, spawn a subagent with `model: "sonnet"` (currently maps to `minimax-m3`, which is vision-capable) and have it Read the image path and describe it in detail. This is mandatory whenever a task requires reading a screenshot, image, or visual comparison.
+
+## Visual references & pixel-1:1 verification
+
+- Reference screenshots for the actual Framer site live in `img/` at the repo root (baselines = pre-conversion Framer mirror, `post-*` = converted React build). These are the source of truth when checking that the React rebuild matches the Framer layout **1:1**.
+- Live Framer website (ground truth for layout/content): `https://nasywaaurellia.framer.website/`
+- When taking fresh comparison screenshots during conversion/verification work, save them into `references/` (create the dir if missing) instead of scattering new PNGs in the repo root.
+
 ## What this repo is
 
 Static marketing site for **Yoju Cold-Pressed** (`https://nasywaaurellia.framer.website/`), rebuilt from a Framer export. Two projects live in one repo:
