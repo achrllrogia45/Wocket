@@ -19,31 +19,40 @@ const menuItems: MenuItem[] = [
 export default function Menu() {
   return (
     <>
-      <section className="pt-[156px] bg-[#ffbf00] max-[1340px]:pt-[120px] max-[640px]:pt-[100px]">
+      <section className="pt-[156px] bg-[#ffbf00] max-[767.98px]:pt-[72px]">
         <img
           src="/assets/images/GxjcVICmZIhAJ09iIob5W0eN8OY.png"
           alt="Yoju Cold-Pressed"
-          className="block w-full h-[761px] object-cover max-[1340px]:h-[620px] max-[640px]:h-[420px]"
+          className="block h-[761px] w-full object-cover"
         />
       </section>
 
-      <section className="bg-[#ffbf00] flex flex-col items-center gap-[100px] p-[52px_30px_100px] max-[640px]:gap-[60px] max-[640px]:p-[40px_20px_80px]">
-        <p className="font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-normal leading-[22.4px] text-center text-white max-w-[1080px]">
+      <section className="flex flex-col items-center bg-[#ffbf00] p-[74px_30px_100px] max-[767.98px]:p-[105px_20px_80px]">
+        <p className="w-[1080px] max-w-none text-center font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-normal leading-[22.4px] text-white max-[767.98px]:w-[1080px]">
           100% jus murni dari buah dan sayur segar pilihan. Tanpa tambahan gula, air, maupun pengawet.
         </p>
 
-        <div className="grid grid-cols-[625px_625px] gap-[50px] max-[1340px]:grid-cols-1 max-[1340px]:gap-[80px] max-[1340px]:max-w-[625px] max-[640px]:gap-[60px]">
+        <div className="grid w-full max-w-[1220px] grid-cols-[585px_585px] justify-center gap-[50px] max-[767.98px]:grid-cols-1 max-[767.98px]:gap-[60px]">
           {menuItems.map((item) => (
-            <div key={item.name} className="flex flex-row items-center justify-start gap-[40px] max-[640px]:flex-col max-[640px]:gap-[16px] max-[640px]:w-full">
-              <div className="shrink-0 w-[175px] h-[175px] rounded-full overflow-hidden -rotate-2">
-                <img src={item.img} alt={item.name} className="block w-full h-full object-cover" />
+            <div
+              key={item.name}
+              className="flex h-[175px] flex-row items-start justify-start gap-[40px] max-[767.98px]:h-auto max-[767.98px]:w-full max-[767.98px]:flex-col max-[767.98px]:items-center max-[767.98px]:gap-[16px]"
+            >
+              <div className="h-[181px] w-[181px] shrink-0 overflow-hidden rounded-full">
+                <img src={item.img} alt={item.name} className="block h-full w-full object-cover" />
               </div>
-              <div className="flex-1 flex flex-row items-center justify-between gap-[20px] min-h-[100px] max-[640px]:flex-col max-[640px]:items-center max-[640px]:gap-[6px]">
-                <div className="flex-1 flex flex-col items-center justify-center gap-[4px]">
-                  <h3 className="font-['Poppins',sans-serif] text-[38px] font-bold leading-[49.4px] text-left text-white whitespace-nowrap max-[640px]:text-[30px] max-[640px]:leading-[39px] max-[640px]:text-center">{item.name}</h3>
-                  <p className="font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-[1000] leading-[24px] text-left text-white whitespace-nowrap">{item.ingredients}</p>
+              <div className="flex min-w-0 flex-1 flex-row items-center justify-between gap-[20px] pt-[15px] max-[767.98px]:w-full max-[767.98px]:flex-col max-[767.98px]:items-center max-[767.98px]:pt-0 max-[767.98px]:gap-[6px]">
+                <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-[4px]">
+                  <h3 className="w-full whitespace-nowrap text-left font-['Poppins',sans-serif] text-[38px] font-bold leading-[49.4px] text-white max-[767.98px]:text-center max-[767.98px]:text-[30px] max-[767.98px]:leading-[39px]">
+                    {item.name}
+                  </h3>
+                  <p className="w-full whitespace-nowrap text-left font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-[1000] leading-[24px] text-white max-[767.98px]:text-center">
+                    {item.ingredients}
+                  </p>
                 </div>
-                <span className="font-['Poppins',sans-serif] text-[38px] font-bold leading-[49.4px] text-center text-white whitespace-pre shrink-0 max-[640px]:text-[30px] max-[640px]:leading-[39px]">{item.price}</span>
+                <span className="shrink-0 whitespace-pre text-center font-['Poppins',sans-serif] text-[38px] font-bold leading-[49.4px] text-white max-[767.98px]:text-[30px] max-[767.98px]:leading-[39px]">
+                  {item.price}
+                </span>
               </div>
             </div>
           ))}
