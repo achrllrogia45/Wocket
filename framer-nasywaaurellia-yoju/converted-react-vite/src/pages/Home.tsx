@@ -20,15 +20,8 @@ export default function Home() {
           to="/menu"
           className="group relative inline-flex items-center justify-center rounded-full bg-[#fee473] px-[30px] py-4 no-underline transition-[background] duration-200 ease-in-out [border:1px_solid_#5a0808] hover:bg-[#ffbb00]"
         >
-          <div className="cta-left absolute left-0 top-1/2 flex h-[50px] w-[50px] -translate-y-1/2 items-center justify-center">
-            <img src="/assets/images/5c8KXL893QSjw7fBMju1yg59ac.svg" alt="Decor" width={40} height={40} className="h-10 w-10 object-cover" />
-          </div>
-          <div className="relative h-6 w-[145px] overflow-hidden text-center font-sans text-xs text-[#5a0808]">
-            <span className="inline group-hover:hidden">Lihat semua menu</span>
-            <span className="hidden group-hover:inline">Lihat semua menu</span>
-          </div>
-          <div className="cta-right absolute right-0 top-1/2 flex h-[50px] w-[50px] -translate-y-1/2 items-center justify-center">
-            <img src="/assets/images/NFCeCkj6iEm3ekgWOvO3ONf6EQ.svg" alt="Decor" width={40} height={40} className="h-10 w-10 object-cover" />
+          <div className="relative h-6 w-[145px] content-center overflow-hidden text-center font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-[1000] leading-[1.3] text-[#5a0808]">
+            <span className="inline"> Lihat semua menu </span>
           </div>
         </Link>
 
