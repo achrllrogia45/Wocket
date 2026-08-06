@@ -36,21 +36,25 @@ export default function Menu() {
           {menuItems.map((item) => (
             <div
               key={item.name}
-              className="flex h-[175px] flex-row items-start justify-start gap-[40px] max-[1199.98px]:h-auto max-[1199.98px]:w-full max-[1199.98px]:flex-col max-[1199.98px]:items-center max-[1199.98px]:gap-[16px]"
+              className="flex h-[175px] flex-row items-start justify-start gap-[20px] max-[1199.98px]:h-auto max-[1199.98px]:w-full max-[1199.98px]:flex-col max-[1199.98px]:items-center max-[1199.98px]:gap-[16px]"
             >
-              <div className="h-[181px] w-[181px] shrink-0 overflow-hidden rounded-full">
-                <img src={item.img} alt={item.name} className="block h-full w-full object-cover" />
+              {/* Circle wrapper: 100px wide slot, image overhangs like live Framer */}
+              <div className="flex h-[181px] w-[100px] shrink-0 items-center justify-start overflow-visible">
+                <div className="-ml-[3px] -mt-[3px] h-[181px] w-[181px] shrink-0 overflow-hidden rounded-full">
+                  <img src={item.img} alt={item.name} className="block h-full w-full object-cover" />
+                </div>
               </div>
-              <div className="flex min-w-0 flex-1 flex-row items-center justify-between gap-[20px] pt-[15px] max-[1199.98px]:w-full max-[1199.98px]:flex-col max-[1199.98px]:items-center max-[1199.98px]:gap-[0px] max-[1199.98px]:pt-0">
+              {/* Text area: name+desc in one sub-container, price as sibling */}
+              <div className="flex min-w-0 flex-1 flex-row items-center justify-between gap-[20px] pt-[12px] max-[1199.98px]:w-full max-[1199.98px]:flex-col max-[1199.98px]:items-center max-[1199.98px]:pt-0 max-[1199.98px]:gap-[0px]">
                 <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-[4px] max-[1199.98px]:w-full max-[1199.98px]:items-center max-[1199.98px]:gap-[2px]">
-                  <h3 className="w-full whitespace-nowrap text-left font-['Poppins',sans-serif] text-[38px] font-bold leading-[49.4px] text-white max-[1199.98px]:w-auto max-[1199.98px]:whitespace-normal max-[1199.98px]:text-center max-[1199.98px]:text-[44px] max-[1199.98px]:leading-[57.2px] max-[767.98px]:text-[30px] max-[767.98px]:leading-[39px]">
+                  <h3 className="w-full text-left font-['Poppins',sans-serif] text-[38px] font-bold leading-[49.4px] text-white max-[1199.98px]:w-auto max-[1199.98px]:text-center max-[1199.98px]:text-[44px] max-[1199.98px]:leading-[57.2px] max-[767.98px]:text-[30px] max-[767.98px]:leading-[39px]">
                     {item.name}
                   </h3>
-                  <p className="w-full whitespace-nowrap text-left font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-[1000] leading-[24px] text-white max-[1199.98px]:w-auto max-[1199.98px]:text-center max-[1199.98px]:leading-[20.8px]">
+                  <p className="w-full text-left font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-[1000] leading-[24px] text-white max-[1199.98px]:w-auto max-[1199.98px]:text-center max-[1199.98px]:leading-[20.8px]">
                     {item.ingredients}
                   </p>
                 </div>
-                <span className="shrink-0 whitespace-pre text-center font-['Poppins',sans-serif] text-[38px] font-bold leading-[49.4px] text-white max-[1199.98px]:text-[44px] max-[1199.98px]:leading-[57.2px] max-[767.98px]:text-[30px] max-[767.98px]:leading-[39px]">
+                <span className="shrink-0 text-right font-['Poppins',sans-serif] text-[38px] font-bold leading-[49.4px] text-white max-[1199.98px]:text-center max-[1199.98px]:text-[44px] max-[1199.98px]:leading-[57.2px] max-[767.98px]:text-[30px] max-[767.98px]:leading-[39px]">
                   {item.price}
                 </span>
               </div>
