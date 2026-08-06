@@ -38,7 +38,7 @@ export default function Location() {
               <img
                 src={loc.img}
                 alt={loc.name}
-                className="block w-[420px] h-[284px] object-cover max-[980px]:w-full max-[980px]:h-auto max-[980px]:aspect-420/284"
+                className="block w-[420px] h-[284px] object-cover max-[980px]:w-full max-[980px]:h-auto max-[980px]:aspect-[420/284]"
               />
             </div>
             <div className="flex flex-col items-start gap-[10px]">

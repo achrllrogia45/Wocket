@@ -16,6 +16,8 @@ figma/
 .DS_Store
 *.swp
 .*
+img/
+references/
 
 # AI agent dirs
 .claude/
