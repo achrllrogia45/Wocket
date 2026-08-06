@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "momis-bakery/index.html",
+  "entry": "momis-bakery/index.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-08-06T12:16:04.636Z",
+  "updatedAt": "2026-08-06T12:16:04.636Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}
