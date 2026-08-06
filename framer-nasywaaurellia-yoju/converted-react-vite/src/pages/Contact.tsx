@@ -28,7 +28,7 @@ export default function Contact() {
             <img src="/assets/images/NFCeCkj6iEm3ekgWOvO3ONf6EQ.svg" alt="" width={50} height={50} className="h-[50px] w-[50px]" />
           </div>
 
-          <h1 className="mb-[30px] text-center font-['Poppins',sans-serif] text-[80px] font-bold leading-[80px] text-[#5a0808] max-[1200px]:text-[56px] max-[1200px]:leading-[62px] max-[640px]:text-[40px] max-[640px]:leading-[48px]">
+          <h1 className="mb-[30px] text-center font-['Poppins',sans-serif] text-[80px] font-bold leading-[80px] text-white max-[1200px]:text-[56px] max-[1200px]:leading-[62px] max-[640px]:text-[40px] max-[640px]:leading-[48px]">
             Yuk, hubungi yoju
           </h1>
 
@@ -99,13 +99,7 @@ export default function Contact() {
                 type="submit"
                 className="relative flex items-center justify-center rounded-[100px] border-[1px] border-[#5a0808] bg-[#fee473] p-[16px_30px] font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-[1000] leading-[24px] text-[#5a0808] opacity-70"
               >
-                <div className="pointer-events-none absolute left-0 top-0 -translate-x-[70px]">
-                  <img src="/assets/images/5c8KXL893QSjw7fBMju1yg59ac.svg" alt="" width={50} height={50} className="h-[50px] w-[50px]" />
-                </div>
                 <span>Send message</span>
-                <div className="pointer-events-none absolute right-0 top-0 translate-x-[70px]">
-                  <img src="/assets/images/NFCeCkj6iEm3ekgWOvO3ONf6EQ.svg" alt="" width={50} height={50} className="h-[50px] w-[50px]" />
-                </div>
               </button>
             </div>
           </div>
