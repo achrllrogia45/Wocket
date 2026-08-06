@@ -6,6 +6,7 @@ dist/
 build/
 out/
 framer/
+figma/
 
 # Env & secrets
 .env

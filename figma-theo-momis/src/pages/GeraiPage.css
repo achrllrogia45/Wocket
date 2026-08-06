@@ -1,0 +1,149 @@
+/* ===== GERAI page — Figma frame 1:727 ===== */
+
+.page--gerai {
+  background: var(--color-beranda);
+}
+
+/* ---------- HERO ---------- */
+.gerai-hero {
+  position: relative;
+  height: clamp(440px, 53vw, 1020px);
+  min-height: 440px;
+  overflow: hidden;
+}
+
+.gerai-hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gerai-hero__overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56%;
+  height: 100%;
+  background: linear-gradient(
+    89deg,
+    rgba(217, 217, 217, 0) 0.81%,
+    rgba(36, 62, 112, 0.88) 112.62%
+  );
+}
+
+.gerai-hero__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--section-pad-x) clamp(40px, 8vw, 120px);
+}
+
+.gerai-hero__title {
+  line-height: 1.1;
+}
+
+.gerai-hero__script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(56px, 6.7vw, 128px);
+  color: var(--color-navy);
+  text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.45), 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.gerai-hero__serif {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(40px, 3.4vw, 64px);
+  color: var(--color-white);
+  text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.47);
+}
+
+/* ---------- LOCATE / BLUSH SECTION ---------- */
+.gerai-locate {
+  background: var(--color-blush);
+}
+
+.gerai-locate__inner {
+  display: grid;
+  grid-template-columns: minmax(320px, 6fr) minmax(280px, 5fr);
+  gap: clamp(28px, 5vw, 90px);
+  align-items: center;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 130px) var(--section-pad-x);
+}
+
+.gerai-locate__kicker {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(28px, 2.2vw, 40px);
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.gerai-locate__script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(56px, 5vw, 96px);
+  line-height: 0.95;
+  color: var(--color-navy);
+  margin-top: 8px;
+}
+
+.gerai-locate__body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(16px, 1.05vw, 20px);
+  line-height: 1.6;
+  color: var(--color-ink);
+  margin-top: 22px;
+  max-width: 760px;
+}
+
+.gerai-locate__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.gerai-pill {
+  font-family: var(--font-pill);
+  font-size: 32px;
+  line-height: 1;
+  color: var(--color-beranda);
+  padding: 12px 24px;
+  border-radius: 51.5px;
+  white-space: nowrap;
+}
+
+.gerai-pill--soft {
+  background: radial-gradient(
+    218.9% 136.42% at 37.77% 124.42%,
+    #243e70 100%
+  );
+}
+
+.gerai-pill--solid {
+  background: var(--color-navy);
+}
+
+.gerai-locate__map {
+  width: min(100%, 751px);
+  justify-self: center;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 820px) {
+  .gerai-locate__inner {
+    grid-template-columns: 1fr;
+  }
+  .gerai-locate__map {
+    order: -1;
+  }
+}

@@ -1,0 +1,86 @@
+.header {
+  position: relative;
+  width: 100%;
+  height: var(--header-total);
+  background: var(--color-white);
+  overflow: hidden;
+}
+
+/* The navy horizontal bar (117px tall) that crosses the header */
+.header__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--header-bar-h);
+  height: var(--header-bar-h);
+  background: var(--color-navy);
+}
+
+/* White band holding logo + nav; sits over the bar */
+.header__band {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 8vw, 160px);
+  height: 100%;
+  padding: 0 clamp(20px, 6.25vw, 120px);
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 60px);
+  margin-left: auto;
+}
+
+.header__link {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1;
+  color: var(--color-beranda);
+  padding: 8px 4px;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.header__link:hover {
+  border-color: var(--color-accent);
+}
+
+.header__link.is-active {
+  border-color: var(--color-accent);
+}
+
+@media (max-width: 900px) {
+  .header__link {
+    font-size: 24px;
+  }
+  .header__nav {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 680px) {
+  .header {
+    height: auto;
+    padding: 12px 0;
+  }
+  .header__bar {
+    top: 0;
+    height: 100%;
+  }
+  .header__band {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  .header__nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-left: 0;
+  }
+  .header__link {
+    font-size: 20px;
+  }
+}
