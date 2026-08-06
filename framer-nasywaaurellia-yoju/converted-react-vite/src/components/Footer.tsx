@@ -46,25 +46,27 @@ export default function Footer() {
         <div className="footer-bottom">
           {/* Left: Opening hours card */}
           <div className="footer-hours-card">
-            <div className="footer-hours-top">
-              <Link to="/" className="footer-logo-small">
-                <img
-                  src="/assets/images/D64BeGcoqlCC4sNAGt2LjOomdOY.png"
-                  alt="Logo"
-                  width={40}
-                  height={40}
-                />
-              </Link>
-            </div>
-            <div className="footer-hours-center">
-              <h3 className="footer-hours-title">Jam buka</h3>
-              <div className="footer-hours-text">
-                <p className="hours-label" style={{ color: 'var(--color-text-burnt-orange)' }}>PJV</p>
-                <p className="hours-value">Senin-minggu: 10:00 am - 22:00 pm</p>
+            <div className="footer-hours-left">
+              <div className="footer-hours-top">
+                <Link to="/" className="footer-logo-small">
+                  <img
+                    src="/assets/images/D64BeGcoqlCC4sNAGt2LjOomdOY.png"
+                    alt="Logo"
+                    width={40}
+                    height={40}
+                  />
+                </Link>
               </div>
-              <div className="footer-hours-text">
-                <p className="hours-label" style={{ color: 'var(--color-text-burnt-orange)' }}>Rumah Produksi</p>
-                <p className="hours-value">Senin-Sabtu: 8:00 am to 17:00 pm</p>
+              <div className="footer-hours-center">
+                <h3 className="footer-hours-title">Jam buka</h3>
+                <div className="footer-hours-text">
+                  <p className="hours-label" style={{ color: 'var(--color-text-burnt-orange)' }}>PJV</p>
+                  <p className="hours-value">Senin-minggu: 10:00 am - 22:00 pm</p>
+                </div>
+                <div className="footer-hours-text">
+                  <p className="hours-label" style={{ color: 'var(--color-text-burnt-orange)' }}>Rumah Produksi</p>
+                  <p className="hours-value">Senin-Sabtu: 8:00 am to 17:00 pm</p>
+                </div>
               </div>
             </div>
             <div className="footer-map">
