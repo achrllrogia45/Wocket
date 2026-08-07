@@ -50,7 +50,7 @@ export default function Menu() {
                   <h3 className="w-full text-left font-['Poppins',sans-serif] text-[38px] font-bold leading-[49.4px] text-white max-[1199.98px]:w-auto max-[1199.98px]:text-center max-[1199.98px]:text-[44px] max-[1199.98px]:leading-[57.2px] max-[767.98px]:text-[32px] max-[767.98px]:leading-[41.6px]">
                     {item.name}
                   </h3>
-                  <p className="w-full text-left font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-[1000] leading-[24px] text-white max-[1199.98px]:w-auto max-[1199.98px]:text-center max-[1199.98px]:leading-[20.8px]">
+                  <p className="w-full text-left font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-normal leading-[22.4px] text-white max-[1199.98px]:w-auto max-[1199.98px]:text-center max-[1199.98px]:leading-[20.8px]">
                     {item.ingredients}
                   </p>
                 </div>

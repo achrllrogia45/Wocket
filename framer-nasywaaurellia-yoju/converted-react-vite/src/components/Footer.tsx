@@ -26,7 +26,7 @@ export default function Footer() {
             </Link>
           </div>
 
-          <h2 className="font-['BDO_Grotesk_Variable',sans-serif] text-[24px] text-[#5a0808] max-w-[500px] leading-[1.3]">
+          <h2 className="font-['Neuton',serif] text-[30px] font-normal text-[#5a0808] max-w-[500px] leading-[33px]">
             Pastikan untuk mengikuti Instagram kami agar Anda tidak ketinggalan info terbaru!
           </h2>
 
@@ -59,14 +59,14 @@ export default function Footer() {
                 </Link>
               </div>
               <div className="flex flex-col gap-[26px]">
-                <h3 className="font-['Poppins',sans-serif] text-[16px] font-bold text-[#ff6600]">Jam buka</h3>
+                <h3 className="font-['Neuton',serif] text-[24px] font-normal leading-[31.2px] text-[#ff6600]">Jam buka</h3>
                 <div className="flex flex-col gap-[2px]">
-                  <p className="font-['Neuton',serif] text-[15px] font-bold" style={{ color: 'var(--color-text-burnt-orange)' }}>PJV</p>
-                  <p className="font-['Neuton',serif] text-[14px] text-[#ff5900]">Senin-minggu: 10:00 am - 22:00 pm</p>
+                  <p className="font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-normal leading-[22.4px] text-[#ff5900]">PJV</p>
+                  <p className="font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-normal leading-[22.4px] text-[#ff5900]">Senin-minggu: 10:00 am - 22:00 pm</p>
                 </div>
                 <div className="flex flex-col gap-[2px]">
-                  <p className="font-['Neuton',serif] text-[15px] font-bold" style={{ color: 'var(--color-text-burnt-orange)' }}>Rumah Produksi</p>
-                  <p className="font-['Neuton',serif] text-[14px] text-[#ff5900]">Senin-Sabtu: 8:00 am to 17:00 pm</p>
+                  <p className="font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-normal leading-[22.4px] text-[#ff5900]">Rumah Produksi</p>
+                  <p className="font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-normal leading-[22.4px] text-[#ff5900]">Senin-Sabtu: 8:00 am to 17:00 pm</p>
                 </div>
               </div>
             </div>
@@ -89,7 +89,7 @@ export default function Footer() {
                   <Link
                     key={link.to}
                     to={link.to}
-                    className="font-['Neuton',serif] text-[16px] text-[#5a0808] no-underline transition-colors duration-200 hover:text-[#ff6600]"
+                    className="font-['BDO_Grotesk_Variable',sans-serif] text-[16px] font-[1000] leading-[24px] text-[#5a0808] no-underline transition-colors duration-200 hover:text-[#ff6600]"
                   >
                     {link.label}
                   </Link>
