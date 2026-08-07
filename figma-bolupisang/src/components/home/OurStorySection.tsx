@@ -1,8 +1,10 @@
 import React from 'react'
+import { useScrollReveal } from '../../utils/animate'
 
 export const OurStorySection: React.FC = () => {
+  const { ref, visible } = useScrollReveal()
   return (
-    <section className="bg-bg-cream px-4 sm:px-10 py-[60px]">
+    <section ref={ref} className={`bg-bg-cream px-4 sm:px-10 py-[60px] transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
       <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center md:justify-center gap-[60px]">
         {/* Left - images */}
         <div className="flex-shrink-0 w-full md:w-[533px] flex gap-4 mx-auto md:mx-0">
@@ -25,13 +27,13 @@ export const OurStorySection: React.FC = () => {
           {/* Label with divider */}
           <div className="flex items-center gap-2">
             <div className="w-8 h-px bg-brown" />
-            <span className="text-xs font-semibold tracking-[0.15em] uppercase text-brown font-body">
+            <span className="text-[11px] font-semibold tracking-[0.15em] uppercase text-brown font-body">
               KAMI BERMULA DARI DAPUR KECIL
             </span>
           </div>
 
           {/* Heading */}
-          <h2 className="text-text-primary text-[28px] font-bold leading-snug m-0 font-display">
+          <h2 className="text-text-primary text-[24px] font-bold leading-snug m-0 font-display">
             Sejarah: Sepotong kecil di keranjang warung
           </h2>
 
@@ -51,7 +53,7 @@ export const OurStorySection: React.FC = () => {
               <span className="text-base font-bold text-primary font-display">
                 10 Tahun+
               </span>
-              <span className="text-xs text-text-muted font-display">
+              <span className="text-[11px] text-text-muted font-display">
                 Konsisten Rasa
               </span>
             </div>
@@ -60,7 +62,7 @@ export const OurStorySection: React.FC = () => {
               <span className="text-base font-bold text-primary font-display">
                 100%
               </span>
-              <span className="text-xs text-text-muted font-display">
+              <span className="text-[11px] text-text-muted font-display">
                 Bahan Alami
               </span>
             </div>

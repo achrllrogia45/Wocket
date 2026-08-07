@@ -18,7 +18,7 @@ export const FilterTabs: React.FC<FilterTabsProps> = ({ tabs, activeTab, onTabCh
       <button
         key={tab.id}
         onClick={() => onTabChange(tab.id)}
-        className={`px-6 py-2 rounded-full text-xs sm:text-sm font-medium font-body transition-all duration-200 border cursor-pointer ${
+        className={`px-6 py-2 rounded-full text-[11px] sm:text-[13px] font-medium font-body transition-all duration-200 border cursor-pointer ${
           activeTab === tab.id
             ? 'bg-accent text-badge-brown border-accent font-semibold shadow-sm'
             : variant === 'outlet'

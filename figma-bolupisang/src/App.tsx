@@ -1,57 +1,57 @@
-import { useState, useEffect } from 'react'
-import { Header } from './components/Header'
-import { HomePage } from './components/HomePage'
-import { Footer } from './components/Footer'
-import { KatalogPage } from './components/KatalogPage'
-import { ProfilePage } from './components/ProfilePage'
-import { KontakPage } from './components/KontakPage'
-import { ItemDetailPage } from './components/ItemDetailPage'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation, useParams, useNavigate, Navigate } from 'react-router-dom'
+import { Header } from './components/layout/Header'
+import { HomePage } from './pages/HomePage'
+import { Footer } from './components/layout/Footer'
+import { KatalogPage } from './pages/KatalogPage'
+import { ProfilePage } from './pages/ProfilePage'
+import { KontakPage } from './pages/KontakPage'
+import { ItemDetailPage } from './pages/ItemDetailPage'
 
-function App() {
-  const [currentPage, setCurrentPage] = useState<string>('home')
-  const [selectedProduct, setSelectedProduct] = useState<string | null>(null)
-
-  // Scroll to top on page change or product selection
+// Scroll to top on every route change
+function ScrollToTop() {
+  const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [currentPage, selectedProduct])
+  }, [pathname])
+  return null
+}
 
-  const handlePageChange = (page: string) => {
-    setSelectedProduct(null)
-    setCurrentPage(page)
-  }
-
-  const renderContent = () => {
-    if (currentPage === 'katalog' && selectedProduct) {
-      return (
-        <ItemDetailPage
-          productId={selectedProduct}
-          onBack={() => setSelectedProduct(null)}
-        />
-      )
-    }
-
-    switch (currentPage) {
-      case 'katalog':
-        return <KatalogPage onSelectProduct={setSelectedProduct} />
-      case 'profile':
-        return <ProfilePage onPageChange={handlePageChange} />
-      case 'kontak':
-        return <KontakPage />
-      case 'home':
-      default:
-        return <HomePage />
-    }
-  }
-
+// /katalog/:id → item detail; falls back to katalog for unknown ids
+function ItemRoute() {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  if (!id) return <Navigate to="/katalog" replace />
   return (
-    <div className="bg-bg-page min-h-screen flex flex-col justify-between">
-      <div>
-        <Header currentPage={currentPage} onPageChange={handlePageChange} />
-        <main>{renderContent()}</main>
+    <ItemDetailPage
+      key={id}
+      productId={id}
+      onBack={() => navigate('/katalog')}
+    />
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <div className="bg-bg-page min-h-screen flex flex-col justify-between">
+        <div>
+          <Header />
+          <main>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/katalog" element={<KatalogPage />} />
+              <Route path="/katalog/:id" element={<ItemRoute />} />
+              <Route path="/profil" element={<ProfilePage />} />
+              <Route path="/kontak" element={<KontakPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </main>
+        </div>
+        <Footer />
       </div>
-      <Footer onPageChange={handlePageChange} />
-    </div>
+    </BrowserRouter>
   )
 }
 
