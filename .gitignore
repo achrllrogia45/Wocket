@@ -29,3 +29,4 @@ subpages/
 .syncthing.*.tmp
 .stfolder/
 .stversions/
+*.sync-conflict*
