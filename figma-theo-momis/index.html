@@ -11,9 +11,28 @@
       rel="stylesheet"
     />
     <title>Momis Bakery</title>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-beranda: #fff1f1; /* warm off-white — page bg + header nav text */
+        --color-cream: #f5f5f5; /* oval */
+        --color-accent: #ffc64c; /* Momis Bakery — yellow highlight */
+        --color-ink: #000000; /* body text */
+        --color-cocoa: #926558; /* brown promo band */
+        --color-blush: #f4d7d7; /* pink section bands */
+        --color-navy: #243e70; /* primary dark blue — header bar, bands */
+        --color-coffee: #522115; /* right vertical decorative bar */
+        --color-grey: #d9d9d9; /* logo oval placeholder */
+
+        --font-display: "Do Hyeon", sans-serif; /* header nav 32px */
+        --font-body: "Sora", sans-serif; /* body text 20px */
+        --font-script: "Festive", cursive; /* large decorative headings 96–128px */
+        --font-pill: "Belanosima", sans-serif; /* pill buttons 32px */
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </body>
 </html>

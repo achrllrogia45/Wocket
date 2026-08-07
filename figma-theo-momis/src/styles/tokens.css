@@ -24,37 +24,42 @@
   --section-pad-x: clamp(20px, 6.25vw, 120px);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* Element resets live in @layer base so Tailwind utilities (in @layer
+   utilities) can override them. Without this, unlayered `a { color: inherit }`
+   and `body { color }` beat Tailwind's `text-*`/`bg-*` classes on links. */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  font-family: var(--font-body);
-  background: var(--color-beranda);
-  color: var(--color-ink);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
+  body {
+    font-family: var(--font-body);
+    background: var(--color-beranda);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
 
-img {
-  display: block;
-  max-width: 100%;
-}
+  img {
+    display: block;
+    max-width: 100%;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
 }
 
 /* ===== Focus ring (charter: every focusable element) ===== */
@@ -73,4 +78,18 @@ button:focus-visible {
   height: 100%;
   background: var(--color-coffee);
   z-index: 2;
+}
+
+/* ===== Shared hero navy gradient veil (identical on all 5 page heroes) ===== */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56%;
+  height: 100%;
+  background: linear-gradient(
+    89deg,
+    rgba(217, 217, 217, 0) 0.81%,
+    rgba(36, 62, 112, 0.88) 112.62%
+  );
 }
