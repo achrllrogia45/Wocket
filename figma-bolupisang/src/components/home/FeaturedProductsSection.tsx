@@ -72,9 +72,6 @@ export const FeaturedProductsSection: React.FC = () => {
                   <span className="text-primary text-[13px] font-semibold font-body">
                     24K
                   </span>
-                  <p className="text-text-secondary text-[11px] leading-relaxed mt-1 font-body">
-                    lorem ipsum dolor sit amet
-                  </p>
                 </div>
               </div>
 
@@ -90,9 +87,6 @@ export const FeaturedProductsSection: React.FC = () => {
                   <span className="text-primary text-[13px] font-semibold font-body">
                     40k
                   </span>
-                  <p className="text-text-secondary text-[11px] leading-relaxed mt-1 font-body">
-                    lorem ipsum dolor sit amet
-                  </p>
                 </div>
               </div>
             </div>
