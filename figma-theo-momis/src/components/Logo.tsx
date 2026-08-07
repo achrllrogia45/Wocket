@@ -13,11 +13,11 @@ export default function Logo({ size = 164 }: { size?: number }) {
       aria-label="Momis Bakery — Beranda"
     >
       <span
-        className="absolute inset-0 block bg-grey rounded-t-full"
+        className="absolute inset-0 block bg-grey rounded-b-full"
         style={{ width: size, height: size }}
       />
       <img
-        className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 rounded-full object-cover"
+        className="absolute left-1/2 top-[45%] -translate-x-1/2 -translate-y-1/2 rounded-full object-cover"
         src="/images/logo-header.png"
         alt=""
         style={{ width: size * 0.56, height: size * 0.56 }}

@@ -27,8 +27,8 @@ export default function Header() {
               to={link.to}
               className={({ isActive }) =>
                 isActive
-                  ? "font-display text-[32px] leading-none text-beranda px-1 py-2 border-b-[3px] border-accent transition-colors duration-200 max-[900px]:text-[24px] max-[680px]:text-[20px]"
-                  : "font-display text-[32px] leading-none text-beranda px-1 py-2 border-b-[3px] border-transparent hover:border-accent transition-colors duration-200 max-[900px]:text-[24px] max-[680px]:text-[20px]"
+                  ? "font-display text-[26px] leading-none text-beranda px-1 py-2 border-b-[3px] border-accent transition-colors duration-200 max-[900px]:text-[22px] max-[680px]:text-[20px]"
+                  : "font-display text-[26px] leading-none text-beranda px-1 py-2 border-b-[3px] border-transparent hover:border-accent transition-colors duration-200 max-[900px]:text-[22px] max-[680px]:text-[20px]"
               }
             >
               {link.label}
