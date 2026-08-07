@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
-import { GradientHero } from './GradientHero'
-import { FilterTabs } from './FilterTabs'
-import { Button } from './Button'
+import { useNavigate } from 'react-router-dom'
+import { GradientHero } from '../components/ui/GradientHero'
+import { FilterTabs } from '../components/ui/FilterTabs'
+import { Button } from '../components/ui/Button'
 
 interface Product {
   id: string
@@ -80,12 +81,9 @@ const filterTabs = [
   { id: 'sedang', label: 'Ukuran Sedang' },
 ]
 
-interface KatalogPageProps {
-  onSelectProduct: (productId: string) => void
-}
-
-export const KatalogPage: React.FC<KatalogPageProps> = ({ onSelectProduct }) => {
+export const KatalogPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState('semua')
+  const navigate = useNavigate()
 
   const filteredProducts = products.filter((product) => {
     if (activeTab === 'semua') return true
@@ -99,10 +97,10 @@ export const KatalogPage: React.FC<KatalogPageProps> = ({ onSelectProduct }) => 
     <GradientHero imageSrc="/assets/katalog-hero.png" imageAlt="Banner Katalog">
       {/* Header Title */}
       <div className="text-center mb-10">
-        <h1 className="text-text-primary text-4xl sm:text-[42px] font-bold font-display mb-3">
+        <h1 className="text-text-primary text-[32px] font-bold font-display mb-3">
           Macam-macam Bolu
         </h1>
-        <p className="text-text-secondary text-sm sm:text-base font-body max-w-[600px] mx-auto">
+        <p className="text-text-secondary text-[13px] sm:text-base font-body max-w-[600px] mx-auto">
           Aneka ragam bolu dapat menambah kehangatan dalam acara anda.
         </p>
       </div>
@@ -115,12 +113,12 @@ export const KatalogPage: React.FC<KatalogPageProps> = ({ onSelectProduct }) => 
         {filteredProducts.map((product) => (
           <div
             key={product.id}
-            className="bg-[#E3C881]/10 rounded-lg border border-border-lighter p-5 flex flex-col justify-between shadow-sm"
+            className="bg-[#E3C881]/10 rounded-lg border border-border-lighter p-5 flex flex-col justify-between shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
           >
             <div>
               {/* Image (Clickable to open Detail View) */}
               <div
-                onClick={() => onSelectProduct(product.id)}
+                onClick={() => navigate(`/katalog/${product.id}`)}
                 className="relative w-full h-[240px] rounded-xl overflow-hidden mb-5 cursor-pointer hover:opacity-95 transition-opacity border border-border-light/20"
               >
                 <img
@@ -137,10 +135,10 @@ export const KatalogPage: React.FC<KatalogPageProps> = ({ onSelectProduct }) => 
 
               {/* Name & Price */}
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-text-primary text-xl font-bold font-display">
+                <h3 className="text-text-primary text-[24px] font-bold font-display">
                   {product.name}
                 </h3>
-                <span className="text-brown text-lg font-bold font-body">
+                <span className="text-brown text-base font-bold font-body">
                   {product.price}
                 </span>
               </div>
@@ -157,7 +155,7 @@ export const KatalogPage: React.FC<KatalogPageProps> = ({ onSelectProduct }) => 
                 {product.tag}
               </span>
               <Button
-                onClick={() => onSelectProduct(product.id)}
+                onClick={() => navigate(`/katalog/${product.id}`)}
                 className="!bg-primary !text-white !rounded-sm"
               >
                 Keranjang

@@ -5,13 +5,15 @@ interface GradientHeroProps {
   imageAlt: string
   children: React.ReactNode
   containerPadding?: string
+  imagePosition?: 'center' | 'top'
 }
 
 export const GradientHero: React.FC<GradientHeroProps> = ({
   imageSrc,
   imageAlt,
   children,
-  containerPadding = 'pt-[380px]',
+  containerPadding = 'pt-[400px]',
+  imagePosition = 'center',
 }) => (
   <div className="bg-bg-cream min-h-screen text-text-secondary pb-16 font-body relative">
     {/* Banner with gradient overlay */}
@@ -19,7 +21,7 @@ export const GradientHero: React.FC<GradientHeroProps> = ({
       <img
         src={imageSrc}
         alt={imageAlt}
-        className="w-full h-full object-cover object-center"
+        className={`w-full h-full object-cover ${imagePosition === 'top' ? 'object-top' : 'object-center'}`}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent from-0% via-bg-cream/85 via-35% to-bg-cream to-60%" />
     </div>
