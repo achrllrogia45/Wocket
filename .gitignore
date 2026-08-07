@@ -18,6 +18,7 @@ figma/
 .*
 img/
 references/
+design/
 
 # AI agent dirs
 .claude/
