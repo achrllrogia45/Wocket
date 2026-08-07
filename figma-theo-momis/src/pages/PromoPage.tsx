@@ -35,7 +35,6 @@ export default function PromoPage() {
             </span>
           </h1>
         </div>
-        <span className="deco-side" aria-hidden="true" />
       </section>
 
       {/* ============ PROMO BANDS ============ */}

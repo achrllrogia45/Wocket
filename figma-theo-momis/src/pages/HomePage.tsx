@@ -38,13 +38,6 @@ export default function HomePage() {
             </span>
           </h1>
         </div>
-        <img
-          className="absolute left-[clamp(-40px,4vw,80px)] bottom-0 w-[clamp(220px,42vw,760px)] z-[1] pointer-events-none"
-          src="/images/home-layer.png"
-          alt=""
-          aria-hidden="true"
-        />
-        <span className="deco-side" aria-hidden="true" />
       </section>
 
       {/* ============ INTRO / PINK SECTION ============ */}
@@ -55,25 +48,32 @@ export default function HomePage() {
           alt=""
           aria-hidden="true"
         />
-        <div className="relative z-10 grid grid-cols-[minmax(260px,5fr)_minmax(280px,6fr)] gap-[clamp(32px,6vw,110px)] items-start max-w-[1920px] mx-auto px-[clamp(20px,6.25vw,120px)] py-[clamp(56px,9vw,150px)] max-[760px]:grid-cols-1 max-[760px]:gap-6">
-          <p className="font-body font-bold text-[clamp(28px,2.2vw,40px)] leading-[1.15] text-ink">
-            Kenalan Yuk dengan{" "}
-          </p>
-          <p className="font-script text-[clamp(56px,5vw,96px)] leading-[0.95] text-navy mt-2">
-            Momis...
-          </p>
-          <p className="font-body text-[clamp(16px,1.05vw,20px)] leading-[1.6] text-ink max-w-[700px]">
-            Momis hadir untuk menghadirkan aneka roti, kue, dan pastry
-            berkualitas dengan cita rasa yang lezat.
-            <br />
-            <br />
-            Setiap produk dibuat menggunakan bahan pilihan dan diproses dengan
-            penuh perhatian agar setiap gigitan memberikan pengalaman yang
-            istimewa.
-            <br />
-            Kami percaya bahwa momen sederhana akan terasa lebih bermakna ketika
-            ditemani hidangan yang dibuat dengan sepenuh hati.
-          </p>
+        <div className="relative z-10 grid grid-cols-[minmax(260px,5fr)_minmax(280px,6fr)] gap-[clamp(32px,6vw,110px)] items-center max-w-[1920px] mx-auto px-[clamp(20px,6.25vw,120px)] py-[clamp(56px,9vw,150px)] max-[760px]:grid-cols-1">
+          <div className="flex flex-col">
+            <p className="font-body font-bold text-[clamp(28px,2.2vw,40px)] leading-[1.15] text-ink">
+              Kenalan Yuk dengan{" "}
+            </p>
+            <p className="font-script text-[clamp(56px,5vw,96px)] leading-[0.95] text-navy mt-2">
+              Momis...
+            </p>
+            <p className="font-body text-[clamp(16px,1.05vw,20px)] leading-[1.6] text-ink max-w-[700px]">
+              Momis hadir untuk menghadirkan aneka roti, kue, dan pastry
+              berkualitas dengan cita rasa yang lezat.
+              <br />
+              <br />
+              Setiap produk dibuat menggunakan bahan pilihan dan diproses dengan
+              penuh perhatian agar setiap gigitan memberikan pengalaman yang
+              istimewa, karena kami percaya bahwa momen sederhana akan terasa
+              lebih bermakna ketika ditemani hidangan yang dibuat dengan
+              sepenuh hati.
+            </p>
+          </div>
+          <img
+            className="w-[min(100%,560px)] justify-self-center"
+            src="/images/home-layer.png"
+            alt=""
+            aria-hidden="true"
+          />
         </div>
       </section>
     </div>

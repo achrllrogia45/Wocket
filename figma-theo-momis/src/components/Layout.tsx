@@ -8,7 +8,8 @@ import Footer from "./Footer";
  */
 export default function Layout() {
   return (
-    <div className="site" data-od-id="site-shell">
+    <div className="site relative" data-od-id="site-shell">
+      <span className="deco-side" aria-hidden="true" />
       <Header />
       <main className="site__main">
         <Outlet />

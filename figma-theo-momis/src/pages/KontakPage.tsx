@@ -28,7 +28,6 @@ export default function KontakPage() {
             <span className="font-script text-[clamp(56px,6.7vw,128px)] text-accent [text-shadow:2px_4px_10px_rgba(0,0,0,0.47)]">Momis Bakery</span>
           </h1>
         </div>
-        <span className="deco-side" aria-hidden="true" />
       </section>
 
       {/* ============ INFO / BLUSH SECTION ============ */}

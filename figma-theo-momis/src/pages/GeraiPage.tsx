@@ -33,7 +33,6 @@ export default function GeraiPage() {
             </span>
           </h1>
         </div>
-        <span className="deco-side" aria-hidden="true" />
       </section>
 
       {/* ============ LOCATION / BLUSH SECTION ============ */}

@@ -33,7 +33,6 @@ export default function MenuPage() {
             </span>
           </h1>
         </div>
-        <span className="deco-side" aria-hidden="true" />
       </section>
 
       {/* ============ PRODUCT / PINK SECTION ============ */}

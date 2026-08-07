@@ -69,15 +69,19 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-/* ===== Shared decorative right bar used on every page ===== */
+/* ===== Shared coffee top strip (Figma: 52px-wide bar rotated 90° = a
+   52px-tall horizontal strip at the very top of every page, above the
+   header). Absolute inside the page wrapper so it scrolls away with the
+   page; z-1 so the header's white band + logo render in front of it
+   (matches Figma where the logo tab overlaps the strip). ===== */
 .deco-side {
   position: absolute;
   top: 0;
+  left: 0;
   right: 0;
-  width: 52px;
-  height: 100%;
+  height: 52px;
   background: var(--color-coffee);
-  z-index: 2;
+  z-index: 1;
 }
 
 /* ===== Shared hero navy gradient veil (identical on all 5 page heroes) ===== */
