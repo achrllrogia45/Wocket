@@ -22,7 +22,7 @@ export default function Location() {
     <>
       <section className="bg-[#ffbf00] pt-[136px] flex justify-center max-[980px]:pt-[100px]">
         <img
-          src="/assets/images/08TKQYfuMQZBCbSkXmsXYArtY.png"
+          src="/assets/images/uFkBCZP0cqTCJJHET1x1vLVatI.png"
           alt="Yoju Location"
           className="block w-[1360px] max-w-full h-[400px] object-cover max-[980px]:h-[300px]"
         />
